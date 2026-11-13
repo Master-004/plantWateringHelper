@@ -5,6 +5,7 @@ import SwiftUI
 struct PlantWateringHelperApp: App {
     // Launch arguments make demo screenshots repeatable:
     //   -skipSignIn          offline demo: sample data, already signed in, no Supabase
+    //   -demoSignedOut       offline demo starting on the sign-in screen
     //   -startTab calendar   open on a given tab (house | calendar | learn | settings)
     @State private var store = Self.makeStore()
     @State private var watering = WateringAnimator()
@@ -28,6 +29,7 @@ struct PlantWateringHelperApp: App {
     @MainActor
     private static func makeStore() -> PlantStore {
         if DemoLaunch.has("-skipSignIn") { return .mock(signedIn: true) }
+        if DemoLaunch.has("-demoSignedOut") { return .mock(signedIn: false) }   // sign-in screen, offline
         if let client = SupabaseConfig.makeClient() {
             return PlantStore(backend: SupabaseBackend(client: client))
         }

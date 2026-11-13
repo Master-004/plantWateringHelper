@@ -21,10 +21,11 @@ struct SignInView: View {
 
             VStack(spacing: 18) {
                 Spacer()
-                Image("can_resting")
+                Image("AppLogo")   // same artwork as the app icon, on a transparent background
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 160, height: 160)
+                    .frame(width: 170, height: 170)
+                    .shadow(color: .black.opacity(0.12), radius: 10, y: 6)
                     .accessibilityHidden(true)
                 Text("Plant Watering\nHelper")
                     .font(.largeTitle.bold())
