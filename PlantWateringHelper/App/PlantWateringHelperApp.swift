@@ -8,6 +8,7 @@ struct PlantWateringHelperApp: App {
     //   -startTab calendar   open on a given tab (house | calendar | learn | settings)
     @State private var store = Self.makeStore()
     @State private var watering = WateringAnimator()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -17,6 +18,10 @@ struct PlantWateringHelperApp: App {
                 .task { store.start() }
                 // Google's sign-in sheet returns to the app through its URL scheme.
                 .onOpenURL { url in _ = GIDSignIn.sharedInstance.handle(url) }
+                // SPEC §6.3 (a): recompute reminders whenever the app comes back to the foreground.
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active { store.scheduleReminders() }
+                }
         }
     }
 
@@ -86,6 +91,8 @@ struct MainTabView: View {
         return .house
     }()
 
+    private let reminders = ReminderScheduler.shared
+
     var body: some View {
         TabView(selection: $selection) {
             HouseView()
@@ -101,5 +108,7 @@ struct MainTabView: View {
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(AppTab.settings)
         }
+        // Tapping a reminder notification opens House.
+        .onChange(of: reminders.openHouseRequests) { selection = .house }
     }
 }

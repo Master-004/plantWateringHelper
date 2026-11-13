@@ -1,0 +1,251 @@
+import XCTest
+
+/// Taps through the app the way an impatient user would, to catch crashes (like the
+/// SwiftUI List layout crashes from Nov 12) in a test run instead of in someone's hands.
+/// Runs in offline demo mode (`-skipSignIn`): sample data, no network, no permission prompts.
+final class SmokeTests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launchArguments = ["-skipSignIn"]
+        app.launch()
+    }
+
+    // MARK: Helpers
+
+    private func assertStillRunning(_ step: String, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertEqual(app.state, .runningForeground, "App stopped running after: \(step)", file: file, line: line)
+    }
+
+    private func tab(_ name: String) {
+        app.tabBars.buttons[name].tap()
+    }
+
+    private func element(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any)[id].firstMatch
+    }
+
+    private func button(containing text: String) -> XCUIElement {
+        app.buttons.containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+
+    // MARK: Tests
+
+    func testSwitchingTabsRapidly() {
+        for _ in 0..<6 {
+            for name in ["Calendar", "Settings", "House", "Learn", "House"] { tab(name) }
+        }
+        assertStillRunning("switching tabs")
+    }
+
+    /// The crash the user hit: flipping reminder days in Settings.
+    func testFlippingEveryReminderDayRapidly() {
+        tab("Settings")
+        let days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+        for round in 0..<3 {
+            for day in days {
+                let toggle = app.switches[day]
+                XCTAssertTrue(toggle.waitForExistence(timeout: 3), "No switch for \(day)")
+                let before = toggle.value as? String
+                toggle.tap()
+                XCTAssertNotEqual(toggle.value as? String, before, "\(day) switch didn't change (round \(round))")
+            }
+        }
+        // Flip one back and forth as fast as possible.
+        let wednesday = app.switches["Wednesday"]
+        for _ in 0..<10 { wednesday.tap() }
+        assertStillRunning("flipping reminder days")
+    }
+
+    /// The other crash: tapping around the Calendar and changing months.
+    func testCalendarDaysAndMonthsRapidly() {
+        tab("Calendar")
+        XCTAssertTrue(element("calendar-day-1").waitForExistence(timeout: 3))
+        for _ in 0..<3 {
+            for day in [1, 12, 18, 25, 7, 30, 15] {
+                let cell = element("calendar-day-\(day)")
+                if cell.exists { cell.tap() }
+            }
+            app.buttons["Next month"].tap()
+            element("calendar-day-15").tap()
+            app.buttons["Next month"].tap()
+            app.buttons["Previous month"].tap()
+            app.buttons["Previous month"].tap()
+            app.buttons["Previous month"].tap()
+            element("calendar-day-1").tap()
+            app.buttons["Next month"].tap()
+        }
+        assertStillRunning("calendar taps")
+    }
+
+    /// Water (with the pour animation), postpone by swipe, and open the long-press menu.
+    func testNeedsWaterActions() {
+        tab("House")
+        let waterPothos = app.buttons["Water Pothos"]
+        XCTAssertTrue(waterPothos.waitForExistence(timeout: 3))
+        waterPothos.tap()
+        // While the pour plays, a second tap should be ignored, not crash.
+        app.buttons["Water Monstera"].tap()
+        XCTAssertTrue(waterPothos.waitForNonExistence(timeout: 6), "Pothos didn't leave Needs Water")
+
+        let snake = app.staticTexts["Snake plant"].firstMatch
+        XCTAssertTrue(snake.waitForExistence(timeout: 3))
+        snake.swipeLeft()
+        let postpone = app.buttons["Postpone"].firstMatch
+        XCTAssertTrue(postpone.waitForExistence(timeout: 3), "Swipe didn't reveal Postpone")
+        postpone.tap()
+        XCTAssertTrue(app.buttons["Cancel"].waitForExistence(timeout: 3))
+        app.buttons["Cancel"].tap()
+
+        snake.press(forDuration: 1.0)
+        let menuPostpone = app.buttons["Postpone…"]
+        if menuPostpone.waitForExistence(timeout: 3) { menuPostpone.tap() }
+        if app.buttons["Cancel"].waitForExistence(timeout: 3) { app.buttons["Cancel"].tap() }
+
+        // Water everything left, so the list flips to "All caught up".
+        for name in ["Monstera", "Snake plant"] {
+            let water = app.buttons["Water \(name)"]
+            if water.waitForExistence(timeout: 6) {
+                water.tap()
+                _ = water.waitForNonExistence(timeout: 6)
+            }
+        }
+        XCTAssertTrue(app.staticTexts["All caught up"].waitForExistence(timeout: 6))
+        assertStillRunning("needs-water actions")
+    }
+
+    /// Room → plant → history menu → edit form → icon grid, then delete a plant.
+    func testPlantDetailEditAndDelete() {
+        tab("House")
+        element("room-tile-Living Room").tap()
+        let fern = app.staticTexts["Fern"].firstMatch
+        XCTAssertTrue(fern.waitForExistence(timeout: 3))
+        fern.tap()
+
+        // Care History ••• menu → Edit watering → Cancel
+        let options = app.buttons["Options"].firstMatch
+        XCTAssertTrue(options.waitForExistence(timeout: 3))
+        options.tap()
+        app.buttons["Edit"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Cancel"].waitForExistence(timeout: 3))
+        app.buttons["Cancel"].tap()
+
+        // Edit Plant → See all icons → pick one → Save
+        app.buttons["Plant options"].tap()
+        app.buttons["Edit Plant"].tap()
+        let seeAll = button(containing: "See all")
+        XCTAssertTrue(seeAll.waitForExistence(timeout: 3))
+        seeAll.tap()
+        let monstera = app.buttons["Monstera"].firstMatch
+        XCTAssertTrue(monstera.waitForExistence(timeout: 3))
+        monstera.tap()
+        app.buttons["Save"].tap()
+
+        // Delete it → back to the room list
+        app.buttons["Plant options"].tap()
+        app.buttons["Delete Plant"].tap()
+        let confirm = app.buttons["Delete Plant"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 3))
+        confirm.tap()
+        XCTAssertTrue(app.staticTexts["Fern"].waitForNonExistence(timeout: 5))
+        assertStillRunning("plant detail edit/delete")
+    }
+
+    /// Add Plant: typing a name auto-picks an icon and scrolls the strip.
+    func testAddPlantWithTypedName() {
+        tab("House")
+        app.buttons["Add plant"].tap()
+        let name = app.textFields["Name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 3))
+        name.tap()
+        name.typeText("Peace lily")
+        app.textFields["Species (optional)"].tap()
+        app.textFields["Species (optional)"].typeText("Spathiphyllum")
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.buttons["Add plant"].waitForExistence(timeout: 3))
+        assertStillRunning("adding a plant")
+    }
+
+    /// Rooms CRUD in Settings: add, then delete (plants move to No Room).
+    func testAddAndDeleteRoom() {
+        tab("Settings")
+        app.buttons.containing(NSPredicate(format: "label BEGINSWITH 'Rooms'")).firstMatch.tap()
+        app.navigationBars.buttons.element(boundBy: 1).tap()   // +
+        let field = app.textFields["Room name"]
+        XCTAssertTrue(field.waitForExistence(timeout: 3))
+        field.typeText("Garage")
+        app.alerts.buttons["Add"].tap()
+
+        let office = app.staticTexts["Office"].firstMatch
+        XCTAssertTrue(office.waitForExistence(timeout: 3))
+        app.cells.containing(.staticText, identifier: "Office").firstMatch.swipeLeft()
+        let delete = app.buttons["Delete"].firstMatch
+        XCTAssertTrue(delete.waitForExistence(timeout: 3), "Swipe didn't reveal Delete")
+        delete.tap()
+        app.buttons["Delete Room"].tap()
+        XCTAssertTrue(office.waitForNonExistence(timeout: 3))
+        assertStillRunning("rooms CRUD")
+    }
+
+    /// Regression: tapping the House tab while deep in a plant must pop to House and stay there
+    /// (a launch shortcut used to re-push the plant every time House reappeared).
+    func testHouseTabPopsToRootAndStays() {
+        app.terminate()
+        app.launchArguments = ["-skipSignIn", "-openRoom", "Living Room", "-openPlant", "Fern"]
+        app.launch()
+        XCTAssertTrue(app.navigationBars["Fern"].waitForExistence(timeout: 5))
+        tab("House")
+        XCTAssertTrue(app.navigationBars["House"].waitForExistence(timeout: 3))
+        sleep(2)   // the bug re-pushed the plant a moment later
+        XCTAssertTrue(app.navigationBars["House"].exists, "Bounced back to the plant after tapping House")
+        XCTAssertFalse(app.navigationBars["Fern"].exists)
+    }
+
+    /// Seeded random tapping across House, Calendar and Settings (Learn is skipped because
+    /// "Read more" leaves the app for Safari).
+    func testRandomTapping() {
+        var rng = SeededGenerator(seed: 8)
+        let tabs = ["House", "Calendar", "Settings"]
+        for step in 0..<100 {
+            if step % 15 == 0 {
+                // Get back to a tab bar if a sheet or alert is up, then switch tabs.
+                for label in ["Cancel", "Done", "OK"] where app.buttons[label].exists {
+                    app.buttons[label].firstMatch.tap()
+                }
+                if app.buttons["Sign in with Google"].exists { app.buttons["Sign in with Google"].tap() }
+                if app.tabBars.buttons[tabs[0]].exists {
+                    tab(tabs[Int.random(in: 0..<tabs.count, using: &rng)])
+                }
+            }
+            // Every 5th tap, close any alert or confirmation dialog. (Querying the screen on
+            // every tap floods the log and crashes Apple's UI-test framework, not the app.)
+            if step % 5 == 0 {
+                let alert = app.alerts.firstMatch
+                if alert.exists { alert.buttons.element(boundBy: alert.buttons.count - 1).tap() }
+                let sheet = app.sheets.firstMatch
+                if sheet.exists, sheet.buttons["Cancel"].exists { sheet.buttons["Cancel"].tap() }
+            }
+            let x = Double.random(in: 0.05...0.95, using: &rng)
+            let y = Double.random(in: 0.12...0.86, using: &rng)
+            app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
+            if step % 10 == 9 {
+                XCTAssertEqual(app.state, .runningForeground, "App stopped running at random tap \(step)")
+            }
+        }
+    }
+}
+
+/// Deterministic random numbers, so a failing random run can be replayed exactly.
+struct SeededGenerator: RandomNumberGenerator {
+    private var state: UInt64
+    init(seed: UInt64) { state = seed &+ 0x9E37_79B9_7F4A_7C15 }
+    mutating func next() -> UInt64 {
+        state &+= 0x9E37_79B9_7F4A_7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+        return z ^ (z >> 31)
+    }
+}

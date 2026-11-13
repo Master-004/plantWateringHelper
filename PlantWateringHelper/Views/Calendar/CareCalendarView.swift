@@ -21,6 +21,15 @@ struct CareCalendarView: View {
         return Array(repeating: nil, count: leading) + dates
     }
 
+    static let cellHeight: CGFloat = 44
+
+    /// The month as rows of 7 (blank-padded at both ends), so every cell has a fixed size.
+    private var weeks: [[Date?]] {
+        var cells = days
+        while cells.count % 7 != 0 { cells.append(nil) }
+        return stride(from: 0, to: cells.count, by: 7).map { Array(cells[$0..<$0 + 7]) }
+    }
+
     private var weekdaySymbols: [String] {
         let symbols = cal.veryShortWeekdaySymbols
         let start = cal.firstWeekday - 1
@@ -35,20 +44,33 @@ struct CareCalendarView: View {
                         Text(monthStart.formatted(.dateTime.month(.wide).year())).font(.headline)
                         Spacer()
                         Button { monthOffset -= 1 } label: { Image(systemName: "chevron.left") }
+                            .accessibilityLabel("Previous month")
                         Button { monthOffset += 1 } label: { Image(systemName: "chevron.right") }
+                            .accessibilityLabel("Next month")
                             .padding(.leading, 16)
                     }
                     .buttonStyle(.borderless)
 
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: 7), spacing: 4) {
-                        ForEach(Array(weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
-                            Text(symbol).font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+                    // Plain Grid with fixed-height cells (not LazyVGrid): a lazy grid inside a
+                    // List row made UIKit re-measure the row in a loop and crash.
+                    Grid(horizontalSpacing: 2, verticalSpacing: 4) {
+                        GridRow {
+                            ForEach(Array(weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
+                                Text(symbol)
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(.secondary)
+                                    .frame(maxWidth: .infinity)
+                            }
                         }
-                        ForEach(Array(days.enumerated()), id: \.offset) { _, day in
-                            if let day {
-                                dayCell(day)
-                            } else {
-                                Color.clear.frame(height: 44)
+                        ForEach(Array(weeks.enumerated()), id: \.offset) { _, week in
+                            GridRow {
+                                ForEach(Array(week.enumerated()), id: \.offset) { _, day in
+                                    if let day {
+                                        dayCell(day)
+                                    } else {
+                                        Color.clear.frame(maxWidth: .infinity).frame(height: Self.cellHeight)
+                                    }
+                                }
                             }
                         }
                     }
@@ -75,7 +97,7 @@ struct CareCalendarView: View {
                 Section {
                     Label("Watered", systemImage: "circle.fill")
                     Label("Projected due date — changes when you water or postpone", systemImage: "circle")
-                    Label("Off Day — reminders move to the next day", systemImage: "square.fill")
+                    Label("Off Day — plants due then move to the day before", systemImage: "square.fill")
                         .foregroundStyle(.secondary)
                 }
                 .font(.caption)
@@ -110,7 +132,8 @@ struct CareCalendarView: View {
             }
             .frame(height: 5)
         }
-        .frame(maxWidth: .infinity, minHeight: 44)
+        .frame(maxWidth: .infinity)
+        .frame(height: Self.cellHeight)
         .background {
             if store.isOffDay(day) {
                 RoundedRectangle(cornerRadius: 6).fill(Color(.tertiarySystemFill))
@@ -118,5 +141,19 @@ struct CareCalendarView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture { selectedDay = day }
+        // VoiceOver (and UI tests) can find and select each day.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(day.formatted(.dateTime.weekday(.wide).month(.wide).day()))
+        .accessibilityValue(dayAccessibilityValue(watered: wateredCount, projected: projectedCount, offDay: store.isOffDay(day)))
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityIdentifier("calendar-day-\(cal.component(.day, from: day))")
+    }
+
+    private func dayAccessibilityValue(watered: Int, projected: Int, offDay: Bool) -> String {
+        var parts: [String] = []
+        if watered > 0 { parts.append("\(watered) watered") }
+        if projected > 0 { parts.append("\(projected) due") }
+        if offDay { parts.append("Off Day") }
+        return parts.joined(separator: ", ")
     }
 }

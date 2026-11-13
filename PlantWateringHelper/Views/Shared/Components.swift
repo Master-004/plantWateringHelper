@@ -11,13 +11,34 @@ enum Palette {
     static func tint(_ index: Int) -> Color { tints[abs(index) % tints.count] }
 }
 
-/// A plant's picture: its Plant Icon on a soft tinted circle (photos arrive with Supabase Storage).
+/// A plant's picture: its photo if it has one, otherwise its Plant Icon on a soft tinted circle.
 struct PlantThumb: View {
+    @Environment(PlantStore.self) private var store
     let plant: Plant
     var size: CGFloat = 38
 
     var body: some View {
-        PlantIconView(icon: plant.icon, tint: plant.tint, size: size)
+        if let photo = store.photos[plant.id] {
+            PlantPhotoView(image: photo, size: size)
+        } else {
+            PlantIconView(icon: plant.icon, tint: plant.tint, size: size)
+        }
+    }
+}
+
+/// A plant photo cropped to a circle (shown instead of the icon when there is one).
+struct PlantPhotoView: View {
+    let image: UIImage
+    var size: CGFloat = 38
+
+    var body: some View {
+        Image(uiImage: image)
+            .resizable()
+            .scaledToFill()
+            .frame(width: size, height: size)
+            .clipShape(Circle())
+            .overlay(Circle().strokeBorder(.black.opacity(0.06)))
+            .accessibilityHidden(true)
     }
 }
 

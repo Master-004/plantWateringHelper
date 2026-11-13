@@ -45,7 +45,7 @@ A record that the user checked a Plant, decided it didn't need water yet, and pu
 _Avoid_: Snooze, skip, delay
 
 **Due Date**:
-The day a Plant next needs water: Last Watered plus the Watering Interval, or the latest Postponement's date if that is later. A Watering clears any earlier Postponement.
+The day a Plant next needs water: Last Watered plus the Watering Interval, or the latest Postponement's date if that is later, never falling on an Off Day. A Watering clears any earlier Postponement.
 _Avoid_: Next watering, deadline
 
 **Care History**:
@@ -74,7 +74,7 @@ The time of day Reminders fire on a given weekday, as set by the user in Setting
 _Avoid_: Alarm, notification time
 
 **Off Day**:
-A weekday on which the user has turned Reminders off; a Reminder that would fall on it moves to the next day that is not an Off Day.
+A weekday on which the user can't water. A Due Date that would fall on it moves to the nearest earlier day that is not an Off Day (or, if that would be on or before Last Watered, or the date came from a Postponement, to the next one). No Reminders fire on an Off Day.
 _Avoid_: Quiet day, skip day
 
 ### Learning

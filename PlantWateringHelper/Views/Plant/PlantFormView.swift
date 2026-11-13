@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 
 /// Add / Edit Plant. On Add, "Last watered" creates the first Watering so existing plants
@@ -27,6 +28,12 @@ struct PlantFormView: View {
     @State private var lastWatered = Date.now
     @State private var showingNewRoom = false
     @State private var newRoomName = ""
+    /// The photo shown in the form; `photoChange` is what Save will do with it.
+    @State private var photo: UIImage?
+    @State private var photoChange: PlantStore.PhotoChange = .keep
+    @State private var libraryItem: PhotosPickerItem?
+    @State private var showingLibrary = false
+    @State private var showingCamera = false
 
     init(mode: Mode) {
         self.mode = mode
@@ -60,18 +67,28 @@ struct PlantFormView: View {
         NavigationStack {
             Form {
                 Section {
-                    Button { showingAllIcons = true } label: {
-                        VStack(spacing: 6) {
-                            PlantIconView(icon: icon, tint: tint, size: 88)
-                            Text(icon?.label ?? "Pick an icon")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                    VStack(spacing: 10) {
+                        // Both stay in the view tree (only opacity changes) so the Form row never
+                        // swaps view types mid-update — see the List crash notes in CareCalendarView.
+                        ZStack {
+                            Button { showingAllIcons = true } label: {
+                                PlantIconView(icon: icon, tint: tint, size: 96)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(icon.map { "Icon: \($0.label)" } ?? "Pick an icon")
+                            .accessibilityHint("Shows all icons")
+                            .opacity(photo == nil ? 1 : 0)
+                            .allowsHitTesting(photo == nil)
+                            .accessibilityHidden(photo != nil)
+
+                            PlantPhotoView(image: photo ?? UIImage(), size: 96)
+                                .opacity(photo == nil ? 0 : 1)
+                                .accessibilityHidden(photo == nil)
                         }
-                        .frame(maxWidth: .infinity)
+                        .frame(width: 96, height: 96)
+                        photoButtons
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(icon.map { "Icon: \($0.label)" } ?? "Pick an icon")
-                    .accessibilityHint("Shows all icons")
+                    .frame(maxWidth: .infinity)
                     .listRowBackground(Color.clear)
                 }
 
@@ -93,7 +110,9 @@ struct PlantFormView: View {
                         }
                     }
                 } footer: {
-                    Text("Swipe for more, or tap See all. Photos come later with Supabase Storage and will replace the icon.")
+                    Text(photo == nil
+                         ? "Swipe for more, or tap See all."
+                         : "Your photo is shown instead of the icon. The icon is used if you remove the photo.")
                 }
 
                 Section {
@@ -141,6 +160,26 @@ struct PlantFormView: View {
                         .disabled(trimmedName.isEmpty)
                 }
             }
+            .photosPicker(isPresented: $showingLibrary, selection: $libraryItem, matching: .images)
+            .onChange(of: libraryItem) { _, item in
+                guard let item else { return }
+                Task {
+                    if let data = try? await item.loadTransferable(type: Data.self),
+                       let image = UIImage(data: data) {
+                        setPhoto(image)
+                    }
+                    libraryItem = nil
+                }
+            }
+            .fullScreenCover(isPresented: $showingCamera) {
+                CameraPicker { image in setPhoto(image) }
+                    .ignoresSafeArea()
+            }
+            .onAppear {
+                if case .edit(let plant) = mode, case .keep = photoChange {
+                    photo = store.photos[plant.id]
+                }
+            }
             .sheet(isPresented: $showingAllIcons) {
                 IconGridSheet(selection: $icon, tint: tint) { iconChosen = true }
             }
@@ -155,10 +194,53 @@ struct PlantFormView: View {
         }
     }
 
+    /// Add / change / remove photo. Camera only appears on devices that have one.
+    private var photoButtons: some View {
+        HStack(spacing: 12) {
+            Menu {
+                if Self.hasCamera {
+                    Button("Take Photo", systemImage: "camera") { showingCamera = true }
+                }
+                Button("Choose from Library", systemImage: "photo.on.rectangle") { showingLibrary = true }
+            } label: {
+                Label(photo == nil ? "Add photo" : "Change photo", systemImage: "camera")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+
+            if photo != nil {
+                Button(role: .destructive) {
+                    withAnimation { photo = nil; photoChange = .remove }
+                } label: {
+                    Label("Remove", systemImage: "trash").font(.subheadline.weight(.semibold))
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+            }
+        }
+    }
+
+    /// The Simulator can report a camera it can't actually open, so hide it there.
+    private static var hasCamera: Bool {
+        #if targetEnvironment(simulator)
+        false
+        #else
+        UIImagePickerController.isSourceTypeAvailable(.camera)
+        #endif
+    }
+
+    private func setPhoto(_ image: UIImage) {
+        withAnimation {
+            photo = image
+            photoChange = .set(image)
+        }
+    }
+
     private var iconStrip: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(spacing: 10) {
+                HStack(spacing: 10) {   // not lazy: 24 small items, and stable inside a Form row
                     ForEach(PlantIcon.allCases) { option in
                         Button {
                             withAnimation(.snappy) { icon = option; iconChosen = true }
@@ -211,7 +293,8 @@ struct PlantFormView: View {
                               lightNeed: lightNeed, wateringIntervalDays: interval,
                               notes: notesValue.isEmpty ? nil : notesValue,
                               photoPath: nil, icon: icon, createdAt: .now, tint: tint)
-            store.addPlant(plant, lastWatered: hasLastWatered ? lastWatered : nil)
+            let newPhoto: UIImage? = if case .set(let image) = photoChange { image } else { nil }
+            store.addPlant(plant, lastWatered: hasLastWatered ? lastWatered : nil, photo: newPhoto)
         case .edit(var plant):
             plant.name = String(trimmedName.prefix(40))
             plant.species = speciesValue.isEmpty ? nil : speciesValue
@@ -220,7 +303,7 @@ struct PlantFormView: View {
             plant.wateringIntervalDays = interval
             plant.notes = notesValue.isEmpty ? nil : notesValue
             plant.icon = icon
-            store.updatePlant(plant)
+            store.updatePlant(plant, photo: photoChange)
         }
         dismiss()
     }

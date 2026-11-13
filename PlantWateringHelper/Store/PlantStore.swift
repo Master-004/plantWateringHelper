@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import Supabase
 import SwiftUI
+import UIKit
 
 /// The app's data. Views read these arrays and call the action methods below.
 /// With a `backend`, every action updates the arrays right away (so the UI feels instant) and
@@ -37,6 +38,8 @@ final class PlantStore {
     var plants: [Plant]
     var waterings: [Watering]
     var postponements: [Postponement]
+    /// Downloaded or just-picked plant photos, by plant id. Not persisted on the device.
+    var photos: [UUID: UIImage] = [:]
     var reminderDays: [ReminderDay]
 
     let calendar: Calendar
@@ -136,6 +139,9 @@ final class PlantStore {
             postponements = snapshot.postponements
             reminderDays = snapshot.reminderDays.count == 7 ? snapshot.reminderDays : Self.defaultReminderDays
             phase = .ready
+            if !plants.isEmpty { await ReminderScheduler.shared.requestPermissionIfNeeded() }
+            scheduleReminders()
+            loadPhotos()
         } catch {
             if phase != .ready { phase = .loadFailed(Self.message(for: error)) }
             else { saveError = Self.message(for: error) }
@@ -143,14 +149,18 @@ final class PlantStore {
     }
 
     private func clear() {
-        rooms = []; plants = []; waterings = []; postponements = []
+        Task { await ReminderScheduler.shared.apply([]) }   // signed out: no reminders
+        rooms = []; plants = []; waterings = []; postponements = []; photos = [:]
         reminderDays = Self.defaultReminderDays
         signedInEmail = nil
     }
 
     /// Runs saves one at a time, in order (so a new room exists before a plant is put in it).
     /// On failure: show the error and reload, which undoes the optimistic local change.
-    private func save(_ operation: @escaping (SupabaseBackend) async throws -> Void) {
+    /// - Parameter onFailure: what to do if it fails. Default: show the error and reload (undo).
+    private func save(_ operation: @escaping (SupabaseBackend) async throws -> Void,
+                      onFailure: ((Error) async -> Void)? = nil) {
+        scheduleReminders()   // every change can move a Due Date
         guard let backend else { return }
         let previous = writeChain
         writeChain = Task { [weak self] in
@@ -159,9 +169,35 @@ final class PlantStore {
                 try await operation(backend)
             } catch {
                 guard let self else { return }
-                self.saveError = "Couldn't save your change, so it was undone. \(Self.message(for: error))"
-                await self.reload()
+                if let onFailure {
+                    await onFailure(error)
+                } else {
+                    self.saveError = "Couldn't save your change, so it was undone. \(Self.message(for: error))"
+                    await self.reload()
+                }
             }
+        }
+    }
+
+    // MARK: - Reminders (SPEC §6.3)
+
+    private var reminderTask: Task<Void, Never>?
+
+    /// Recomputes and replaces the pending reminders. Debounced, so a burst of changes
+    /// (e.g. a load, or deleting a plant and its history) reschedules once.
+    /// Only for a signed-in Supabase account; demo data never schedules notifications.
+    func scheduleReminders() {
+        guard isConnected, phase == .ready else { return }
+        reminderTask?.cancel()
+        reminderTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(400))
+            guard let self, !Task.isCancelled else { return }
+            let plan = ReminderPlanner.plan(
+                plants: self.plants.map { (name: $0.name, dueDate: self.dueDate(for: $0)) },
+                reminderDays: self.reminderDays,
+                now: .now,
+                calendar: self.calendar)
+            await ReminderScheduler.shared.apply(plan)
         }
     }
 
@@ -206,7 +242,24 @@ final class PlantStore {
                              createdAt: plant.createdAt,
                              waterings: waterings(for: plant),
                              postponements: postponements(for: plant),
+                             offWeekdays: offWeekdays,
                              calendar: calendar)
+    }
+
+    /// Weekdays the user can't water (GLOSSARY: Off Day).
+    var offWeekdays: Set<Int> {
+        Set(reminderDays.filter { !$0.enabled }.map(\.weekday))
+    }
+
+    /// What the Due Date would become if the plant were postponed `days` from today (Postpone sheet).
+    func dueDateIfPostponed(_ plant: Plant, days: Int) -> Date {
+        let trial = Postponement(id: UUID(), plantID: plant.id, createdAt: .now, days: days, note: nil)
+        return CareSchedule.dueDate(intervalDays: plant.wateringIntervalDays,
+                                    createdAt: plant.createdAt,
+                                    waterings: waterings(for: plant),
+                                    postponements: postponements(for: plant) + [trial],
+                                    offWeekdays: offWeekdays,
+                                    calendar: calendar)
     }
 
     /// Negative = overdue, 0 = due today.
@@ -260,27 +313,38 @@ final class PlantStore {
         plants.filter { plant in
             CareSchedule.projectedDueDates(dueDate: dueDate(for: plant),
                                            intervalDays: plant.wateringIntervalDays,
-                                           today: today, calendar: calendar)
+                                           today: today, offWeekdays: offWeekdays, calendar: calendar)
                 .contains { calendar.isDate($0, inSameDayAs: day) }
         }
     }
 
     // MARK: - Plants
 
-    func addPlant(_ plant: Plant, lastWatered: Date?) {
+    func addPlant(_ plant: Plant, lastWatered: Date?, photo: UIImage? = nil) {
         plants.append(plant)
+        // SPEC §6.3: ask for notification permission after the first plant, not at launch.
+        if plants.count == 1, isConnected {
+            Task {
+                await ReminderScheduler.shared.requestPermissionIfNeeded()
+                scheduleReminders()
+            }
+        }
         save { try await $0.insert(plant) }
         if let lastWatered {
             let first = Watering(id: UUID(), plantID: plant.id, wateredAt: min(lastWatered, .now), note: "Added with plant")
             waterings.append(first)
             save { try await $0.insert(first) }
         }
+        if let photo { applyPhoto(.set(photo), toPlant: plant.id) }
     }
 
-    func updatePlant(_ plant: Plant) {
-        guard let index = plants.firstIndex(where: { $0.id == plant.id }) else { return }
+    func updatePlant(_ edited: Plant, photo: PhotoChange = .keep) {
+        guard let index = plants.firstIndex(where: { $0.id == edited.id }) else { return }
+        var plant = edited
+        plant.photoPath = plants[index].photoPath   // photos change only through `photo:`
         plants[index] = plant
         save { try await $0.update(plant) }
+        applyPhoto(photo, toPlant: plant.id)
     }
 
     /// Permanent delete: its Waterings and Postponements go with it (SPEC §8; the database cascades too).
@@ -288,8 +352,89 @@ final class PlantStore {
         plants.removeAll { $0.id == plant.id }
         waterings.removeAll { $0.plantID == plant.id }
         postponements.removeAll { $0.plantID == plant.id }
+        photos[plant.id] = nil
         let id = plant.id
-        save { try await $0.deletePlant(id: id) }
+        let photoPath = plant.photoPath
+        save { backend in
+            try await backend.deletePlant(id: id)
+            // SPEC §8: the app deletes the photo object (the database can't).
+            if let photoPath { try? await backend.deletePhoto(path: photoPath) }
+        }
+    }
+
+    // MARK: - Photos
+
+    enum PhotoChange {
+        case keep
+        case set(UIImage)
+        case remove
+    }
+
+    private func applyPhoto(_ change: PhotoChange, toPlant id: UUID) {
+        switch change {
+        case .keep:
+            return
+
+        case .set(let image):
+            photos[id] = image                     // shows right away
+            guard let backend else {               // demo mode: keep it in memory only
+                setPhotoPath("demo/\(id).jpg", forPlant: id)
+                return
+            }
+            guard let jpeg = PhotoProcessing.jpeg(from: image),
+                  let path = backend.photoPath(for: id) else { return }
+            save({ [weak self] backend in
+                try await backend.uploadPhoto(jpeg, path: path)
+                guard let self, var plant = self.plant(id: id) else { return }
+                plant.photoPath = path
+                self.setPhotoPath(path, forPlant: id)
+                try await backend.update(plant)
+            }, onFailure: { [weak self] _ in
+                // SPEC §9: keep the plant, explain, let them retry.
+                guard let self else { return }
+                self.photos[id] = nil
+                self.setPhotoPath(nil, forPlant: id)
+                self.saveError = "Photo couldn't upload. Try again from Edit."
+            })
+
+        case .remove:
+            let oldPath = plant(id: id)?.photoPath
+            photos[id] = nil
+            setPhotoPath(nil, forPlant: id)
+            guard let plant = plant(id: id) else { return }
+            save { backend in
+                try await backend.update(plant)
+                if let oldPath { try? await backend.deletePhoto(path: oldPath) }
+            }
+        }
+    }
+
+    private func setPhotoPath(_ path: String?, forPlant id: UUID) {
+        guard let index = plants.firstIndex(where: { $0.id == id }) else { return }
+        plants[index].photoPath = path
+    }
+
+    /// Downloads photos that aren't cached yet (after sign-in / reload).
+    private func loadPhotos() {
+        guard let backend else { return }
+        let missing = plants.compactMap { plant -> (UUID, String)? in
+            guard let path = plant.photoPath, photos[plant.id] == nil else { return nil }
+            return (plant.id, path)
+        }
+        guard !missing.isEmpty else { return }
+        Task { [weak self] in
+            await withTaskGroup(of: (UUID, UIImage?).self) { group in
+                for (id, path) in missing {
+                    group.addTask {
+                        let data = try? await backend.downloadPhoto(path: path)
+                        return (id, data.flatMap(UIImage.init(data:)))
+                    }
+                }
+                for await (id, image) in group {
+                    if let image { self?.photos[id] = image }
+                }
+            }
+        }
     }
 
     // MARK: - Waterings & Postponements

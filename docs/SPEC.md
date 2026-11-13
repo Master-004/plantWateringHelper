@@ -122,9 +122,17 @@ base           = lastWatering == nil
                    : date(lastWatering.watered_at) + interval
 latestPostpone = latest postponement whose created_at > lastWatering.watered_at
                  (or any postponement, if there is no watering)
-dueDate        = latestPostpone == nil
-                   ? base
-                   : max(base, date(latestPostpone.created_at) + latestPostpone.days)
+postponedTo    = latestPostpone == nil ? nil
+                   : date(latestPostpone.created_at) + latestPostpone.days
+dueDate        = postponedTo != nil && postponedTo > base
+                   ? nextOnDay(postponedTo)                  // "not yet" → never earlier
+                   : avoidOffDays(base, after: date(lastWatering ?? created_at))
+
+avoidOffDays(d, after a) = d is not an Off Day ? d
+                         : nearest earlier day that is on and is > a
+                           ?? nextOnDay(d)
+nextOnDay(d)             = d, or the first later day that is not an Off Day
+(if every weekday is off, nothing moves)
 overdue        = dueDate < today
 needsWater     = dueDate <= today
 ```
@@ -132,15 +140,16 @@ needsWater     = dueDate <= today
 - A Watering clears earlier Postponements automatically, because only postponements after the last watering count.
 - Taking the `max` means a Postponement can never make a plant due *sooner*.
 - Changing a plant's interval takes effect right away.
+- Off Days are days the user can't water, so a Due Date never falls on one. It moves a day *early* (watering early is safer for a plant than watering late) unless that would land on or before the last watering, in which case it moves later. See [ADR 0004](adr/0004-off-days-move-due-date-earlier.md).
 
 ### 6.2 Projected Due Dates (Calendar)
-For each plant: `start = max(dueDate, today)`, then `start, start + interval, start + 2·interval, …` while the date is within today + 30 days. Projections are shown as estimates. Only the first one is the real Due Date.
+For each plant: `start = max(dueDate, today)`, then each next date is `avoidOffDays(previous + interval, after: previous)`, while the date is within today + 30 days. Projections are shown as estimates. Only the first one is the real Due Date.
 
 ### 6.3 Reminders
 Recompute and reschedule whenever (a) the app launches or returns to the foreground, (b) a Plant, Watering, or Postponement is created, updated, or deleted, or (c) reminder settings change.
 
 1. Remove all pending notifications with the `reminder-` prefix.
-2. For each plant whose **Due Date ≥ today**, map it to a *reminder day*: the Due Date itself, or, if that weekday is an Off Day, the next enabled weekday. If every day is off, schedule nothing.
+2. For each plant whose **Due Date ≥ today**, its *reminder day* is the Due Date itself (which is never an Off Day, per §6.1; as a safety net, a date that somehow is moves to the next enabled weekday). If every day is off, schedule nothing.
 3. Group plants by reminder day. For each day that has plants, schedule **one** notification:
    - id `reminder-YYYY-MM-DD`, fired at that weekday's Reminder Time
    - skipped if that moment has already passed (the plant still shows in Needs Water)
@@ -162,7 +171,7 @@ Tab bar: **House · Calendar · Learn · Settings**. The app opens on House.
 | 3 | **Room** | The room's plants sorted by Due Date: photo or icon, name, due label. Tap a plant for Plant detail. |
 | 4 | **Plant detail** | Photo or icon, name, species, room, light need, interval, notes, Due Date. **Water** button (tap = pour animation, then now; long-press = pick a past date and time, plus optional note). **Postpone** button (stepper 1–14 days, optional note). **Care History** in reverse time order with Waterings and Postponements marked differently. Swipe a Watering to edit or delete; swipe a Postponement to delete. Toolbar: **Edit**, **Delete** (confirmation dialog). |
 | 5 | **Add / Edit Plant** | Name\*, species, Room picker (includes "No room" and "+ New room…"), Light Need picker (includes "Not set"), Watering Interval\* stepper (1–60), notes, **Plant Icon** picker (horizontal strip of the 24 illustrations; pre-selected from the name/species until the user picks one), photo (camera or library; remove). Add only: **Last watered** date picker (no future dates; can be cleared). Save validates and dismisses. |
-| 6 | **Calendar** | Month grid. Dots for past Waterings, faint dots for Projected Due Dates (next 30 days), shading for Off Days. Tap a day to see the list of plants watered or projected that day; tap one for Plant detail. Read-only. |
+| 6 | **Calendar** | Month grid. Dots for past Waterings, faint dots for Projected Due Dates (next 30 days), shading for Off Days (Due Dates never land on them). Tap a day to see the list of plants watered or projected that day; tap one for Plant detail. Read-only. |
 | 7 | **Learn** | List of 8–12 Care Tips (title and one-line summary). Tap for full text, with an optional **Read more** link that opens in Safari. |
 | 8 | **Settings** | **Reminders**: seven rows (Sun–Sat), each with an on/off toggle and a time picker. **Rooms** → Rooms screen. Account email, **Sign out**. |
 | 9 | **Rooms** (from Settings) | List with plant counts. **+** to add, tap to rename, swipe to delete (confirmation: "N plants will move to No Room"). |

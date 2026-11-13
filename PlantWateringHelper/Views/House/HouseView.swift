@@ -7,8 +7,10 @@ struct HouseView: View {
     @State private var showingAddPlant = false
     @State private var postponing: Plant?
     @State private var path = NavigationPath()
+    /// Demo shortcuts (-openPlant etc.) run on first appearance only; `.task` runs every time
+    /// House reappears (e.g. tapping the House tab to pop back), which re-pushed the plant.
+    @State private var didApplyDemoLaunch = false
 
-    private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -42,6 +44,8 @@ struct HouseView: View {
     }
 
     private func applyDemoLaunch() {
+        guard !didApplyDemoLaunch else { return }
+        didApplyDemoLaunch = true
         if let roomName = DemoLaunch.value(after: "-openRoom"),
            let room = store.rooms.first(where: { $0.name == roomName }) {
             path.append(RoomFilter.room(room.id))
@@ -103,30 +107,43 @@ struct HouseView: View {
         }
     }
 
+    /// Room tiles, then No Room last (hidden when empty).
+    private var roomTiles: [RoomFilter] {
+        store.sortedRooms.map { RoomFilter.room($0.id) }
+            + (store.plants(in: .noRoom).isEmpty ? [] : [.noRoom])
+    }
+
     private var roomsSection: some View {
-        Section("Rooms") {
-            LazyVGrid(columns: columns, spacing: 10) {
-                ForEach(store.sortedRooms) { room in
-                    Button { path.append(RoomFilter.room(room.id)) } label: {
-                        RoomTile(title: room.name,
-                                 plantCount: store.plants(in: .room(room.id)).count,
-                                 dueCount: store.dueCount(in: .room(room.id)))
+        let tiles = roomTiles
+        return Section("Rooms") {
+            // A plain (non-lazy) Grid: a LazyVGrid inside a List row can crash UIKit
+            // when the list updates (e.g. right after adding the first plant).
+            Grid(horizontalSpacing: 10, verticalSpacing: 10) {
+                ForEach(0..<(tiles.count + 1) / 2, id: \.self) { row in
+                    GridRow {
+                        roomTile(tiles[row * 2])
+                        if row * 2 + 1 < tiles.count {
+                            roomTile(tiles[row * 2 + 1])
+                        } else {
+                            Color.clear.gridCellUnsizedAxes(.vertical)
+                        }
                     }
-                    .buttonStyle(.plain)
-                }
-                if !store.plants(in: .noRoom).isEmpty {
-                    Button { path.append(RoomFilter.noRoom) } label: {
-                        RoomTile(title: "No Room",
-                                 plantCount: store.plants(in: .noRoom).count,
-                                 dueCount: store.dueCount(in: .noRoom),
-                                 isNoRoom: true)
-                    }
-                    .buttonStyle(.plain)
                 }
             }
             .listRowInsets(EdgeInsets())
             .listRowBackground(Color.clear)
         }
+    }
+
+    private func roomTile(_ filter: RoomFilter) -> some View {
+        Button { path.append(filter) } label: {
+            RoomTile(title: store.title(for: filter),
+                     plantCount: store.plants(in: filter).count,
+                     dueCount: store.dueCount(in: filter),
+                     isNoRoom: filter == .noRoom)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("room-tile-\(store.title(for: filter))")
     }
 
     private var emptyState: some View {

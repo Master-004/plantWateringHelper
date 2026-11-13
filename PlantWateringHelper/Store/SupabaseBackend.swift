@@ -169,6 +169,29 @@ struct SupabaseBackend {
         try await client.from("postponements").delete().eq("id", value: id).execute()
     }
 
+    // MARK: Photos (private bucket, path {owner_id}/{plant_id}.jpg — SPEC §5 Storage)
+
+    private var photos: StorageFileApi { client.storage.from("plant-photos") }
+
+    /// Lowercased, because the Storage policy compares the folder to `auth.uid()::text`.
+    func photoPath(for plantID: UUID) -> String? {
+        guard let userID = client.auth.currentUser?.id else { return nil }
+        return "\(userID.uuidString.lowercased())/\(plantID.uuidString.lowercased()).jpg"
+    }
+
+    func uploadPhoto(_ jpeg: Data, path: String) async throws {
+        try await photos.upload(path, data: jpeg,
+                                options: FileOptions(cacheControl: "3600", contentType: "image/jpeg", upsert: true))
+    }
+
+    func downloadPhoto(path: String) async throws -> Data {
+        try await photos.download(path: path)
+    }
+
+    func deletePhoto(path: String) async throws {
+        _ = try await photos.remove(paths: [path])
+    }
+
     func update(_ day: ReminderDay) async throws {
         try await client.from("reminder_days").update(ReminderRecord(day)).eq("weekday", value: day.weekday).execute()
     }

@@ -116,6 +116,7 @@ struct PlantDetailView: View {
             } label: {
                 Image(systemName: "ellipsis.circle")
             }
+            .accessibilityLabel("Plant options")
         }
         .confirmationDialog("Delete \(plant.name)?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete Plant", role: .destructive) {
@@ -251,7 +252,7 @@ struct PostponeSheet: View {
     @State private var note = ""
 
     private var newDueDate: Date {
-        max(store.dueDate(for: plant), store.calendar.date(byAdding: .day, value: days, to: store.today)!)
+        store.dueDateIfPostponed(plant, days: days)
     }
 
     var body: some View {

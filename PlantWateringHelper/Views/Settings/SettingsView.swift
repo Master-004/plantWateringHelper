@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(PlantStore.self) private var store
+    private let reminders = ReminderScheduler.shared
 
     var body: some View {
         NavigationStack {
@@ -16,8 +17,44 @@ struct SettingsView: View {
                 } header: {
                     Text("Reminders")
                 } footer: {
-                    Text("One reminder a day at that day's time. Turn a day off and its reminder moves to the next day that's on.")
+                    Text("One reminder a day at that day's time. Turn off days you can't water: plants due then become due the day before.")
                 }
+
+                if reminders.authorization == .denied {
+                    Section {
+                        Label("Notifications are off for Plant Helper, so reminders can't appear.",
+                              systemImage: "bell.slash")
+                            .foregroundStyle(.orange)
+                        Button("Turn on in iOS Settings") {
+                            if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                                UIApplication.shared.open(url)
+                            }
+                        }
+                    }
+                }
+
+                #if DEBUG
+                Section {
+                    // A single row (its text changes, the row count doesn't) for List stability.
+                    VStack(alignment: .leading, spacing: 8) {
+                        if reminders.pending.isEmpty {
+                            Text("None scheduled").foregroundStyle(.secondary)
+                        }
+                        ForEach(Array(reminders.pending.enumerated()), id: \.offset) { _, item in
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.fireDate.formatted(.dateTime.weekday(.wide).month(.abbreviated).day().hour().minute()))
+                                    .font(.subheadline.weight(.semibold))
+                                Text(item.body).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } header: {
+                    Text("Pending reminders (debug)")
+                } footer: {
+                    Text("Debug builds only. What iOS has queued right now (SPEC §10, check 8).")
+                }
+                #endif
 
                 Section("Organize") {
                     NavigationLink {
@@ -35,6 +72,10 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .task {
+                await reminders.refreshAuthorization()
+                await reminders.refreshPending()
+            }
         }
     }
 }
@@ -53,16 +94,23 @@ struct ReminderDayRow: View {
     }
 
     var body: some View {
+        // Same views in every state (only opacity changes), so List never has to
+        // rebuild the row while it's updating — swapping views here crashed UIKit.
         HStack {
             Text(day.name).foregroundStyle(day.enabled ? .primary : .secondary)
             Spacer()
-            if day.enabled {
-                DatePicker("", selection: time, displayedComponents: .hourAndMinute)
-                    .labelsHidden()
-            } else {
-                Text("Off").foregroundStyle(.secondary)
-            }
-            Toggle("", isOn: $day.enabled)
+            DatePicker("", selection: time, displayedComponents: .hourAndMinute)
+                .labelsHidden()
+                .opacity(day.enabled ? 1 : 0)
+                .disabled(!day.enabled)
+                .accessibilityHidden(!day.enabled)
+                .overlay(alignment: .trailing) {
+                    Text("Off")
+                        .foregroundStyle(.secondary)
+                        .opacity(day.enabled ? 0 : 1)
+                        .accessibilityHidden(day.enabled)
+                }
+            Toggle(day.name, isOn: $day.enabled)
                 .labelsHidden()
                 .padding(.leading, 6)
         }
