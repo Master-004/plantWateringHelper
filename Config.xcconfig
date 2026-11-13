@@ -1,0 +1,10 @@
+// Config.xcconfig: committed. Pulls real values from the untracked Secrets.xcconfig.
+// If Secrets.xcconfig is missing, the app builds but shows "Supabase isn't configured".
+// Copy Secrets.example.xcconfig → Secrets.xcconfig and fill it in (docs/SUPABASE_SETUP.md §4).
+
+SUPABASE_URL =
+SUPABASE_ANON_KEY =
+GOOGLE_IOS_CLIENT_ID =
+GOOGLE_IOS_URL_SCHEME =
+
+#include? "Secrets.xcconfig"

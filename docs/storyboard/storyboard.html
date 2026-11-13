@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plant Watering Helper Storyboard</title>
+<style>
+  :root {
+    --green: #3D6B4F; --green-2: #5B8C6B; --green-soft: #DCEFE2;
+    --orange: #C8781E; --red: #C0392B; --ink: #1d1d1f; --muted: #6e6e73;
+    --bg: #F2F2F7; --line: #E3E3E8; --paper: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); }
+  .page { width: 1440px; padding: 40px 40px 30px; }
+  h1 { font-size: 30px; letter-spacing: -0.5px; }
+  .lede { color: var(--muted); font-size: 15px; margin-top: 6px; }
+  .legend { display: flex; gap: 22px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .flow { margin-top: 34px; }
+  .flow-title { font-size: 17px; font-weight: 700; color: var(--green); display: flex; align-items: center; gap: 10px; }
+  .flow-title small { color: var(--muted); font-weight: 400; font-size: 14px; }
+  .flow-row { display: flex; align-items: flex-start; margin-top: 14px; }
+  .frame { width: 260px; }
+  .num { display: inline-flex; width: 22px; height: 22px; border-radius: 11px; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; align-items: center; justify-content: center; margin-right: 6px; }
+  .label { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; }
+  .caption { font-size: 12.5px; color: #3a3a3c; line-height: 1.4; margin-top: 10px; min-height: 52px; }
+  .arrow { width: 100px; height: 540px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 30px; }
+  .arrow svg { width: 80px; height: 22px; }
+  .arrow .a-lbl { font-size: 11.5px; color: var(--muted); font-style: italic; text-align: center; margin-top: 4px; line-height: 1.3; }
+
+  /* phone */
+  .phone { width: 260px; height: 540px; border: 9px solid #1d1d1f; border-radius: 42px; background: var(--bg); position: relative; overflow: hidden; }
+  .island { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 76px; height: 22px; background: #000; border-radius: 12px; z-index: 5; }
+  .status { height: 38px; display: flex; justify-content: space-between; align-items: center; padding: 6px 20px 0; font-size: 12px; font-weight: 600; }
+  .navbar { display: flex; justify-content: space-between; align-items: center; padding: 4px 14px 6px; font-size: 13px; color: var(--green); }
+  .navbar b { color: var(--ink); font-size: 14px; }
+  .bigtitle { font-size: 25px; font-weight: 800; padding: 2px 14px 8px; letter-spacing: -0.4px; }
+  .section { font-size: 10.5px; text-transform: uppercase; color: var(--muted); padding: 8px 18px 4px; letter-spacing: .3px; display: flex; justify-content: space-between; }
+  .group { background: #fff; border-radius: 11px; margin: 0 10px; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-bottom: 1px solid var(--line); font-size: 12.5px; min-height: 36px; position: relative; background: #fff; }
+  .row:last-child { border-bottom: 0; }
+  .row .grow { flex: 1; min-width: 0; }
+  .row .t { font-weight: 600; font-size: 12.5px; }
+  .row .s { font-size: 10.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chev { color: #c4c4c7; font-size: 14px; }
+  .val { color: var(--muted); font-size: 12px; }
+  .late { color: var(--orange); font-weight: 600; }
+  .due { color: var(--green); font-weight: 600; }
+  .thumb { width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .thumb svg { width: 18px; height: 18px; }
+  .t1 { background: #CFE8D5; } .t2 { background: #E6E1C8; } .t3 { background: #D3E3EE; } .t4 { background: #EBD6CF; }
+  .btn-water { background: var(--green); color: #fff; font-size: 11.5px; font-weight: 700; border-radius: 14px; padding: 5px 9px; display: inline-flex; flex-shrink: 0; align-items: center; gap: 4px; }
+  .btn-water svg { width: 11px; height: 11px; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 10px; }
+  .tile { background: #fff; border-radius: 12px; padding: 9px 10px; height: 62px; position: relative; }
+  .tile .t { font-weight: 700; font-size: 12.5px; padding-right: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .s { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  .tile .bdg { position: absolute; top: 8px; right: 8px; background: var(--orange); color: #fff; font-size: 10px; font-weight: 700; border-radius: 9px; min-width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
+  .tile.none { background: transparent; border: 1.5px dashed #c9c9ce; }
+  .fab { position: absolute; right: 14px; bottom: 66px; width: 46px; height: 46px; border-radius: 23px; background: var(--green); color: #fff; font-size: 28px; font-weight: 300; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,.2); z-index: 3; }
+  .tabbar { position: absolute; bottom: 0; left: 0; right: 0; height: 56px; background: rgba(250,250,252,.97); border-top: 1px solid var(--line); display: flex; justify-content: space-around; padding-top: 6px; z-index: 4; }
+  .tab { display: flex; flex-direction: column; align-items: center; font-size: 9.5px; color: #8e8e93; gap: 2px; }
+  .tab svg { width: 20px; height: 20px; }
+  .tab.on { color: var(--green); font-weight: 600; }
+  .home-ind { position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); width: 90px; height: 4px; border-radius: 2px; background: #1d1d1f; z-index: 6; }
+  .caught { text-align: center; padding: 12px; font-size: 12px; color: var(--muted); }
+  .empty { text-align: center; padding: 30px 20px 0; color: var(--muted); font-size: 12.5px; }
+  .empty .big { width: 70px; height: 70px; margin: 0 auto 10px; border-radius: 35px; background: var(--green-soft); display: flex; align-items: center; justify-content: center; }
+  .empty .big svg { width: 36px; height: 36px; }
+  .pill-outline { border: 1.5px solid var(--green); color: var(--green); border-radius: 14px; padding: 6px 11px; font-size: 11.5px; font-weight: 700; }
+  .toggle { width: 34px; height: 20px; border-radius: 10px; background: #34C759; position: relative; flex-shrink: 0; }
+  .toggle::after { content: ""; position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .toggle.off { background: #E5E5EA; } .toggle.off::after { right: auto; left: 2px; }
+  .swipe-act { position: absolute; top: 0; bottom: 0; right: 0; width: 76px; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .shifted { transform: translateX(-76px); }
+  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.35); z-index: 7; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 18px 18px 0 0; z-index: 8; padding: 8px 16px 26px; }
+  .grabber { width: 36px; height: 5px; border-radius: 3px; background: #d1d1d6; margin: 0 auto 12px; }
+  .stepper { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border-radius: 12px; padding: 10px 14px; margin-top: 12px; }
+  .stepper .n { font-size: 24px; font-weight: 800; }
+  .stepper .pm { display: flex; border-radius: 8px; overflow: hidden; background: #e3e3e8; }
+  .stepper .pm span { width: 34px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .stepper .pm span + span { border-left: 1px solid #d1d1d6; }
+  .field { background: var(--bg); border-radius: 10px; padding: 9px 12px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .primary { background: var(--green); color: #fff; text-align: center; font-weight: 700; font-size: 14px; border-radius: 12px; padding: 12px; margin-top: 14px; }
+  .hist-dot { width: 10px; height: 10px; border-radius: 5px; flex-shrink: 0; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); margin: 0 10px; background: #fff; border-radius: 12px; padding: 6px 4px 8px; }
+  .cal .h { font-size: 9.5px; color: var(--muted); text-align: center; padding: 3px 0 5px; font-weight: 600; }
+  .cal .d { height: 36px; display: flex; flex-direction: column; align-items: center; font-size: 11.5px; padding-top: 3px; position: relative; }
+  .cal .off { background: #F1F1F4; }
+  .cal .today span.n { background: var(--green); color: #fff; border-radius: 10px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .cal .sel span.n { border: 1.5px solid var(--green); border-radius: 10px; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--green); }
+  .dots { display: flex; gap: 2px; margin-top: 3px; }
+  .dp { width: 5px; height: 5px; border-radius: 3px; background: var(--green); }
+  .dj { width: 5px; height: 5px; border-radius: 3px; border: 1.2px solid var(--green-2); background: transparent; opacity: .8; }
+  .lock { background: linear-gradient(160deg, #2E4A3B 0%, #1B2B24 55%, #12201A 100%); color: #fff; }
+  .lock .status { color: #fff; }
+  .lock .date { text-align: center; font-size: 13px; font-weight: 600; margin-top: 16px; opacity: .9; }
+  .lock .clock { text-align: center; font-size: 68px; font-weight: 700; letter-spacing: -2px; line-height: 1; margin-top: 2px; }
+  .notif { margin: 150px 10px 0; background: rgba(255,255,255,.82); color: var(--ink); border-radius: 18px; padding: 10px 12px; display: flex; gap: 10px; }
+  .appicon { width: 34px; height: 34px; border-radius: 8px; background: var(--green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .appicon svg { width: 20px; height: 20px; }
+  .signin { background: linear-gradient(170deg, #E8F4EC 0%, #CFE8D5 60%, #B7DAC1 100%); }
+  .gbtn { background: #fff; border-radius: 24px; margin: 0 22px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 9px; font-weight: 600; font-size: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+  .g { width: 18px; height: 18px; border-radius: 9px; border: 3px solid #4285F4; border-right-color: #34A853; border-bottom-color: #FBBC05; border-left-color: #EA4335; }
+  .hero { height: 132px; background: linear-gradient(160deg, #CFE8D5, #9FCBAE); display: flex; align-items: center; justify-content: center; }
+  .hero svg { width: 64px; height: 64px; }
+  .chip { display: inline-block; background: var(--green-soft); color: var(--green); font-weight: 700; font-size: 11px; border-radius: 10px; padding: 4px 9px; }
+  .tipcard { background: #fff; border-radius: 12px; margin: 0 10px 7px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; }
+  .tipicon { width: 30px; height: 30px; border-radius: 8px; background: var(--green-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--green); font-weight: 800; font-size: 13px; }
+  .footer { margin-top: 30px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15z" fill="#3D6B4F"/><path d="M5 19l9-9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="leafw" viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15z" fill="#fff"/><path d="M5 19l9-9" stroke="#3D6B4F" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s7 7.5 7 12a7 7 0 01-14 0c0-4.5 7-12 7-12z" fill="currentColor"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z M4 20.5V5.5M20 18v3H6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 3.28"/></symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3D6B4F"/></marker>
+  </defs>
+</svg>
+
+<div class="page">
+  <h1>Plant Watering Helper — Storyboard</h1>
+  <p class="lede">SwiftUI · iOS 17 · hosted Supabase. Twelve frames across three user flows covering every screen in the spec (Sign in, House, Room, Plant detail, Add/Edit Plant, Calendar, Learn, Settings, Rooms).</p>
+  <div class="legend">
+    <span><svg width="34" height="10"><line x1="0" y1="5" x2="30" y2="5" stroke="#3D6B4F" stroke-width="2" marker-end="url(#ah)"/></svg> user action → next screen</span>
+    <span><svg width="34" height="10"><line x1="0" y1="5" x2="30" y2="5" stroke="#3D6B4F" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ah)"/></svg> tab switch</span>
+    <span><span class="dp" style="display:inline-block"></span> past Watering &nbsp; <span class="dj" style="display:inline-block"></span> projected Due Date</span>
+  </div>
+
+  <!-- ================= FLOW 1 ================= -->
+  <div class="flow">
+    <div class="flow-title">Flow 1 — Getting started <small>first launch, adding a plant you already own</small></div>
+    <div class="flow-row">
+
+      <div class="frame">
+        <div class="label"><span class="num">1</span>Sign in</div>
+        <div class="phone signin">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div style="text-align:center; margin-top:92px;">
+            <div style="width:88px;height:88px;border-radius:24px;background:#3D6B4F;margin:0 auto;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(61,107,79,.35)"><svg width="52" height="52"><use href="#leafw"/></svg></div>
+            <div style="font-size:23px;font-weight:800;margin-top:18px;letter-spacing:-.4px">Plant Watering<br>Helper</div>
+            <div style="font-size:13px;color:#3a3a3c;margin-top:8px;padding:0 30px;line-height:1.4">Know when every plant needs water — on your schedule.</div>
+          </div>
+          <div style="position:absolute;bottom:60px;left:0;right:0">
+            <div class="gbtn"><span class="g"></span>Sign in with Google</div>
+          </div>
+          <div class="home-ind"></div>
+        </div>
+        <div class="caption">Google sign-in through Supabase Auth. A new account gets 7 reminder days (9:00, all on) created automatically.</div>
+      </div>
+
+      <div class="arrow"><svg><line x1="4" y1="11" x2="74" y2="11" stroke="#3D6B4F" stroke-width="2.2" marker-end="url(#ah)"/></svg><div class="a-lbl">signed in</div></div>
+
+      <div class="frame">
+        <div class="label"><span class="num">2</span>House — empty</div>
+        <div class="phone">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="bigtitle">House</div>
+          <div class="section"><span>Needs water</span></div>
+          <div class="group"><div class="caught">All caught up</div></div>
+          <div class="empty">
+            <div class="big"><svg><use href="#leaf"/></svg></div>
+            <div style="font-weight:700;color:#1d1d1f;font-size:14px">No plants yet</div>
+            <div style="margin-top:4px">Add the plants you already have.<br>You can say when you last watered them.</div>
+            <div style="margin-top:14px"><span class="btn-water" style="font-size:12.5px;padding:8px 14px">Add your first plant</span></div>
+          </div>
+          <div class="fab">+</div>
+          <div class="tabbar">
+            <div class="tab on"><svg><use href="#i-house"/></svg>House</div>
+            <div class="tab"><svg><use href="#i-cal"/></svg>Calendar</div>
+            <div class="tab"><svg><use href="#i-book"/></svg>Learn</div>
+            <div class="tab"><svg><use href="#i-gear"/></svg>Settings</div>
+          </div>
+          <div class="home-ind"></div>
+        </div>
+        <div class="caption">House is the starting tab. The floating <b>+</b> is always available for adding a plant.</div>
+      </div>
+
+      <div class="arrow"><svg><line x1="4" y1="11" x2="74" y2="11" stroke="#3D6B4F" stroke-width="2.2" marker-end="url(#ah)"/></svg><div class="a-lbl">tap +</div></div>
+
+      <div class="frame">
+        <div class="label"><span class="num">3</span>Add Plant</div>
+        <div class="phone">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="navbar"><span>Cancel</span><b>New Plant</b><span style="font-weight:700">Save</span></div>
+          <div style="text-align:center;margin:4px 0 8px"><div style="width:58px;height:58px;border-radius:29px;background:#e3e3e8;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:22px;color:#8e8e93">+</div><div style="font-size:11px;color:#3D6B4F;margin-top:4px;font-weight:600">Add photo</div></div>
+          <div class="group">
+            <div class="row"><span class="grow">Fern</span></div>
+            <div class="row"><span class="grow val">Boston fern</span></div>
+          </div>
+          <div class="section"><span>Care</span></div>
+          <div class="group">
+            <div class="row"><span class="grow">Room</span><span class="val">Living Room</span><span class="chev">›</span></div>
+            <div class="row"><span class="grow">Light need</span><span class="val">Bright indirect</span><span class="chev">›</span></div>
+            <div class="row"><span class="grow">Water every</span><span style="font-weight:700">7 days</span><span class="val" style="margin-left:6px">− +</span></div>
+            <div class="row" style="background:#F3FAF5"><span class="grow"><b>Last watered</b></span><span style="color:#3D6B4F;font-weight:600">Nov 6</span></div>
+          </div>
+          <div class="section"><span>Notes</span></div>
+          <div class="group"><div class="row"><span class="grow val">Likes a misting</span></div></div>
+          <div class="home-ind"></div>
+        </div>
+        <div class="caption">The Room picker includes “+ New room…”. <b>Last watered</b> set to 5 days ago creates the first Watering, so the plant is due in 2 days, not today.</div>
+      </div>
+
+      <div class="arrow"><svg><line x1="4" y1="11" x2="74" y2="11" stroke="#3D6B4F" stroke-width="2.2" marker-end="url(#ah)"/></svg><div class="a-lbl">Save →<br>open plant</div></div>
+
+      <div class="frame">
+        <div class="label"><span class="num">4</span>Plant detail</div>
+        <div class="phone">
+          <div class="island"></div>
+          <div class="hero"><svg><use href="#leaf"/></svg></div>
+          <div style="position:absolute;top:40px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:13px;color:#3D6B4F;font-weight:600"><span>‹ Living Room</span><span>Edit ···</span></div>
+          <div style="padding:10px 14px 4px">
+            <div style="font-size:21px;font-weight:800">Fern</div>
+            <div style="font-size:11.5px;color:#6e6e73;margin-top:2px">Boston fern · Living Room · Bright indirect · every 7 days</div>
+            <div style="margin-top:8px"><span class="chip">Due in 2 days · Fri, Nov 13</span></div>
+            <div style="display:flex;gap:8px;margin-top:10px"><span class="btn-water" style="flex:1;justify-content:center;padding:9px"><svg><use href="#drop"/></svg>Water</span><span class="pill-outline" style="flex:1;text-align:center;padding:8px">Postpone</span></div>
+          </div>
+          <div class="section"><span>Care history</span></div>
+          <div class="group">
+            <div class="row"><span class="hist-dot" style="background:#3D6B4F"></span><span class="grow"><div class="t">Watered</div><div class="s">Fri, Nov 6 · added with plant</div></span></div>
+          </div>
+          <div class="section"><span>Notes</span></div>
+          <div class="group"><div class="row"><span class="grow val">Likes a misting</span></div></div>
+          <div class="home-ind"></div>
+        </div>
+        <div class="caption">Long-press <b>Water</b> to pick a past date. Swipe a history row to edit or delete it. Delete Plant is in the ··· menu.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= FLOW 2 ================= -->
+  <div class="flow">
+    <div class="flow-title">Flow 2 — Daily care <small>the main job: water what’s due, push back what isn’t</small></div>
+    <div class="flow-row">
+
+      <div class="frame">
+        <div class="label"><span class="num">5</span>Daily reminder</div>
+        <div class="phone lock">
+          <div class="island"></div>
+          <div class="status"><span></span><span>●●● ▮</span></div>
+          <div class="date">Wednesday, November 11</div>
+          <div class="clock">8:30</div>
+          <div class="notif" style="margin-top:120px">
+            <div class="appicon"><svg><use href="#leafw"/></svg></div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;font-size:9.5px;color:#6e6e73;font-weight:600;white-space:nowrap"><span>PLANT WATERING HELPER</span><span>now</span></div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px">Pothos and 2 others need water</div>
+              <div style="font-size:11.5px;color:#3a3a3c;margin-top:1px">Tap to see what’s due today.</div>
+            </div>
+          </div>
+          <div class="home-ind" style="background:#fff"></div>
+        </div>
+        <div class="caption">One grouped notification per day, sent at that weekday’s time. A reminder that falls on an Off Day moves to the next on-day. Overdue plants aren’t re-notified.</div>
+      </div>
+
+      <div class="arrow"><svg><line x1="4" y1="11" x2="74" y2="11" stroke="#3D6B4F" stroke-width="2.2" marker-end="url(#ah)"/></svg><div class="a-lbl">tap<br>notification</div></div>
+
+      <div class="frame">
+        <div class="label"><span class="num">6</span>House — Needs water</div>
+        <div class="phone">
+          <div class="island"></div>
+          <div class="status"><span>8:30</span><span>●●● ▮</span></div>
+          <div class="bigtitle">House</div>
+          <div class="section"><span>Needs water · 3</span></div>
+          <div class="group">
+            <div class="row"><div class="thumb t2"><svg><use href="#leaf"/></svg></div><span class="grow"><div class="t">Pothos</div><div class="s"><span class="late">1 day late</span> · Kitchen</div></span><span class="btn-water"><svg><use href="#drop"/></svg>Water</span></div>
+            <div class="row"><div class="thumb t1"><svg><use href="#leaf"/></svg></div><span class="grow"><div class="t">Monstera</div><div class="s"><span class="due">Due today</span> · Living Room</div></span><span class="btn-water"><svg><use href="#drop"/></svg>Water</span></div>
+            <div class="row" style="padding:0;overflow:hidden">
+              <div class="swipe-act" style="background:#C8781E">Postpone</div>
+              <div class="row shifted" style="width:100%;border:0"><div class="thumb t3"><svg><use href="#leaf"/></svg></div><span class="grow"><div class="t">Snake plant</div><div class="s"><span class="due">Due today</span> · Bedroom</div></span><span class="btn-water"><svg><use href="#drop"/></svg>Water</span></div>
+            </div>
+          </div>
+          <div class="section"><span>Rooms</span></div>
+          <div class="tiles">
+            <div class="tile"><div class="t">Bedroom</div><div class="s">3 plants</div><div class="bdg">1</div></div>
+            <div class="tile"><div class="t">Kitchen</div><div class="s">2 plants</div><div class="bdg">1</div></div>
+            <div class="tile"><div class="t">Living Room</div><div class="s">4 plants</div><div class="bdg">1</div></div>
+            <div class="tile none"><div class="t" style="color:#6e6e73">No Room</div><div class="s">1 plant</div></div>
+          </div>
+          <div class="fab">+</div>
+          <div class="tabbar">
+            <div class="tab on"><svg><use href="#i-house"/></svg>House</div>
+            <div class="tab"><svg><use href="#i-cal"/></svg>Calendar</div>
+            <div class="tab"><svg><use href="#i-book"/></svg>Learn</div>
+            <div class="tab"><svg><use href="#i-gear"/></svg>Settings</div>
+          </div>
+          <div class="home-ind"></div>
+        </div>
+        <div class="caption">One tap on <b>Water</b> logs a Watering now and the row leaves the list. Swipe left to <b>Postpone</b>. Room tiles are A–Z with badges for due plants, and No Room is last.</div>
+      </div>
+
+      <div class="arrow"><svg><line x1="4" y1="11" x2="74" y2="11" stroke="#3D6B4F" stroke-width="2.2" marker-end="url(#ah)"/></svg><div class="a-lbl">swipe →<br>Postpone</div></div>
+
+      <div class="frame">
+        <div class="label"><span class="num">7</span>Postpone sheet</div>
+        <div class="phone">
+          <div class="island"></div>
+          <div class="status"><span>8:31</span><span>●●● ▮</span></div>
+          <div class="bigtitle">House</div>
+          <div class="section"><span>Needs water · 3</span></div>
+          <div class="group" style="height:120px"></div>
+          <div class="dim"></div>
+          <div class="sheet">
+            <div class="grabber"></div>
+            <div style="font-size:17px;font-weight:800">Postpone Snake plant</div>
+            <div style="font-size:12px;color:#6e6e73;margin-top:3px">Checked the soil and it’s still damp? Push it back.</div>
+            <div class="stepper"><div><div class="n">3 days</div><div style="font-size:11px;color:#6e6e73">New due date: Sat, Nov 14</div></div><div class="pm"><span>−</span><span>+</span></div></div>
+            <div class="field">Note (optional): soil still damp</div>
+            <div class="primary">Postpone</div>
+          </div>
+          <div class="home-ind" style="z-index:9"></div>
+        </div>
+        <div class="caption">Counts from <b>today</b>, from 1 to 14 days. It’s saved in Care History so you can spot patterns, and the next Watering clears it. To change one, delete it and make a new one.</div>
+      </div>
+
+      <div class="arrow"><svg><line x1="4" y1="11" x2="74" y2="11" stroke="#3D6B4F" stroke-width="2.2" marker-end="url(#ah)"/></svg><div class="a-lbl">tap a<br>room tile</div></div>
+
+      <div class="frame">
+        <div class="label"><span class="num">8</span>Room</div>
+        <div class="phone">
+          <div class="island"></div>
+          <div class="status"><span>8:32</span><span>●●● ▮</span></div>
+          <div class="navbar"><span>‹ House</span><b></b><span></span></div>
+          <div class="bigtitle">Living Room</div>
+          <div class="section"><span>4 plants · by due date</span></div>
+          <div class="group">
+            <div class="row"><div class="thumb t1"><svg><use href="#leaf"/></svg></div><span class="grow"><div class="t">Monstera</div><div class="s due">Due today</div></span><span class="chev">›</span></div>
+            <div class="row"><div class="thumb t3"><svg><use href="#leaf"/></svg></div><span class="grow"><div class="t">Fern</div><div class="s">in 2 days</div></span><span class="chev">›</span></div>
+            <div class="row"><div class="thumb t4"><svg><use href="#leaf"/></svg></div><span class="grow"><div class="t">Pilea</div><div class="s">in 4 days</div></span><span class="chev">›</span></div>
+            <div class="row"><div class="thumb t2"><svg><use href="#leaf"/></svg></div><span class="grow"><div class="t">ZZ plant</div><div class="s">in 11 days</div></span><span class="chev">›</span></div>
+          </div>
+          <div class="tabbar">
+            <div class="tab on"><svg><use href="#i-house"/></svg>House</div>
+            <div class="tab"><svg><use href="#i-cal"/></svg>Calendar</div>
+            <div class="tab"><svg><use href="#i-book"/></svg>Learn</div>
+            <div class="tab"><svg><use href="#i-gear"/></svg>Settings</div>
+          </div>
+          <div class="home-ind"></div>
+        </div>
+        <div class="caption">A room’s plants, soonest due first. Tapping one opens <b>Plant detail</b> (frame 4).</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= FLOW 3 ================= -->
+  <div class="flow">
+    <div class="flow-title">Flow 3 — Plan, learn, organize <small>the other three tabs</small></div>
+    <div class="flow-row">
+
+      <div class="frame">
+        <div class="label"><span class="num">9</span>Calendar</div>
+        <div class="phone">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="bigtitle">Calendar</div>
+          <div style="display:flex;justify-content:space-between;padding:0 18px 6px;font-size:13px;font-weight:700"><span>November 2026</span><span style="color:#3D6B4F">‹ ›</span></div>
+          <div class="cal">
+            <div class="h">S</div><div class="h">M</div><div class="h">T</div><div class="h">W</div><div class="h">T</div><div class="h">F</div><div class="h">S</div>
+            <div class="d"><span class="n">1</span><div class="dots"><i class="dp"></i></div></div>
+            <div class="d"><span class="n">2</span></div>
+            <div class="d"><span class="n">3</span><div class="dots"><i class="dp"></i><i class="dp"></i></div></div>
+            <div class="d off"><span class="n">4</span></div>
+            <div class="d"><span class="n">5</span><div class="dots"><i class="dp"></i></div></div>
+            <div class="d"><span class="n">6</span><div class="dots"><i class="dp"></i></div></div>
+            <div class="d"><span class="n">7</span></div>
+            <div class="d"><span class="n">8</span><div class="dots"><i class="dp"></i><i class="dp"></i></div></div>
+            <div class="d"><span class="n">9</span></div>
+            <div class="d"><span class="n">10</span><div class="dots"><i class="dp"></i></div></div>
+            <div class="d off today"><span class="n">11</span></div>
+            <div class="d"><span class="n">12</span><div class="dots"><i class="dj"></i></div></div>
+            <div class="d"><span class="n">13</span><div class="dots"><i class="dj"></i></div></div>
+            <div class="d sel"><span class="n">14</span><div class="dots"><i class="dj"></i><i class="dj"></i></div></div>
+            <div class="d"><span class="n">15</span><div class="dots"><i class="dj"></i></div></div>
+            <div class="d"><span class="n">16</span></div>
+            <div class="d"><span class="n">17</span><div class="dots"><i class="dj"></i><i class="dj"></i></div></div>
+            <div class="d off"><span class="n">18</span></div>
+            <div class="d"><span class="n">19</span><div class="dots"><i class="dj"></i></div></div>
+            <div class="d"><span class="n">20</span><div class="dots"><i class="dj"></i></div></div>
+            <div class="d"><span class="n">21</span></div>
+            <div class="d"><span class="n">22</span><div class="dots"><i class="dj"></i></div></div>
+            <div class="d"><span class="n">23</span></div>
+            <div class="d"><span class="n">24</span><div class="dots"><i class="dj"></i><i class="dj"></i></div></div>
+            <div class="d off"><span class="n">25</span></div>
+            <div class="d"><span class="n">26</span><div class="dots"><i class="dj"></i></div></div>
+            <div class="d"><span class="n">27</span><div class="dots"><i class="dj"></i></div></div>
+            <div class="d"><span class="n">28</span><div class="dots"><i class="dj"></i></div></div>
+          </div>
+          <div class="section"><span>Sat, Nov 14 · projected</span></div>
+          <div class="group">
+            <div class="row" style="min-height:30px"><div class="thumb t3" style="width:24px;height:24px"><svg style="width:13px;height:13px"><use href="#leaf"/></svg></div><span class="grow t">Snake plant</span><span class="chev">›</span></div>
+            <div class="row" style="min-height:30px"><div class="thumb t4" style="width:24px;height:24px"><svg style="width:13px;height:13px"><use href="#leaf"/></svg></div><span class="grow t">Pilea</span><span class="chev">›</span></div>
+          </div>
+          <div class="tabbar">
+            <div class="tab"><svg><use href="#i-house"/></svg>House</div>
+            <div class="tab on"><svg><use href="#i-cal"/></svg>Calendar</div>
+            <div class="tab"><svg><use href="#i-book"/></svg>Learn</div>
+            <div class="tab"><svg><use href="#i-gear"/></svg>Settings</div>
+          </div>
+          <div class="home-ind"></div>
+        </div>
+        <div class="caption">Solid dots are past Waterings and hollow dots are projected due dates for the next 30 days. Wednesdays are shaded as Off Days. Tap a day to see its plants. It’s read-only and answers “is Saturday heavy?”</div>
+      </div>
+
+      <div class="arrow"><svg><line x1="4" y1="11" x2="74" y2="11" stroke="#3D6B4F" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#ah)"/></svg><div class="a-lbl">Learn tab</div></div>
+
+      <div class="frame">
+        <div class="label"><span class="num">10</span>Learn</div>
+        <div class="phone">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="bigtitle">Learn</div>
+          <div class="section"><span>Care tips for beginners</span></div>
+          <div class="tipcard"><div class="tipicon">1</div><div style="flex:1"><div class="t" style="font-weight:700;font-size:12.5px">How to check if soil is dry</div><div style="font-size:10.5px;color:#6e6e73">The two-knuckle test, and when to trust it</div></div><span class="chev">›</span></div>
+          <div class="tipcard"><div class="tipicon">2</div><div style="flex:1"><div style="font-weight:700;font-size:12.5px">Signs of overwatering</div><div style="font-size:10.5px;color:#6e6e73">Yellow leaves, soggy soil, fungus gnats</div></div><span class="chev">›</span></div>
+          <div class="tipcard"><div class="tipicon">3</div><div style="flex:1"><div style="font-weight:700;font-size:12.5px">Signs of underwatering</div><div style="font-size:10.5px;color:#6e6e73">Crispy edges and drooping</div></div><span class="chev">›</span></div>
+          <div class="tipcard"><div class="tipicon">4</div><div style="flex:1"><div style="font-weight:700;font-size:12.5px">What each Light Need means</div><div style="font-size:10.5px;color:#6e6e73">Low → Direct sun, and “Adaptable”</div></div><span class="chev">›</span></div>
+          <div class="tipcard"><div class="tipicon">5</div><div style="flex:1"><div style="font-weight:700;font-size:12.5px">Adjusting your interval by season</div><div style="font-size:10.5px;color:#6e6e73">Plants drink less in winter</div></div><span class="chev">›</span></div>
+          <div class="tipcard"><div class="tipicon">6</div><div style="flex:1"><div style="font-weight:700;font-size:12.5px">Why drainage holes matter</div><div style="font-size:10.5px;color:#6e6e73">Root rot starts at the bottom</div></div><span class="chev">›</span></div>
+          <div class="tabbar">
+            <div class="tab"><svg><use href="#i-house"/></svg>House</div>
+            <div class="tab"><svg><use href="#i-cal"/></svg>Calendar</div>
+            <div class="tab on"><svg><use href="#i-book"/></svg>Learn</div>
+            <div class="tab"><svg><use href="#i-gear"/></svg>Settings</div>
+          </div>
+          <div class="home-ind"></div>
+        </div>
+        <div class="caption">8–12 Care Tips that ship with the app, so there’s no database table. A tip opens its full text, and the optional <b>Read more</b> link opens in Safari.</div>
+      </div>
+
+      <div class="arrow"><svg><line x1="4" y1="11" x2="74" y2="11" stroke="#3D6B4F" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#ah)"/></svg><div class="a-lbl">Settings tab</div></div>
+
+      <div class="frame">
+        <div class="label"><span class="num">11</span>Settings</div>
+        <div class="phone">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="bigtitle">Settings</div>
+          <div class="section"><span>Reminders</span></div>
+          <div class="group">
+            <div class="row" style="min-height:30px;padding:5px 10px"><span class="grow">Sunday</span><span class="val" style="margin-right:8px">10:00 AM</span><span class="toggle"></span></div>
+            <div class="row" style="min-height:30px;padding:5px 10px"><span class="grow">Monday</span><span class="val" style="margin-right:8px">8:30 AM</span><span class="toggle"></span></div>
+            <div class="row" style="min-height:30px;padding:5px 10px"><span class="grow">Tuesday</span><span class="val" style="margin-right:8px">8:30 AM</span><span class="toggle"></span></div>
+            <div class="row" style="min-height:30px;padding:5px 10px"><span class="grow" style="color:#8e8e93">Wednesday</span><span class="val" style="margin-right:8px">Off</span><span class="toggle off"></span></div>
+            <div class="row" style="min-height:30px;padding:5px 10px"><span class="grow">Thursday</span><span class="val" style="margin-right:8px">8:30 AM</span><span class="toggle"></span></div>
+            <div class="row" style="min-height:30px;padding:5px 10px"><span class="grow">Friday</span><span class="val" style="margin-right:8px">9:00 AM</span><span class="toggle"></span></div>
+            <div class="row" style="min-height:30px;padding:5px 10px"><span class="grow">Saturday</span><span class="val" style="margin-right:8px">10:00 AM</span><span class="toggle"></span></div>
+          </div>
+          <div class="section"><span>Organize</span></div>
+          <div class="group"><div class="row" style="background:#F3FAF5"><span class="grow"><b>Rooms</b></span><span class="val">4</span><span class="chev">›</span></div></div>
+          <div class="section"><span>Account</span></div>
+          <div class="group"><div class="row"><span class="grow val">you@gmail.com</span><span style="color:#C0392B;font-weight:600">Sign out</span></div></div>
+          <div class="tabbar">
+            <div class="tab"><svg><use href="#i-house"/></svg>House</div>
+            <div class="tab"><svg><use href="#i-cal"/></svg>Calendar</div>
+            <div class="tab"><svg><use href="#i-book"/></svg>Learn</div>
+            <div class="tab on"><svg><use href="#i-gear"/></svg>Settings</div>
+          </div>
+          <div class="home-ind"></div>
+        </div>
+        <div class="caption">Each weekday has its own reminder time or is an Off Day. Settings are saved to Supabase, and any change reschedules reminders.</div>
+      </div>
+
+      <div class="arrow"><svg><line x1="4" y1="11" x2="74" y2="11" stroke="#3D6B4F" stroke-width="2.2" marker-end="url(#ah)"/></svg><div class="a-lbl">tap Rooms</div></div>
+
+      <div class="frame">
+        <div class="label"><span class="num">12</span>Rooms</div>
+        <div class="phone">
+          <div class="island"></div>
+          <div class="status"><span>9:42</span><span>●●● ▮</span></div>
+          <div class="navbar"><span>‹ Settings</span><b></b><span style="font-size:20px;font-weight:400">+</span></div>
+          <div class="bigtitle">Rooms</div>
+          <div class="group">
+            <div class="row"><span class="grow t">Bedroom</span><span class="val">3 plants</span><span class="chev">›</span></div>
+            <div class="row"><span class="grow t">Kitchen</span><span class="val">2 plants</span><span class="chev">›</span></div>
+            <div class="row"><span class="grow t">Living Room</span><span class="val">4 plants</span><span class="chev">›</span></div>
+            <div class="row" style="padding:0;overflow:hidden">
+              <div class="swipe-act" style="background:#C0392B">Delete</div>
+              <div class="row shifted" style="width:100%;border:0"><span class="grow t">Office</span><span class="val">1 plant</span><span class="chev">›</span></div>
+            </div>
+          </div>
+          <div style="margin:14px 10px 0;background:#fff;border-radius:14px;padding:14px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.12)">
+            <div style="font-weight:700;font-size:13.5px">Delete “Office”?</div>
+            <div style="font-size:11.5px;color:#3a3a3c;margin-top:4px">1 plant will move to No Room.</div>
+            <div style="display:flex;border-top:1px solid #E3E3E8;margin:12px -14px -14px"><span style="flex:1;padding:10px;color:#3D6B4F;font-size:13px">Cancel</span><span style="flex:1;padding:10px;color:#C0392B;font-weight:700;font-size:13px;border-left:1px solid #E3E3E8">Delete</span></div>
+          </div>
+          <div class="home-ind"></div>
+        </div>
+        <div class="caption">Create (<b>+</b>), rename (tap), delete (swipe). Deleting a room never deletes its plants; they move to No Room. Rooms can also be created inline from the plant form.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">Mock data for illustration. Times and dates are examples (today = Wed, Nov 11, 2026; Wednesday is an Off Day). Terms follow GLOSSARY.md; behavior follows docs/SPEC.md §6–§8.</div>
+</div>
+</body>
+</html>

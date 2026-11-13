@@ -1,0 +1,84 @@
+# Plant Watering Helper
+
+A personal app that tells one person when each of their indoor plants needs water, based on a watering interval they choose themselves.
+
+## Language
+
+### Plants and places
+
+**Plant**:
+A single indoor plant the user cares for, with a name and a watering interval.
+_Avoid_: Item, entry, pot
+
+**Plant Icon**:
+One of the built-in illustrations the user picks to stand for a Plant when it has no photo.
+_Avoid_: Avatar, thumbnail, emoji
+
+**Watering Interval**:
+The number of days the user wants between waterings of a Plant, chosen by the user (not looked up).
+_Avoid_: Frequency, schedule, waterEveryDays (in prose)
+
+**Room**:
+A named place where Plants live, managed by the user and reusable across Plants. A Plant may have no Room.
+_Avoid_: Location, area, zone, home
+
+**No Room**:
+The group of Plants that are not assigned to any Room.
+_Avoid_: Unassigned, uncategorized
+
+**Light Need**:
+The light condition a Plant prefers, if recorded: Low, Medium, Bright indirect, Direct sun, or Adaptable (no strong preference, as long as it stays consistent).
+_Avoid_: Sunlight, exposure
+
+### Care history
+
+**Watering**:
+A record that a Plant was watered at a specific moment, possibly in the past.
+_Avoid_: Log, WateringLog (in prose), event, check-in
+
+**Last Watered**:
+The moment of a Plant's most recent Watering; never stored on its own.
+_Avoid_: Last watered date field
+
+**Postponement**:
+A record that the user checked a Plant, decided it didn't need water yet, and pushed its Due Date a chosen number of days from that day.
+_Avoid_: Snooze, skip, delay
+
+**Due Date**:
+The day a Plant next needs water: Last Watered plus the Watering Interval, or the latest Postponement's date if that is later. A Watering clears any earlier Postponement.
+_Avoid_: Next watering, deadline
+
+**Care History**:
+The combined, time-ordered list of a Plant's Waterings and Postponements.
+_Avoid_: Log, timeline
+
+**Projected Due Date**:
+An estimated future Due Date found by repeating a Plant's Watering Interval forward from its Due Date; it changes whenever a Watering or Postponement is recorded.
+_Avoid_: Forecast, scheduled watering
+
+**Overdue**:
+A Plant whose Due Date is before today.
+
+**Needs Water**:
+The set of Plants that are due today or Overdue, across all Rooms.
+_Avoid_: To-do, due list
+
+### Reminders
+
+**Reminder**:
+A notification on the user's phone telling them a Plant is due.
+_Avoid_: Alert, push (the reminders are local, not push)
+
+**Reminder Time**:
+The time of day Reminders fire on a given weekday, as set by the user in Settings.
+_Avoid_: Alarm, notification time
+
+**Off Day**:
+A weekday on which the user has turned Reminders off; a Reminder that would fall on it moves to the next day that is not an Off Day.
+_Avoid_: Quiet day, skip day
+
+### Learning
+
+**Care Tip**:
+A short, general piece of plant-care guidance for beginners that ships with the app, optionally linking to an outside source; never tied to a specific Plant.
+_Avoid_: Wiki, article, plant info

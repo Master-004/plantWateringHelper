@@ -1,0 +1,81 @@
+import SwiftUI
+
+/// Google sign-in through Supabase Auth. Without Supabase configured, the button opens sample data.
+struct SignInView: View {
+    @Environment(PlantStore.self) private var store
+    @State private var isSigningIn = false
+
+    private var footnote: String {
+        if store.isMisconfigured {
+            return "Supabase isn't configured (Secrets.xcconfig is missing), so this opens sample data."
+        }
+        return store.isConnected ? "Your plants are saved to your account." : "Demo mode with sample data."
+    }
+
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [Color(red: 0.91, green: 0.96, blue: 0.93),
+                                    Color(red: 0.72, green: 0.85, blue: 0.76)],
+                           startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+
+            VStack(spacing: 18) {
+                Spacer()
+                Image("can_resting")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 160, height: 160)
+                    .accessibilityHidden(true)
+                Text("Plant Watering\nHelper")
+                    .font(.largeTitle.bold())
+                    .multilineTextAlignment(.center)
+                Text("Know when every plant needs water — on your schedule.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 40)
+                Spacer()
+                if let error = store.signInError {
+                    Text(error)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 28)
+                }
+                Button {
+                    isSigningIn = true
+                    Task {
+                        await store.signIn()
+                        isSigningIn = false
+                    }
+                } label: {
+                    HStack(spacing: 10) {
+                        if isSigningIn {
+                            ProgressView()
+                        } else {
+                            Image(systemName: "g.circle.fill").font(.title3)
+                        }
+                        Text("Sign in with Google").font(.headline)
+                    }
+                    .foregroundStyle(.primary)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(.white, in: Capsule())
+                    .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+                }
+                .disabled(isSigningIn)
+                .padding(.horizontal, 28)
+                Text(footnote)
+                    .font(.caption2)
+                    .foregroundStyle(store.isMisconfigured ? .red : .secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 28)
+                    .padding(.bottom, 12)
+            }
+        }
+    }
+}
+
+#Preview {
+    SignInView().environment(PlantStore.mock())
+}

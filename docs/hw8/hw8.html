@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HW 8 — Plant Watering Helper</title>
+<style>
+@page { size: Letter; margin: 0.6in 0.65in; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1d1d1f; font-size: 10pt; line-height: 1.42; margin: 0; }
+h1 { font-size: 22pt; color: #3D6B4F; margin: 0 0 6pt; letter-spacing: -0.3px; }
+h2 { font-size: 15pt; color: #3D6B4F; margin: 16pt 0 6pt; border-bottom: 1.5px solid #DCEFE2; padding-bottom: 3pt; }
+h3 { font-size: 12pt; margin: 12pt 0 4pt; }
+h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+h4, h5, h6 { font-size: 10.5pt; margin: 10pt 0 3pt; }
+p { margin: 4pt 0 6pt; }
+code { font-family: Menlo, monospace; font-size: 8.8pt; background: #F2F4F2; padding: 0 3px; border-radius: 3px; }
+pre { font-family: Menlo, monospace; font-size: 8.3pt; background: #F6F8F6; border: 1px solid #E3E8E4; border-radius: 6px; padding: 8pt 10pt; white-space: pre-wrap; page-break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.2pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #DCEFE2; text-align: left; padding: 4pt 6pt; border: 1px solid #C9DCCF; }
+td { padding: 4pt 6pt; border: 1px solid #E1E6E2; vertical-align: top; }
+blockquote { margin: 6pt 0; padding: 6pt 12pt; background: #FFFBEA; border-left: 3px solid #C9B458; border-radius: 4px; }
+ul, ol { margin: 4pt 0 6pt 16pt; padding: 0; } li { margin: 2pt 0; }
+hr { border: 0; border-top: 1px solid #E3E3E8; margin: 10pt 0; }
+.ref { color: #3D6B4F; }
+.section { page-break-before: always; }
+.kicker { color: #6e6e73; font-size: 10pt; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 2pt; }
+.cover { display: flex; flex-direction: column; height: 9.6in; }
+.cover h1 { font-size: 32pt; margin-top: 0.6in; }
+.cover .author { font-size: 12pt; font-weight: 600; color: #1d1d1f; margin: 2pt 0 10pt; }
+.cover .sub { font-size: 13pt; color: #3a3a3c; }
+.cover .hero { display: flex; gap: 14pt; margin: 22pt 0; }
+.cover .hero img { width: 31%; border-radius: 14pt; border: 1px solid #ddd; }
+.toc { font-size: 11pt; } .toc li { margin: 4pt 0; }
+.full { width: 100%; display: block; margin: 6pt auto; }
+.storyboard { height: 8.15in; width: auto; display: block; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6pt 10pt; margin-top: 6pt; }
+.shot { margin: 0; text-align: center; page-break-inside: avoid; }
+.shot img { width: 88%; border-radius: 12pt; border: 1px solid #d8d8dc; }
+.shot figcaption { font-size: 8.5pt; color: #3a3a3c; margin-top: 3pt; line-height: 1.3; }
+.adr { border: 1px solid #E1E6E2; border-radius: 6px; padding: 2pt 10pt 6pt; margin: 8pt 0; page-break-inside: avoid; }
+.note { background: #F3FAF5; border: 1px solid #DCEFE2; border-radius: 6px; padding: 8pt 10pt; margin: 8pt 0; }
+</style></head><body>
+
+<div class="cover">
+  <div class="kicker">HW 8 · Project 2 kickoff · Option 2 (own app)</div>
+  <h1>Plant Watering Helper</h1>
+  <div class="author">Toby Alder · November 2026</div>
+  <div class="sub">A SwiftUI app on hosted Supabase that tells one person when each indoor plant needs water, on a schedule that fits their week.</div>
+  <div class="hero">
+    <img src="file:///Users/is543/Documents/PlantWateringHelper/docs/shell/02-house.png"><img src="file:///Users/is543/Documents/PlantWateringHelper/docs/shell/04-plant-detail.png"><img src="file:///Users/is543/Documents/PlantWateringHelper/docs/shell/07-calendar.png">
+  </div>
+  <h3>Contents</h3>
+  <ol class="toc">
+    <li>Agentic AI IDE setup</li>
+    <li>Storyboard</li>
+    <li>Spec: grilling process (before → after), the spec, glossary, and decision records</li>
+    <li>Data design</li>
+    <li>UI started in SwiftUI</li>
+  </ol>
+</div>
+
+<div class="section">
+  <div class="kicker">Part 1</div>
+  <h1>Agentic AI IDE setup</h1>
+  <p>This project is built with <b>Claude Code</b>, an agentic AI coding tool, running in the Claude desktop app on macOS. It sits beside Xcode 27 and works directly in the project folder: it reads and writes files, runs shell commands such as <code>xcodebuild</code> and <code>xcrun simctl</code>, and loads reusable <i>skills</i>.</p>
+  <h3>How it was used for HW 8</h3>
+  <ul>
+    <li><b>Spec work:</b> ran the <code>grill-with-docs</code> workflow (the <i>grilling</i> and <i>domain-modeling</i> skills) for five question rounds, then wrote the implementation spec, glossary, and ADRs (Part 3).</li>
+    <li><b>Diagrams:</b> generated the ERD (Part 4) and the storyboard (Part 2) from the spec, rendered locally to PNG.</li>
+    <li><b>Code:</b> created the Xcode project and SwiftUI shell, built it with <code>xcodebuild</code>, ran it on the iOS Simulator, and captured the screenshots in Part 5.</li>
+  </ul>
+  <h3>Project layout</h3>
+  <pre>PlantWateringHelper/
+├── PlantWateringHelper.xcodeproj
+├── PlantWateringHelper/
+│   ├── App/            PlantWateringHelperApp.swift (TabView shell), DemoLaunch.swift
+│   ├── Model/          Models.swift, CareSchedule.swift (Due Date rules), Tip.swift
+│   ├── Store/          PlantStore.swift (@Observable, in-memory), MockData.swift
+│   ├── Views/
+│   │   ├── House/      HouseView, NeedsWaterRow, RoomTile, RoomView
+│   │   ├── Plant/      PlantDetailView, PlantFormView, WateringSheet, PostponeSheet
+│   │   ├── Calendar/   CareCalendarView
+│   │   ├── Learn/      LearnView, TipDetailView
+│   │   ├── Settings/   SettingsView, ReminderDayRow, RoomsView
+│   │   └── Shared/     Components, SignInView
+│   ├── Resources/      Tips.json
+│   └── Assets.xcassets
+├── GLOSSARY.md
+└── docs/  SPEC.md · PROCESS.md · adr/ · diagrams/ · storyboard/ · shell/</pre>
+</div>
+
+<div class="section">
+  <div class="kicker">Part 2</div>
+  <h1>Storyboard</h1>
+  <p>Twelve frames across three flows: <b>Getting started</b>, <b>Daily care</b>, and <b>Plan, learn, organize</b>. Together they cover all nine screens in the spec. Solid arrows are user actions; dashed arrows are tab switches.</p>
+  <img class="storyboard" src="file:///Users/is543/Documents/PlantWateringHelper/docs/storyboard/storyboard.png">
+</div>
+
+<div class="section">
+  <div class="kicker">Part 3 · Spec</div>
+  <h1>How the spec was made: grilling → spec</h1>
+<p>The spec started from a half-page of early notes. It was stress-tested in five rounds of <strong>grill-with-docs</strong> (the <em>grilling</em> + <em>domain-modeling</em> skills) in Claude Code. Each round asked every open question that could be settled at that point, with a recommended answer for each, and the answers reshaped the next round. As terms were settled they went into <span class='ref'>GLOSSARY.md</span>. Hard-to-reverse choices became ADRs. Finally the settled design was written up as an implementation spec, <span class='ref'>SPEC.md</span>, with the sections <em>to-spec</em> produces: problem, users, goals and non-goals, entities, rules, screens, CRUD flows, edge cases, acceptance criteria, and milestones.</p>
+<h2>Before: the starting notes</h2>
+<blockquote><p><strong>Plant Watering Helper — early decisions.</strong> Needs to be hosted.</p>
+<ul><li>Indoor plants only — no weather-based schedules, no plant-care database (watering interval entered manually).</li><li>Login: Sign in with Google via Supabase Auth.</li><li>Reminders: local notifications per plant, rescheduled when a plant is watered or data refreshes.</li><li>Stack (proposed): SwiftUI + Supabase (Postgres, Auth, Storage for photos).</li></ul>
+<p><strong>Draft data:</strong> Plant (name, species, room, photo, waterEveryDays, lastWatered, light needs, notes) · WateringLog (plant, date, wateredBy, note) · User / Household (if sharing)</p>
+<p><strong>Open questions:</strong> Shared household vs. just me? Photos in v1?</p></blockquote>
+<h2>The rounds</h2>
+<table><thead><tr><th>Round</th><th>Questions</th><th>What it settled</th></tr></thead><tbody><tr><td>1</td><td>9</td><td>Solo vs. household, photos, what "hosted" means, offline, stored vs. derived dates, reminder timing, backdating, snooze, room/light fields</td></tr><tr><td>2</td><td>10</td><td>How postponing works, weekday reminder times, deleting rooms, a Home level, the light list, first watering, delete vs. archive, phone distribution, stack, where settings live</td></tr><tr><td>3</td><td>9</td><td>Plant graveyard (later dropped), hosting plan, screen list, tables, editing history, grouped reminders, out-of-scope list</td></tr><tr><td>4</td><td>6</td><td>Floors / house layout (moved to "ideas"), House screen layout, navigation, tabs</td></tr><tr><td>5</td><td>5</td><td>Learn content, Calendar contents, tab order, where Rooms are managed, Needs Water strip</td></tr></tbody></table>
+<h2>After: what changed</h2>
+<table><thead><tr><th>Topic</th><th>Before</th><th>After (why)</th></tr></thead><tbody><tr><td>Sharing</td><td>Open question; <code>User / Household</code> entity</td><td><strong>Just me.</strong> No Household, no <code>wateredBy</code>. Sharing needs membership rules and cross-phone reminder cancellation that won't fit the timeline. <em>(ADR 0002)</em></td></tr><tr><td><code>lastWatered</code></td><td>Stored on Plant <strong>and</strong> a WateringLog</td><td><strong>Derived</strong> from Waterings. Two sources of truth drift when you backdate or delete a watering. <em>(ADR 0001)</em></td></tr><tr><td>Backdating</td><td>Not considered</td><td><strong>First-class.</strong> "Last watered" on Add Plant creates the first Watering, so existing plants aren't due immediately. Waterings can be edited and deleted.</td></tr><tr><td>Snooze</td><td>Not considered</td><td>New concept, the <strong>Postponement</strong>: "soil's still damp, push it N days from today." Shown in Care History so patterns are visible, and cleared by the next Watering.</td></tr><tr><td>Reminders</td><td>One per plant</td><td><strong>One grouped notification per day</strong>, with a <strong>time for each weekday</strong> and <strong>Off Days</strong> that roll forward. This fits an irregular student schedule and avoids notification spam.</td></tr><tr><td>Room</td><td>A text field on Plant</td><td>A <strong>Room</strong> entity with full CRUD. It's optional, so a plant can be in <strong>No Room</strong>. Deleting a room moves its plants to No Room. Floors were considered and deferred.</td></tr><tr><td>Light needs</td><td>Free text</td><td>A <strong>fixed list</strong>: Low · Medium · Bright indirect · Direct sun · <strong>Adaptable</strong> (for plants that only care about consistency).</td></tr><tr><td>Photos</td><td>Open question</td><td><strong>One optional photo per plant</strong>, with a placeholder icon otherwise. Stored in a private Supabase Storage bucket.</td></tr><tr><td>Hosting</td><td>"Needs to be hosted"</td><td>Backend on <strong>hosted Supabase</strong>. App installed onto a real iPhone from Xcode. No App Store needed. <em>(ADR 0003)</em></td></tr><tr><td>Offline</td><td>Not considered</td><td><strong>Online-only</strong> with a clear error and Retry. Offline sync is real work that doesn't show in a demo.</td></tr><tr><td>End of life</td><td>Not considered</td><td>Plant graveyard considered and dropped in favor of a <strong>permanent delete</strong> with confirmation.</td></tr><tr><td>Navigation</td><td>Not considered</td><td>Tabs <strong>House · Calendar · Learn · Settings</strong>. House leads with <strong>Needs Water</strong> and one-tap Water, because watering is the main job.</td></tr><tr><td>Learn</td><td>Conflicted with "no plant-care database"</td><td><strong>Built-in Care Tips</strong> with optional "Read more" links. They're general and never tied to a plant, so the original decision still holds.</td></tr><tr><td>Out of scope</td><td>Implicit</td><td>Written down as <strong>"Ideas, not plans"</strong> with no commitment: households, floors, graveyard, offline, plant API, push notifications, multiple photos, Android, App Store.</td></tr></tbody></table>
+<h2>Artifacts produced</h2>
+<ul><li><span class='ref'>GLOSSARY.md</span>: 19 domain terms with the words to avoid</li><li><span class='ref'>ADR 0001</span>, <span class='ref'>ADR 0002</span>, <span class='ref'>ADR 0003</span></li><li><span class='ref'>SPEC.md</span>: the implementation spec</li></ul>
+</div>
+
+<div class="section">
+  <div class="kicker">Part 3 · Spec</div>
+  <h1>Plant Watering Helper — Project Spec</h1>
+<p>Project 2, Option 2 (own full-stack app). Presentation: <strong>December 8</strong>. Vocabulary follows <span class='ref'>GLOSSARY.md</span>; key decisions are recorded in <span class='ref'>docs/adr</span>.</p>
+<hr>
+<h2>1. Problem</h2>
+<p>People with indoor plants forget when they last watered each one, or water on a rigid schedule that ignores how busy their week is. Generic reminder apps don't know about plants, and plant apps push care databases and weather data that an indoor-plant owner who already knows their plants doesn't need.</p>
+<p><strong>Plant Watering Helper</strong> lets a person set how often each plant needs water. The app then tells them when each plant is due, at times that fit their week, and keeps an honest history so they can adjust intervals over time.</p>
+<h2>2. Users</h2>
+<p><strong>One user per account: the owner of the plants.</strong> The primary persona is a college student with an irregular schedule, 5–20 indoor plants spread across a few rooms, and enough experience to know each plant's rough watering needs. Shared households are explicitly not supported (<span class='ref'>ADR 0002</span>).</p>
+<h2>3. Goals and non-goals</h2>
+<p><strong>Goals (v1)</strong></p>
+<ul><li>Full create/read/update/delete on the app's data: Plants, Rooms, Waterings, Postponements, and Reminder settings.</li><li>Watering a due plant takes one tap from the home screen.</li><li>Reminders fit the user's week: a time for each weekday, Off Days, and one grouped notification per day.</li><li>Backend is hosted on the public internet, and the app works end to end on a real iPhone.</li></ul>
+<p><strong>Non-goals (v1):</strong> see §11, <em>Ideas, not plans</em>.</p>
+<h2>4. Stack and hosting</h2>
+<table><thead><tr><th>Layer</th><th>Choice</th></tr></thead><tbody><tr><td>App</td><td>SwiftUI, iOS 17+, <code>@Observable</code> view models, Swift Concurrency</td></tr><tr><td>Backend</td><td><strong>Supabase (hosted)</strong>: Postgres, Auth, Storage</td></tr><tr><td>Auth</td><td>Sign in with Google through Supabase Auth (OAuth with a custom URL-scheme redirect)</td></tr><tr><td>SDK</td><td><code>supabase-swift</code> via Swift Package Manager</td></tr><tr><td>Notifications</td><td><code>UserNotifications</code>, local only</td></tr><tr><td>Distribution</td><td>Built and installed from Xcode onto a personal iPhone (free provisioning; reinstall within 7 days of any demo)</td></tr></tbody></table>
+<p>There is no custom server and no local database. The app needs a network connection; when a request fails, the screen shows an error with <strong>Retry</strong>. See <span class='ref'>ADR 0003</span>.</p>
+<p><strong>README must include:</strong> the Supabase project URL (the "deploy URL"), steps to build and run in Xcode, and placeholders for <code>SUPABASE_URL</code>, <code>SUPABASE_ANON_KEY</code>, and the Google OAuth client ID/redirect scheme. Real keys are never committed; they go in an untracked <code>Secrets.xcconfig</code>.</p>
+<h2>5. Entities</h2>
+<p>Every table has <code>owner_id uuid not null references auth.users(id) on delete cascade</code>. Row-level security is enabled on every table with one policy for all operations: <code>owner_id = auth.uid()</code>.</p>
+<h3>rooms</h3>
+<table><thead><tr><th>column</th><th>type</th><th>rules</th></tr></thead><tbody><tr><td>id</td><td>uuid pk</td><td>default <code>gen_random_uuid()</code></td></tr><tr><td>owner_id</td><td>uuid</td><td></td></tr><tr><td>name</td><td>text</td><td>required, 1–40 chars, unique per owner (case-insensitive)</td></tr><tr><td>created_at</td><td>timestamptz</td><td>default <code>now()</code></td></tr></tbody></table>
+<h3>plants</h3>
+<table><thead><tr><th>column</th><th>type</th><th>rules</th></tr></thead><tbody><tr><td>id</td><td>uuid pk</td><td></td></tr><tr><td>owner_id</td><td>uuid</td><td></td></tr><tr><td>room_id</td><td>uuid null</td><td>FK → rooms, <strong>on delete set null</strong> (plant goes to No Room)</td></tr><tr><td>name</td><td>text</td><td>required, 1–40 chars</td></tr><tr><td>species</td><td>text null</td><td>≤ 60 chars</td></tr><tr><td>light_need</td><td>enum null</td><td><code>low</code>, <code>medium</code>, <code>bright_indirect</code>, <code>direct_sun</code>, <code>adaptable</code></td></tr><tr><td>watering_interval_days</td><td>int</td><td>required, 1–60</td></tr><tr><td>notes</td><td>text null</td><td>≤ 1000 chars</td></tr><tr><td>photo_path</td><td>text null</td><td>Storage object path</td></tr><tr><td>icon</td><td>text null</td><td>one of the 24 built-in <strong>Plant Icon</strong> names (e.g. <code>monstera</code>, <code>snake_plant</code>); shown when there's no photo, leaf fallback if null</td></tr><tr><td>created_at</td><td>timestamptz</td><td>default <code>now()</code></td></tr></tbody></table>
+<h3>waterings</h3>
+<table><thead><tr><th>column</th><th>type</th><th>rules</th></tr></thead><tbody><tr><td>id</td><td>uuid pk</td><td></td></tr><tr><td>owner_id</td><td>uuid</td><td></td></tr><tr><td>plant_id</td><td>uuid</td><td>FK → plants, <strong>on delete cascade</strong></td></tr><tr><td>watered_at</td><td>timestamptz</td><td>required, not in the future</td></tr><tr><td>note</td><td>text null</td><td>≤ 280 chars</td></tr></tbody></table>
+<h3>postponements</h3>
+<table><thead><tr><th>column</th><th>type</th><th>rules</th></tr></thead><tbody><tr><td>id</td><td>uuid pk</td><td></td></tr><tr><td>owner_id</td><td>uuid</td><td></td></tr><tr><td>plant_id</td><td>uuid</td><td>FK → plants, <strong>on delete cascade</strong></td></tr><tr><td>created_at</td><td>timestamptz</td><td>default <code>now()</code></td></tr><tr><td>days</td><td>int</td><td>required, 1–14</td></tr><tr><td>note</td><td>text null</td><td>≤ 280 chars</td></tr></tbody></table>
+<h3>reminder_days</h3>
+<table><thead><tr><th>column</th><th>type</th><th>rules</th></tr></thead><tbody><tr><td>owner_id</td><td>uuid</td><td>composite pk with <code>weekday</code></td></tr><tr><td>weekday</td><td>smallint</td><td>1–7 (1 = Sunday, matching <code>Calendar.component(.weekday)</code>)</td></tr><tr><td>time</td><td>time</td><td>default <code>09:00</code></td></tr><tr><td>enabled</td><td>bool</td><td>default <code>true</code></td></tr></tbody></table>
+<p>Seven rows per user are created by a Postgres trigger on <code>auth.users</code> insert.</p>
+<h3>Storage</h3>
+<p>Private bucket <code>plant-photos</code>. Object path: <code>{owner_id}/{plant_id}.jpg</code>. The Storage policy allows access only when the first path segment equals <code>auth.uid()</code>. The app shrinks photos to a 1024 px long edge at JPEG quality 0.7 before uploading, and displays them through signed URLs.</p>
+<h3>Not stored</h3>
+<p><strong>Last Watered</strong>, <strong>Due Date</strong>, and <strong>Projected Due Dates</strong> are computed on the device (<span class='ref'>ADR 0001</span>). <strong>Care Tips</strong> ship in the app bundle as <code>Tips.json</code>.</p>
+<h3>Entity relationships</h3>
+<pre>auth.users 1─* rooms 1─* plants        (plants.room_id nullable)
+auth.users 1─* plants 1─* waterings
+                      1─* postponements
+auth.users 1─7 reminder_days</pre>
+<h2>6. Core rules</h2>
+<h3>6.1 Due Date</h3>
+<p>All dates are calendar days in the device's current time zone.</p>
+<pre>lastWatering   = latest watering by watered_at (may be nil)
+base           = lastWatering == nil
+                   ? date(plant.created_at)
+                   : date(lastWatering.watered_at) + interval
+latestPostpone = latest postponement whose created_at &gt; lastWatering.watered_at
+                 (or any postponement, if there is no watering)
+dueDate        = latestPostpone == nil
+                   ? base
+                   : max(base, date(latestPostpone.created_at) + latestPostpone.days)
+overdue        = dueDate &lt; today
+needsWater     = dueDate &lt;= today</pre>
+<ul><li>A Watering clears earlier Postponements automatically, because only postponements after the last watering count.</li><li>Taking the <code>max</code> means a Postponement can never make a plant due <em>sooner</em>.</li><li>Changing a plant's interval takes effect right away.</li></ul>
+<h3>6.2 Projected Due Dates (Calendar)</h3>
+<p>For each plant: <code>start = max(dueDate, today)</code>, then <code>start, start + interval, start + 2·interval, …</code> while the date is within today + 30 days. Projections are shown as estimates. Only the first one is the real Due Date.</p>
+<h3>6.3 Reminders</h3>
+<p>Recompute and reschedule whenever (a) the app launches or returns to the foreground, (b) a Plant, Watering, or Postponement is created, updated, or deleted, or (c) reminder settings change.</p>
+<ol start='1'><li>Remove all pending notifications with the <code>reminder-</code> prefix.</li><li>For each plant whose <strong>Due Date ≥ today</strong>, map it to a <em>reminder day</em>: the Due Date itself, or, if that weekday is an Off Day, the next enabled weekday. If every day is off, schedule nothing.</li><li>Group plants by reminder day. For each day that has plants, schedule <strong>one</strong> notification:</li></ol>
+<ul><li>id <code>reminder-YYYY-MM-DD</code>, fired at that weekday's Reminder Time</li><li>skipped if that moment has already passed (the plant still shows in Needs Water)</li><li>body: <code>"Fern needs water"</code>, <code>"Fern and Pothos need water"</code>, or <code>"Fern and 3 others need water"</code></li></ul>
+<ol start='4'><li>Tapping the notification opens the <strong>House</strong> tab.</li></ol>
+<p>Overdue plants are never re-notified. They stay in Needs Water until watered or postponed. Each plant has only one real Due Date, so at most ~30 notifications are pending, well under iOS's limit of 64.</p>
+<p>Notification permission is requested after the user adds their first plant, not at launch.</p>
+<h2>7. Screens</h2>
+<p>Tab bar: <strong>House · Calendar · Learn · Settings</strong>. The app opens on House.</p>
+<table><thead><tr><th>#</th><th>Screen</th><th>Contents and actions</th></tr></thead><tbody><tr><td>1</td><td><strong>Sign in</strong></td><td>App name and illustration, <strong>Sign in with Google</strong>. Shown when there's no session.</td></tr><tr><td>2</td><td><strong>House</strong></td><td><strong>Needs Water</strong> strip: one row per due or overdue plant (photo or icon, name, room, "Due today" / "2 days late"), a big <strong>Water</strong> button (plays the ~1.7 s watering-can pour over the plant's icon, then logs a Watering now; skipped with Reduce Motion), swipe to <strong>Postpone</strong>. Shows "All caught up" with the resting watering can when empty. <strong>Room tiles</strong> grid: name, plant count, due badge, sorted A–Z, <strong>No Room</strong> tile last (hidden if empty). Floating <strong>+</strong> button opens Add Plant. Empty state when there are no plants: "Add your first plant."</td></tr><tr><td>3</td><td><strong>Room</strong></td><td>The room's plants sorted by Due Date: photo or icon, name, due label. Tap a plant for Plant detail.</td></tr><tr><td>4</td><td><strong>Plant detail</strong></td><td>Photo or icon, name, species, room, light need, interval, notes, Due Date. <strong>Water</strong> button (tap = pour animation, then now; long-press = pick a past date and time, plus optional note). <strong>Postpone</strong> button (stepper 1–14 days, optional note). <strong>Care History</strong> in reverse time order with Waterings and Postponements marked differently. Swipe a Watering to edit or delete; swipe a Postponement to delete. Toolbar: <strong>Edit</strong>, <strong>Delete</strong> (confirmation dialog).</td></tr><tr><td>5</td><td><strong>Add / Edit Plant</strong></td><td>Name\<em>, species, Room picker (includes "No room" and "+ New room…"), Light Need picker (includes "Not set"), Watering Interval\</em> stepper (1–60), notes, <strong>Plant Icon</strong> picker (horizontal strip of the 24 illustrations; pre-selected from the name/species until the user picks one), photo (camera or library; remove). Add only: <strong>Last watered</strong> date picker (no future dates; can be cleared). Save validates and dismisses.</td></tr><tr><td>6</td><td><strong>Calendar</strong></td><td>Month grid. Dots for past Waterings, faint dots for Projected Due Dates (next 30 days), shading for Off Days. Tap a day to see the list of plants watered or projected that day; tap one for Plant detail. Read-only.</td></tr><tr><td>7</td><td><strong>Learn</strong></td><td>List of 8–12 Care Tips (title and one-line summary). Tap for full text, with an optional <strong>Read more</strong> link that opens in Safari.</td></tr><tr><td>8</td><td><strong>Settings</strong></td><td><strong>Reminders</strong>: seven rows (Sun–Sat), each with an on/off toggle and a time picker. <strong>Rooms</strong> → Rooms screen. Account email, <strong>Sign out</strong>.</td></tr><tr><td>9</td><td><strong>Rooms</strong> (from Settings)</td><td>List with plant counts. <strong>+</strong> to add, tap to rename, swipe to delete (confirmation: "N plants will move to No Room").</td></tr></tbody></table>
+<p><strong>Starting Care Tips list:</strong> How to check if soil is dry · Signs of overwatering · Signs of underwatering · What each Light Need means · Watering from the top vs. bottom · Why drainage holes matter · Adjusting your interval by season · Repotting basics · Humidity for tropical plants · Picking a beginner-friendly plant.</p>
+<h2>8. CRUD flows</h2>
+<table><thead><tr><th>Entity</th><th>Create</th><th>Read</th><th>Update</th><th>Delete</th></tr></thead><tbody><tr><td><strong>Plant</strong></td><td>Add Plant form (+ optional first Watering from <strong>Last watered</strong>, + photo upload)</td><td>House, Room, Plant detail, Calendar</td><td>Edit Plant form (fields, room, photo replace or remove)</td><td>Plant detail → Delete → confirm. Cascades Waterings and Postponements; app deletes the photo object; reminders rescheduled</td></tr><tr><td><strong>Room</strong></td><td>Settings → Rooms <strong>+</strong>, or "+ New room…" in plant form</td><td>House tiles, Rooms list</td><td>Rename in Rooms list</td><td>Swipe in Rooms list → confirm; its plants move to No Room</td></tr><tr><td><strong>Watering</strong></td><td><strong>Water</strong> on House or Plant detail; long-press to backdate; Last watered on Add</td><td>Care History, Calendar</td><td>Swipe → Edit (date/time, note)</td><td>Swipe → Delete</td></tr><tr><td><strong>Postponement</strong></td><td>Swipe on Needs Water row, or <strong>Postpone</strong> on Plant detail</td><td>Care History</td><td>— (delete and recreate)</td><td>Swipe → Delete</td></tr><tr><td><strong>Reminder day</strong></td><td>Seeded by trigger at sign-up</td><td>Settings</td><td>Toggle and time in Settings</td><td>—</td></tr></tbody></table>
+<p>Every create, update, or delete of a Plant, Watering, or Postponement recomputes Due Dates in memory and reschedules Reminders (§6.3).</p>
+<h2>9. Error and edge handling</h2>
+<ul><li><strong>No network / request failed:</strong> an inline error banner with Retry. The UI doesn't change until the server confirms.</li><li><strong>Session expired:</strong> return to Sign in.</li><li><strong>Photo upload fails after the plant is saved:</strong> keep the plant, show "Photo couldn't upload. Try again from Edit."</li><li><strong>Duplicate room name:</strong> show the validation message "You already have a room called Kitchen."</li><li><strong>Backdated Watering older than an existing one:</strong> allowed; Last Watered is always the latest by <code>watered_at</code>.</li><li><strong>Time zone change / travel:</strong> Due Dates use the device's current time zone; reminders reschedule on the next foreground.</li><li><strong>Notifications denied:</strong> Settings shows a banner linking to iOS Settings; the rest of the app works normally.</li></ul>
+<h2>10. Acceptance criteria (demo checklist)</h2>
+<ol start='1'><li>A new user signs in with Google and lands on an empty House; seven reminder rows exist in Settings, all 9:00 and on.</li><li>Create a Room "Living Room"; add "Fern" there with a 7-day interval and Last watered 5 days ago, plus a photo. Fern is due in 2 days, and its photo shows after relaunching the app.</li><li>Add "Pothos" with a 3-day interval and Last watered 4 days ago. It appears in Needs Water as "1 day late."</li><li>Tap <strong>Water</strong> on Pothos. It leaves Needs Water, and its Care History shows today's Watering.</li><li>Postpone Pothos when it's due. Its Due Date moves to today + N, and the Postponement appears in Care History. Delete the Postponement and the Due Date reverts.</li><li>Edit a Watering's date. The Due Date updates.</li><li>Rename "Living Room" to "Lounge". The tile and plant detail update. Delete "Lounge". Fern appears under No Room.</li><li>Turn Wednesday off. A plant due Wednesday shows its reminder scheduled for Thursday (visible in a debug list of pending reminders on the Settings screen in debug builds).</li><li>Calendar shows past Waterings and faint projected dots for the next 30 days.</li><li>Learn opens a tip, and <strong>Read more</strong> opens Safari.</li><li>Delete Fern. It disappears everywhere, and its photo is removed from Storage.</li><li>Signing in as a second Google account shows none of the first account's data.</li></ol>
+<h2>11. Ideas, not plans</h2>
+<p>Recorded so they don't come back as scope creep. No commitment to build any of them.</p>
+<ul><li>Shared households (invites, "watered by", cross-device reminder sync) — <span class='ref'>ADR 0002</span></li><li><strong>Floors</strong>: a house view that grows upward when a room is dragged above the top level; unnamed, personalized layout</li><li>Plant graveyard with survival stats</li><li>Offline mode and sync</li><li>Plant-care database, plant wiki API, weather-based schedules</li><li>Push (server) notifications</li><li>Multiple photos / photo history</li><li>Android build; TestFlight or App Store release</li></ul>
+<h2>12. Milestones</h2>
+<table><thead><tr><th>When</th><th>Milestone</th></tr></thead><tbody><tr><td>HW 8</td><td>Spec (this doc), storyboard, data diagram, SwiftUI shell with tab bar and placeholder screens running on a phone, agentic AI IDE setup section</td></tr><tr><td>+1 week</td><td>Supabase project live: schema, RLS, trigger, bucket; Google sign-in working on a phone</td></tr><tr><td>+2 weeks</td><td>Plants, Rooms, and Waterings CRUD; House and Plant detail working against live data</td></tr><tr><td>+3 weeks</td><td>Postponements, Due Date logic with unit tests, Reminders scheduler, Settings</td></tr><tr><td>Before Dec 8</td><td>Calendar, Learn, photos, polish, README; reinstall on phone the night before</td></tr><tr><td><strong>Dec 8</strong></td><td>Presentation: main flows (acceptance criteria 2–8), hosting, and why this stack</td></tr></tbody></table>
+</div>
+
+<div class="section">
+  <div class="kicker">Part 3 · Spec — appendix</div>
+  <h1>Glossary</h1>
+<p>A personal app that tells one person when each of their indoor plants needs water, based on a watering interval they choose themselves.</p>
+<h2>Language</h2>
+<h3>Plants and places</h3>
+<p><strong>Plant</strong>: A single indoor plant the user cares for, with a name and a watering interval. <em>Avoid</em>: Item, entry, pot</p>
+<p><strong>Plant Icon</strong>: One of the built-in illustrations the user picks to stand for a Plant when it has no photo. <em>Avoid</em>: Avatar, thumbnail, emoji</p>
+<p><strong>Watering Interval</strong>: The number of days the user wants between waterings of a Plant, chosen by the user (not looked up). <em>Avoid</em>: Frequency, schedule, waterEveryDays (in prose)</p>
+<p><strong>Room</strong>: A named place where Plants live, managed by the user and reusable across Plants. A Plant may have no Room. <em>Avoid</em>: Location, area, zone, home</p>
+<p><strong>No Room</strong>: The group of Plants that are not assigned to any Room. <em>Avoid</em>: Unassigned, uncategorized</p>
+<p><strong>Light Need</strong>: The light condition a Plant prefers, if recorded: Low, Medium, Bright indirect, Direct sun, or Adaptable (no strong preference, as long as it stays consistent). <em>Avoid</em>: Sunlight, exposure</p>
+<h3>Care history</h3>
+<p><strong>Watering</strong>: A record that a Plant was watered at a specific moment, possibly in the past. <em>Avoid</em>: Log, WateringLog (in prose), event, check-in</p>
+<p><strong>Last Watered</strong>: The moment of a Plant's most recent Watering; never stored on its own. <em>Avoid</em>: Last watered date field</p>
+<p><strong>Postponement</strong>: A record that the user checked a Plant, decided it didn't need water yet, and pushed its Due Date a chosen number of days from that day. <em>Avoid</em>: Snooze, skip, delay</p>
+<p><strong>Due Date</strong>: The day a Plant next needs water: Last Watered plus the Watering Interval, or the latest Postponement's date if that is later. A Watering clears any earlier Postponement. <em>Avoid</em>: Next watering, deadline</p>
+<p><strong>Care History</strong>: The combined, time-ordered list of a Plant's Waterings and Postponements. <em>Avoid</em>: Log, timeline</p>
+<p><strong>Projected Due Date</strong>: An estimated future Due Date found by repeating a Plant's Watering Interval forward from its Due Date; it changes whenever a Watering or Postponement is recorded. <em>Avoid</em>: Forecast, scheduled watering</p>
+<p><strong>Overdue</strong>: A Plant whose Due Date is before today.</p>
+<p><strong>Needs Water</strong>: The set of Plants that are due today or Overdue, across all Rooms. <em>Avoid</em>: To-do, due list</p>
+<h3>Reminders</h3>
+<p><strong>Reminder</strong>: A notification on the user's phone telling them a Plant is due. <em>Avoid</em>: Alert, push (the reminders are local, not push)</p>
+<p><strong>Reminder Time</strong>: The time of day Reminders fire on a given weekday, as set by the user in Settings. <em>Avoid</em>: Alarm, notification time</p>
+<p><strong>Off Day</strong>: A weekday on which the user has turned Reminders off; a Reminder that would fall on it moves to the next day that is not an Off Day. <em>Avoid</em>: Quiet day, skip day</p>
+<h3>Learning</h3>
+<p><strong>Care Tip</strong>: A short, general piece of plant-care guidance for beginners that ships with the app, optionally linking to an outside source; never tied to a specific Plant. <em>Avoid</em>: Wiki, article, plant info</p>
+  <h2>Architecture decision records</h2>
+  <div class='adr'><h3>Due Date is derived from Waterings, not stored</h3>
+<p>A Plant does not store <code>lastWatered</code> or a due date. Last Watered is the latest Watering for the Plant, and the Due Date is computed from it plus the Watering Interval. Storing both a <code>lastWatered</code> column and a watering history creates two sources of truth that drift apart when a Watering is backdated or deleted. Backdating is a core flow (setting up existing plants), so the history has to be the single source.</p></div><div class='adr'><h3>Single owner per Plant; no shared households in v1</h3>
+<p>Every Plant belongs to exactly one user. There are no households, invites or "watered by" attribution. Sharing would need membership-based access rules and cross-device Reminder cancellation (local notifications can't see another person's Waterings), and that work doesn't fit the Project 2 timeline. Shared households are listed as future work. Adding them later means migrating ownership from user to household.</p></div><div class='adr'><h3>Native SwiftUI app on hosted Supabase, installed from Xcode</h3>
+<p>The app is native SwiftUI (iOS 17+) talking directly to a hosted Supabase project (Postgres, Auth with Google sign-in, Storage for photos). There is no custom server and no local database. The course allowed React Native or Flutter, but native gives the simplest local notifications and uses the platform already known. "Hosted" is met by the Supabase backend. The app is distributed by installing it from Xcode onto a personal iPhone rather than through TestFlight or the App Store, which avoids the paid developer program. Free-account installs expire after 7 days, so reinstall before any demo.</p>
+<h4>Consequences</h4>
+<ul><li>All tables share one schema across users. Isolation comes from Postgres row-level security (<code>owner_id = auth.uid()</code>), not separate databases.</li><li>Graders can't install the app from a link. The README documents build steps and env placeholders instead.</li></ul></div>
+</div>
+
+<div class="section">
+  <div class="kicker">Part 4</div>
+  <h1>Data design</h1>
+  <img class="full" src="file:///Users/is543/Documents/PlantWateringHelper/docs/diagrams/data-model.png" style="max-height:5.6in;width:auto">
+  <p>Entity-relationship diagram of the Supabase backend described in <span class='ref'>SPEC §5</span>.</p>
+<ul><li><strong>Everything is hosted in one Supabase project.</strong> The colors show which Supabase service holds each piece:</li><li><strong>Blue: Supabase Auth.</strong> Sign-in accounts, created when you sign in with Google. Supabase manages this table.</li><li><strong>Green: Supabase Postgres.</strong> The app's own tables. (In Postgres they live in a schema named <code>public</code>, which is just the default <em>name</em>. It doesn't mean anyone can read them.)</li><li><strong>Tan: Supabase Storage.</strong> Plant photos, in a <em>private</em> bucket.</li><li><strong>Nothing is open to the world.</strong> Every table has <code>owner_id</code> and one row-level security policy, <code>owner_id = auth.uid()</code>, so the database only returns rows that belong to the signed-in user. Photos have the same rule: a user can only read files in their own folder.</li><li><code>rooms → plants</code> is optional (0..1). Deleting a room sets <code>room_id</code> to null, which puts the plant in <strong>No Room</strong>.</li><li><code>plants.icon</code> holds a built-in illustration name (<code>monstera</code>, <code>snake_plant</code>, …). The images ship in the app, so there's nothing to store or upload; a photo, when present, is shown instead.</li><li>Deleting a plant cascades to its <code>waterings</code> and <code>postponements</code>. The app deletes the photo object separately.</li><li><strong>Last Watered</strong>, <strong>Due Date</strong> and <strong>Projected Due Dates</strong> are computed on the device and are not columns (<span class='ref'>ADR 0001</span>).</li></ul>
+</div>
+
+<div class="section">
+  <div class="kicker">Part 5</div>
+  <h1>UI started in SwiftUI</h1>
+  <p>A working navigation shell: a <code>TabView</code> with <b>House · Calendar · Learn · Settings</b> and every screen from the storyboard. It runs on an in-memory <code>@Observable</code> store with sample data, so watering, postponing, editing waterings, adding, editing, and deleting plants, and room CRUD all work today. The Due Date rules (SPEC §6.1) are real code in <code>CareSchedule.swift</code>. Each plant shows one of 24 built-in illustrations (its <b>Plant Icon</b>), and tapping <b>Water</b> plays a short watering-can pour over the plant before the Watering is logged. Milestone 2 replaces the store's arrays with Supabase queries and adds Google sign-in. The views don't change.</p>
+  <div class="grid"><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/01-sign-in.png'><figcaption><b>Sign in</b><br>Google sign-in (mocked in the shell)</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/02-house.png'><figcaption><b>House</b><br>Needs Water strip with one-tap Water (plays a watering-can pour), Room tiles, + button</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/03-room.png'><figcaption><b>Room</b><br>A room's plants, soonest due first</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/04-plant-detail.png'><figcaption><b>Plant detail</b><br>Due date, Water / Postpone, Care History</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/05-postpone.png'><figcaption><b>Postpone sheet</b><br>Push the due date 1–14 days from today</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/06-add-plant.png'><figcaption><b>Add Plant</b><br>Plant Icon picker, Room, Light Need, interval, Last watered</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/07-calendar.png'><figcaption><b>Calendar</b><br>Past Waterings, projected due dates, Off Days</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/08-learn.png'><figcaption><b>Learn</b><br>Built-in Care Tips</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/09-settings.png'><figcaption><b>Settings</b><br>Per-weekday reminder times, Rooms, sign out</figcaption></figure></div>
+  <p class="note">Screenshots: iPhone 16 Pro simulator (iOS 18.2), built with Xcode 27.1. Deployment target iOS 17. Run from Xcode with the <i>PlantWateringHelper</i> scheme.</p>
+</div>
+
+</body></html>

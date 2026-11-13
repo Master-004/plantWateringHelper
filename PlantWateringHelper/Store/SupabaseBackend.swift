@@ -1,0 +1,307 @@
+import CryptoKit
+import Foundation
+import GoogleSignIn
+import Supabase
+import UIKit
+
+/// Reads the project URL and publishable key that Config.xcconfig / Secrets.xcconfig put in Info.plist.
+enum SupabaseConfig {
+    /// Must match Authentication → URL Configuration → Redirect URLs in the dashboard,
+    /// and the URL scheme in PlantWateringHelper-Info.plist.
+    static let redirectURL = URL(string: "plantwateringhelper://login-callback")!
+
+    /// iOS OAuth client from Google Cloud. When set, sign-in uses Google's native sheet (shows the
+    /// app's name). When empty, it falls back to Supabase's web flow (shows <ref>.supabase.co).
+    static var googleIOSClientID: String? {
+        guard let id = Bundle.main.object(forInfoDictionaryKey: "GOOGLE_IOS_CLIENT_ID") as? String,
+              id.hasSuffix(".apps.googleusercontent.com") else { return nil }
+        return id
+    }
+
+    static func makeClient() -> SupabaseClient? {
+        guard let urlString = Bundle.main.object(forInfoDictionaryKey: "SUPABASE_URL") as? String,
+              let url = URL(string: urlString), url.scheme == "https", url.host != nil,
+              let key = Bundle.main.object(forInfoDictionaryKey: "SUPABASE_ANON_KEY") as? String,
+              !key.isEmpty, !key.hasPrefix("PASTE")
+        else { return nil }
+        return SupabaseClient(
+            supabaseURL: url,
+            supabaseKey: key,
+            options: .init(auth: .init(redirectToURL: redirectURL,
+                                       emitLocalSessionAsInitialSession: true))
+        )
+    }
+}
+
+/// Everything the app sends to or reads from Supabase. Row types mirror the tables in
+/// supabase/migrations/20261112000000_init.sql; `owner_id` is never sent (the database fills it in).
+struct SupabaseBackend {
+    let client: SupabaseClient
+
+    // MARK: Auth
+
+    /// Thrown when the user closes the Google sheet; not shown as an error.
+    struct SignInCancelled: Error {}
+
+    func signInWithGoogle() async throws {
+        if let clientID = SupabaseConfig.googleIOSClientID {
+            try await signInWithNativeGoogle(clientID: clientID)
+        } else {
+            // Fallback: Supabase's hosted OAuth page in a browser sheet, back via plantwateringhelper://
+            do {
+                try await client.auth.signInWithOAuth(provider: .google, redirectTo: SupabaseConfig.redirectURL)
+            } catch let error as NSError where error.domain == "com.apple.AuthenticationServices.WebAuthenticationSession" && error.code == 1 {
+                throw SignInCancelled()
+            }
+        }
+    }
+
+    /// Google's own sign-in sheet, then hands Google's ID token to Supabase.
+    /// The nonce ties the token to this one request: Google gets its SHA-256, Supabase gets the
+    /// original and checks they match, so an intercepted token can't be replayed.
+    @MainActor
+    private func signInWithNativeGoogle(clientID: String) async throws {
+        GIDSignIn.sharedInstance.configuration = GIDConfiguration(clientID: clientID)
+        guard let presenter = UIApplication.shared.topViewController else { throw SignInCancelled() }
+
+        let rawNonce = Self.randomNonce()
+        let hashedNonce = SHA256.hash(data: Data(rawNonce.utf8)).map { String(format: "%02x", $0) }.joined()
+
+        let result: GIDSignInResult = try await withCheckedThrowingContinuation { continuation in
+            GIDSignIn.sharedInstance.signIn(withPresenting: presenter, hint: nil,
+                                            additionalScopes: nil, nonce: hashedNonce) { result, error in
+                if let error = error as? NSError, error.domain == kGIDSignInErrorDomain,
+                   error.code == GIDSignInError.canceled.rawValue {
+                    continuation.resume(throwing: SignInCancelled())
+                } else if let error {
+                    continuation.resume(throwing: error)
+                } else if let result {
+                    continuation.resume(returning: result)
+                } else {
+                    continuation.resume(throwing: SignInCancelled())
+                }
+            }
+        }
+
+        guard let idToken = result.user.idToken?.tokenString else {
+            throw URLError(.userAuthenticationRequired)
+        }
+        try await client.auth.signInWithIdToken(credentials: OpenIDConnectCredentials(
+            provider: .google,
+            idToken: idToken,
+            accessToken: result.user.accessToken.tokenString,
+            nonce: rawNonce
+        ))
+    }
+
+    private static func randomNonce(length: Int = 32) -> String {
+        let charset = Array("0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._")
+        var generator = SystemRandomNumberGenerator()
+        return String((0..<length).map { _ in charset.randomElement(using: &generator)! })
+    }
+
+    func signOut() async throws {
+        await MainActor.run { GIDSignIn.sharedInstance.signOut() }
+        try await client.auth.signOut()
+    }
+
+    var authChanges: AsyncStream<(event: AuthChangeEvent, session: Session?)> { client.auth.authStateChanges }
+
+    // MARK: Load
+
+    struct Snapshot {
+        var rooms: [Room]
+        var plants: [Plant]
+        var waterings: [Watering]
+        var postponements: [Postponement]
+        var reminderDays: [ReminderDay]
+    }
+
+    func loadAll() async throws -> Snapshot {
+        async let rooms: [RoomRecord] = client.from("rooms").select().execute().value
+        async let plants: [PlantRecord] = client.from("plants").select().execute().value
+        async let waterings: [WateringRecord] = client.from("waterings").select().execute().value
+        async let postponements: [PostponementRecord] = client.from("postponements").select().execute().value
+        async let reminders: [ReminderRecord] = client.from("reminder_days").select().order("weekday").execute().value
+        return try await Snapshot(rooms: rooms.map(\.model),
+                                  plants: plants.map(\.model),
+                                  waterings: waterings.map(\.model),
+                                  postponements: postponements.map(\.model),
+                                  reminderDays: reminders.map(\.model))
+    }
+
+    // MARK: Writes
+
+    func insert(_ room: Room) async throws {
+        try await client.from("rooms").insert(RoomRecord(room)).execute()
+    }
+    func update(_ room: Room) async throws {
+        try await client.from("rooms").update(RoomRecord(room)).eq("id", value: room.id).execute()
+    }
+    func deleteRoom(id: UUID) async throws {
+        try await client.from("rooms").delete().eq("id", value: id).execute()
+    }
+
+    func insert(_ plant: Plant) async throws {
+        try await client.from("plants").insert(PlantRecord(plant)).execute()
+    }
+    func update(_ plant: Plant) async throws {
+        try await client.from("plants").update(PlantRecord(plant)).eq("id", value: plant.id).execute()
+    }
+    func deletePlant(id: UUID) async throws {
+        try await client.from("plants").delete().eq("id", value: id).execute()
+    }
+
+    func insert(_ watering: Watering) async throws {
+        try await client.from("waterings").insert(WateringRecord(watering)).execute()
+    }
+    func update(_ watering: Watering) async throws {
+        try await client.from("waterings").update(WateringRecord(watering)).eq("id", value: watering.id).execute()
+    }
+    func deleteWatering(id: UUID) async throws {
+        try await client.from("waterings").delete().eq("id", value: id).execute()
+    }
+
+    func insert(_ postponement: Postponement) async throws {
+        try await client.from("postponements").insert(PostponementRecord(postponement)).execute()
+    }
+    func deletePostponement(id: UUID) async throws {
+        try await client.from("postponements").delete().eq("id", value: id).execute()
+    }
+
+    func update(_ day: ReminderDay) async throws {
+        try await client.from("reminder_days").update(ReminderRecord(day)).eq("weekday", value: day.weekday).execute()
+    }
+}
+
+// MARK: - Database records (snake_case columns ↔ app models)
+
+private struct RoomRecord: Codable {
+    let id: UUID
+    let name: String
+
+    init(_ r: Room) { id = r.id; name = r.name }
+    var model: Room { Room(id: id, name: name) }
+}
+
+private struct PlantRecord: Codable {
+    let id: UUID
+    let roomID: UUID?
+    let name: String
+    let species: String?
+    let lightNeed: LightNeed?
+    let wateringIntervalDays: Int
+    let notes: String?
+    let photoPath: String?
+    let icon: String?
+    let createdAt: Date
+
+    enum CodingKeys: String, CodingKey {
+        case id, name, species, notes, icon
+        case roomID = "room_id"
+        case lightNeed = "light_need"
+        case wateringIntervalDays = "watering_interval_days"
+        case photoPath = "photo_path"
+        case createdAt = "created_at"
+    }
+
+    // Encode nil explicitly so clearing a field (e.g. moving to No Room) actually clears it.
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(roomID, forKey: .roomID)
+        try c.encode(name, forKey: .name)
+        try c.encode(species, forKey: .species)
+        try c.encode(lightNeed, forKey: .lightNeed)
+        try c.encode(wateringIntervalDays, forKey: .wateringIntervalDays)
+        try c.encode(notes, forKey: .notes)
+        try c.encode(photoPath, forKey: .photoPath)
+        try c.encode(icon, forKey: .icon)
+        try c.encode(createdAt, forKey: .createdAt)
+    }
+
+    init(_ p: Plant) {
+        id = p.id; roomID = p.roomID; name = p.name; species = p.species; lightNeed = p.lightNeed
+        wateringIntervalDays = p.wateringIntervalDays; notes = p.notes; photoPath = p.photoPath
+        icon = p.icon?.rawValue; createdAt = p.createdAt
+    }
+
+    var model: Plant {
+        Plant(id: id, roomID: roomID, name: name, species: species, lightNeed: lightNeed,
+              wateringIntervalDays: wateringIntervalDays, notes: notes, photoPath: photoPath,
+              icon: icon.flatMap(PlantIcon.init(rawValue:)), createdAt: createdAt,
+              tint: Int(id.uuid.0) % Palette.tints.count)   // stable per plant, never stored
+    }
+}
+
+private struct WateringRecord: Codable {
+    let id: UUID
+    let plantID: UUID
+    let wateredAt: Date
+    let note: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id, note
+        case plantID = "plant_id"
+        case wateredAt = "watered_at"
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(plantID, forKey: .plantID)
+        try c.encode(wateredAt, forKey: .wateredAt)
+        try c.encode(note, forKey: .note)
+    }
+
+    init(_ w: Watering) { id = w.id; plantID = w.plantID; wateredAt = w.wateredAt; note = w.note }
+    var model: Watering { Watering(id: id, plantID: plantID, wateredAt: wateredAt, note: note) }
+}
+
+private struct PostponementRecord: Codable {
+    let id: UUID
+    let plantID: UUID
+    let createdAt: Date
+    let days: Int
+    let note: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id, days, note
+        case plantID = "plant_id"
+        case createdAt = "created_at"
+    }
+
+    init(_ p: Postponement) { id = p.id; plantID = p.plantID; createdAt = p.createdAt; days = p.days; note = p.note }
+    var model: Postponement { Postponement(id: id, plantID: plantID, createdAt: createdAt, days: days, note: note) }
+}
+
+private struct ReminderRecord: Codable {
+    let weekday: Int
+    let time: String        // Postgres `time`, e.g. "08:30:00"
+    let enabled: Bool
+
+    init(_ d: ReminderDay) {
+        weekday = d.weekday
+        time = String(format: "%02d:%02d:00", d.hour, d.minute)
+        enabled = d.enabled
+    }
+
+    var model: ReminderDay {
+        let parts = time.split(separator: ":").compactMap { Int($0) }
+        return ReminderDay(weekday: weekday, hour: parts.first ?? 9,
+                           minute: parts.count > 1 ? parts[1] : 0, enabled: enabled)
+    }
+}
+
+private extension UIApplication {
+    /// The view controller currently on screen, for presenting Google's sign-in sheet.
+    var topViewController: UIViewController? {
+        let window = connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows)
+            .first { $0.isKeyWindow }
+        var top = window?.rootViewController
+        while let presented = top?.presentedViewController { top = presented }
+        return top
+    }
+}

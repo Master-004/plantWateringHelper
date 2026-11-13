@@ -1,0 +1,11 @@
+# Xcode / build output
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Secrets — never commit real keys (see SPEC §4)
+Secrets.xcconfig
+
+# macOS
+.DS_Store
