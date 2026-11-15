@@ -1,0 +1,630 @@
+{
+  "version": 1,
+  "note": "Lesson copy is supplied separately (content package). Leave body null until vetted; the app shows 'coming soon'. See docs/FIELD_GUIDE_CONTENT.md.",
+  "lessons": {
+    "monstera": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "snake-plant": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "pothos": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "echeveria": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "spider-plant": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "heartleaf-philodendron": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "peace-lily": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "zz-plant": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "rubber-plant": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "fiddle-leaf-fig": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "dracaena": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "money-tree": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "parlor-palm": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "chinese-evergreen": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "aloe-vera": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "jade-plant": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "golden-barrel-cactus": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "bunny-ear-cactus": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "string-of-pearls": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "african-violet": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "anthurium": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "calathea": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "moth-orchid": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ],
+    "polka-dot-plant": [
+      {
+        "kind": "identify",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "light",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "water",
+        "title": null,
+        "body": null,
+        "sources": []
+      },
+      {
+        "kind": "observe",
+        "title": null,
+        "body": null,
+        "sources": []
+      }
+    ]
+  }
+}

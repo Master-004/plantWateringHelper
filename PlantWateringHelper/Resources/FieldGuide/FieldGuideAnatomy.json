@@ -1,0 +1,1093 @@
+{
+  "version": 1,
+  "note": "Hotspots placed by visual inspection of each plate on 2026-11-14 (pilot 4) and 2026-11-14 (remaining 20). x/y are 0...1 of the full image (top-left origin). badgeX/badgeY (optional) place the numbered badge in nearby empty space with a leader line to x/y. Every part is reviewStatus 'draft' and every species verified=false pending botanical review and source references.",
+  "anatomy": {
+    "monstera": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "juvenile-leaf",
+          "label": "Juvenile leaf",
+          "explanation": "Young Monstera leaves are often heart-shaped and solid. Splits and holes appear as the plant matures.",
+          "x": 0.25,
+          "y": 0.78,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "fenestrations",
+          "label": "Fenestrations",
+          "explanation": "The holes and splits in mature leaves. They develop as the plant grows larger.",
+          "x": 0.756,
+          "y": 0.755,
+          "reviewStatus": "draft",
+          "observationTip": "On your plant, compare older and newer leaves. Splits usually increase as the plant matures."
+        },
+        {
+          "id": "midrib",
+          "label": "Midrib",
+          "explanation": "The main central vein. It supports the leaf and carries water and sugars between the leaf and the stem.",
+          "x": 0.698,
+          "y": 0.86,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "petiole",
+          "label": "Petiole",
+          "explanation": "The leaf stalk that connects each leaf blade to the stem.",
+          "x": 0.483,
+          "y": 0.44,
+          "reviewStatus": "draft",
+          "observationTip": "Follow a leaf stalk down to where it meets the main stem."
+        }
+      ]
+    },
+    "peace-lily": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "spathe",
+          "label": "Spathe",
+          "explanation": "A white, hood-like modified leaf (a bract) that wraps around the flower spike. It looks like a petal, but it isn't one.",
+          "x": 0.385,
+          "y": 0.78,
+          "reviewStatus": "draft",
+          "observationTip": "Find the pale hood that wraps around the central spike."
+        },
+        {
+          "id": "spadix",
+          "label": "Spadix",
+          "explanation": "The upright spike covered in many tiny flowers. This is where pollen is produced.",
+          "x": 0.652,
+          "y": 0.77,
+          "badgeX": 0.655,
+          "badgeY": 0.655,
+          "reviewStatus": "draft",
+          "observationTip": "Look closely at the spike: it's covered in tiny bumps, each a small flower."
+        },
+        {
+          "id": "peduncle",
+          "label": "Peduncle",
+          "explanation": "The stalk that holds up the spathe and spadix.",
+          "x": 0.628,
+          "y": 0.915,
+          "badgeX": 0.535,
+          "badgeY": 0.95,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-blade",
+          "label": "Leaf blade",
+          "explanation": "The broad, glossy, lance-shaped part of the leaf.",
+          "x": 0.24,
+          "y": 0.7,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "midrib",
+          "label": "Midrib",
+          "explanation": "The main central vein, running from the leaf stalk to the tip.",
+          "x": 0.178,
+          "y": 0.818,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "petiole",
+          "label": "Petiole",
+          "explanation": "The leaf stalk. Peace lily leaves rise from the base of the plant on long petioles.",
+          "x": 0.181,
+          "y": 0.94,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "pothos": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf-blade",
+          "label": "Leaf blade",
+          "explanation": "The flat, heart-shaped part of the leaf. On this golden pothos it's streaked with cream and yellow, areas with less chlorophyll than the green parts.",
+          "x": 0.19,
+          "y": 0.725,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "node",
+          "label": "Node",
+          "explanation": "The point on the stem where a leaf and an aerial root grow. Cuttings root from nodes.",
+          "x": 0.51,
+          "y": 0.785,
+          "badgeX": 0.42,
+          "badgeY": 0.785,
+          "reviewStatus": "draft",
+          "observationTip": "Find a node on your vine: it's the slightly swollen spot where a leaf joins the stem. Cuttings need at least one."
+        },
+        {
+          "id": "aerial-root",
+          "label": "Aerial root",
+          "explanation": "A root that grows from a node above the soil. In nature it helps the vine cling as it climbs.",
+          "x": 0.556,
+          "y": 0.85,
+          "badgeX": 0.63,
+          "badgeY": 0.925,
+          "reviewStatus": "draft",
+          "observationTip": "Look for small brown nubs at the nodes. These are aerial roots starting to grow."
+        },
+        {
+          "id": "petiole",
+          "label": "Petiole",
+          "explanation": "The leaf stalk joining the leaf to the stem at the node.",
+          "x": 0.62,
+          "y": 0.76,
+          "badgeX": 0.645,
+          "badgeY": 0.825,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "stem",
+          "label": "Stem (vine)",
+          "explanation": "The trailing stem that carries the leaves and nodes.",
+          "x": 0.59,
+          "y": 0.72,
+          "badgeX": 0.5,
+          "badgeY": 0.69,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "snake-plant": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf-margin",
+          "label": "Leaf margin",
+          "explanation": "The edge of the leaf. On this variegated form it's a yellow band with less chlorophyll than the green center.",
+          "x": 0.744,
+          "y": 0.75,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-blade",
+          "label": "Leaf blade",
+          "explanation": "The stiff, upright leaf, marked with wavy light- and dark-green bands. Its thick tissue stores water, one reason snake plants tolerate dry spells.",
+          "x": 0.6,
+          "y": 0.78,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-tip",
+          "label": "Leaf tip",
+          "explanation": "The pointed end of the leaf.",
+          "x": 0.278,
+          "y": 0.6,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-base",
+          "label": "Leaf base",
+          "explanation": "Leaves grow upright from the base in a rosette. They rise from a thick underground rhizome, which is hidden in the pot and not shown here.",
+          "x": 0.5,
+          "y": 0.385,
+          "reviewStatus": "draft",
+          "observationTip": "Gently check the base: new leaves emerge from the center of the cluster."
+        }
+      ]
+    },
+    "african-violet": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "petal",
+          "label": "Petal",
+          "explanation": "One of the five soft, velvety petals that form the flower.",
+          "x": 0.73,
+          "y": 0.2,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "anthers",
+          "label": "Anthers",
+          "explanation": "The yellow, pollen-bearing tips of the stamens at the center of the flower.",
+          "x": 0.81,
+          "y": 0.17,
+          "badgeX": 0.62,
+          "badgeY": 0.08,
+          "observationTip": "Look at the flower's center for the small yellow cluster.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "flower-bud",
+          "label": "Flower bud",
+          "explanation": "An unopened flower. Buds form in clusters on short stalks above the leaves.",
+          "x": 0.72,
+          "y": 0.585,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-hairs",
+          "label": "Leaf hairs",
+          "explanation": "Fine hairs cover the upper surface of the leaf, giving it a fuzzy, velvety texture.",
+          "x": 0.43,
+          "y": 0.885,
+          "observationTip": "Look closely at a leaf in good light to see the fuzz. Water left sitting on these hairy leaves can spot them.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-underside",
+          "label": "Leaf underside",
+          "explanation": "The lower surface of the leaf. On many African violets it's reddish-purple.",
+          "x": 0.62,
+          "y": 0.8,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "petiole",
+          "label": "Petiole",
+          "explanation": "The fleshy stalk that connects the leaf to the center of the plant.",
+          "x": 0.795,
+          "y": 0.86,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "aloe-vera": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf",
+          "label": "Succulent leaf",
+          "explanation": "A thick, fleshy leaf that stores water. Leaves grow in a rosette from the center.",
+          "x": 0.38,
+          "y": 0.62,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "marginal-teeth",
+          "label": "Marginal teeth",
+          "explanation": "Small, firm, pale teeth along the leaf edges.",
+          "x": 0.735,
+          "y": 0.305,
+          "badgeX": 0.8,
+          "badgeY": 0.41,
+          "observationTip": "Look along a leaf edge for the teeth. They're mildly sharp.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "inner-gel",
+          "label": "Inner leaf gel",
+          "explanation": "The clear, water-storing tissue inside the leaf, shown here in a cut section.",
+          "x": 0.82,
+          "y": 0.575,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-skin",
+          "label": "Outer leaf skin",
+          "explanation": "The firm green outer layer of the leaf that surrounds the gel.",
+          "x": 0.86,
+          "y": 0.47,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-tip",
+          "label": "Leaf tip",
+          "explanation": "The pointed end of the leaf.",
+          "x": 0.93,
+          "y": 0.07,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "anthurium": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "spathe",
+          "label": "Spathe",
+          "explanation": "The glossy red, heart-shaped modified leaf (a bract) behind the flower spike. It looks like a petal, but it isn't one.",
+          "x": 0.72,
+          "y": 0.25,
+          "observationTip": "Find the shiny colored 'heart' on your plant and the spike in front of it.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "spadix",
+          "label": "Spadix",
+          "explanation": "The upright spike covered with many tiny true flowers.",
+          "x": 0.84,
+          "y": 0.145,
+          "badgeX": 0.6,
+          "badgeY": 0.05,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "peduncle",
+          "label": "Peduncle",
+          "explanation": "The stalk that holds up the spathe and spadix.",
+          "x": 0.83,
+          "y": 0.345,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-blade",
+          "label": "Leaf blade",
+          "explanation": "The broad, glossy, heart-shaped part of the leaf.",
+          "x": 0.72,
+          "y": 0.53,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "emerging-flower",
+          "label": "Emerging inflorescence",
+          "explanation": "A young flower stalk, with its spathe still wrapped up as it rises.",
+          "x": 0.865,
+          "y": 0.67,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "petiole",
+          "label": "Petiole",
+          "explanation": "The long stalk that connects the leaf blade to the base of the plant.",
+          "x": 0.865,
+          "y": 0.83,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "bunny-ear-cactus": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "pad",
+          "label": "Pad (stem segment)",
+          "explanation": "A flat, oval stem segment called a cladode. These pads are stems, not leaves. They store water and make food.",
+          "x": 0.78,
+          "y": 0.2,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "areole",
+          "label": "Areole",
+          "explanation": "A small cushion-like spot on the pad that produces glochids, new pads, and flowers. Areoles are what make a cactus a cactus.",
+          "x": 0.712,
+          "y": 0.53,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "glochids",
+          "label": "Glochids",
+          "explanation": "Tiny barbed bristles that grow in tufts from each areole. They detach easily and lodge in skin.",
+          "x": 0.88,
+          "y": 0.43,
+          "observationTip": "Look but don't touch: glochids are hard to remove and can irritate skin. Use gloves or tongs when handling.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "new-pads",
+          "label": "New pads",
+          "explanation": "Young pads growing from areoles on an older pad. This is how the plant branches.",
+          "x": 0.77,
+          "y": 0.71,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "calathea": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf-blade",
+          "label": "Leaf blade",
+          "explanation": "The patterned upper surface of the leaf. The pictured type has bold dark-and-light green markings.",
+          "x": 0.88,
+          "y": 0.17,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "midrib",
+          "label": "Midrib",
+          "explanation": "The central vein running from the leaf stalk to the tip.",
+          "x": 0.79,
+          "y": 0.26,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-underside",
+          "label": "Leaf underside",
+          "explanation": "The lower surface of the leaf. On this type it's deep reddish-purple.",
+          "x": 0.86,
+          "y": 0.47,
+          "observationTip": "Calathea leaves often fold up toward evening. Check how your plant's leaves sit in the morning and at night.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "new-leaf",
+          "label": "New rolled leaf",
+          "explanation": "A young leaf emerging tightly rolled before it unfurls.",
+          "x": 0.64,
+          "y": 0.52,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "petiole",
+          "label": "Petiole",
+          "explanation": "The leaf stalk joining the leaf to the base of the plant.",
+          "x": 0.705,
+          "y": 0.355,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "chinese-evergreen": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf-blade",
+          "label": "Leaf blade",
+          "explanation": "The broad, pointed, silver-and-green patterned part of the leaf. Patterns vary widely between varieties.",
+          "x": 0.76,
+          "y": 0.16,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "midrib",
+          "label": "Midrib",
+          "explanation": "The central vein that supports the leaf.",
+          "x": 0.775,
+          "y": 0.36,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "petiole",
+          "label": "Petiole",
+          "explanation": "The leaf stalk that connects the blade to the base of the plant.",
+          "x": 0.7,
+          "y": 0.46,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "petiole-bases",
+          "label": "Petiole bases",
+          "explanation": "The sheathing bases of the leaf stalks, clustered where the plant meets the soil.",
+          "x": 0.75,
+          "y": 0.8,
+          "observationTip": "New leaves emerge from the center of this cluster.",
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "dracaena": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf-blade",
+          "label": "Leaf blade",
+          "explanation": "The long, strap-shaped leaf. This cultivar has a yellow-green central stripe.",
+          "x": 0.83,
+          "y": 0.2,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "crown",
+          "label": "Crown",
+          "explanation": "The tuft of leaves at the top of a cane, where new growth appears.",
+          "x": 0.8,
+          "y": 0.53,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "cane",
+          "label": "Cane (stem)",
+          "explanation": "The woody, upright stem that carries the leaves.",
+          "x": 0.29,
+          "y": 0.5,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-scars",
+          "label": "Leaf scars",
+          "explanation": "Ring-like marks on the cane, left where older leaves were attached and dropped.",
+          "x": 0.78,
+          "y": 0.85,
+          "observationTip": "Run your eyes down a cane: each ring marks where a leaf once grew.",
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "echeveria": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf",
+          "label": "Succulent leaf",
+          "explanation": "A thick, fleshy leaf that stores water, with a pale blue-green, powdery-looking surface.",
+          "x": 0.2,
+          "y": 0.75,
+          "observationTip": "Handle leaves gently: the powdery coating rubs off and doesn't grow back on that leaf.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-tip",
+          "label": "Leaf tip",
+          "explanation": "The pointed tip of the leaf. On this type the tip and edges blush pink.",
+          "x": 0.345,
+          "y": 0.63,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-base",
+          "label": "Leaf base",
+          "explanation": "Where the leaf attached to the stem. Healthy detached leaves can root from here.",
+          "x": 0.13,
+          "y": 0.89,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "growing-point",
+          "label": "Growing point",
+          "explanation": "The center of the rosette, where new leaves form.",
+          "x": 0.69,
+          "y": 0.71,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "fiddle-leaf-fig": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf-blade",
+          "label": "Leaf blade",
+          "explanation": "The large, glossy, violin-shaped part of the leaf with wavy edges.",
+          "x": 0.7,
+          "y": 0.15,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "midrib",
+          "label": "Midrib",
+          "explanation": "The thick central vein of the leaf.",
+          "x": 0.72,
+          "y": 0.3,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "petiole",
+          "label": "Petiole",
+          "explanation": "The short stalk that joins the leaf to the stem.",
+          "x": 0.67,
+          "y": 0.385,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "stipule",
+          "label": "Stipule",
+          "explanation": "A brownish sheath that protects the newest leaf at the tip. It dries and falls off as the leaf opens.",
+          "x": 0.78,
+          "y": 0.57,
+          "observationTip": "A papery brown sheath at the top of a stem is normal: it's a stipule, not a sign of disease.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "node",
+          "label": "Node",
+          "explanation": "The point on the stem where a leaf or branch grows.",
+          "x": 0.725,
+          "y": 0.81,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "trunk",
+          "label": "Trunk",
+          "explanation": "The woody main stem.",
+          "x": 0.76,
+          "y": 0.93,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "golden-barrel-cactus": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "areole",
+          "label": "Areole",
+          "explanation": "A woolly cushion on the rib from which the spines grow. Areoles are what make a cactus a cactus.",
+          "x": 0.82,
+          "y": 0.21,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "spines",
+          "label": "Spines",
+          "explanation": "Stiff, sharp, golden spines that are modified leaves. They shade and protect the stem.",
+          "x": 0.72,
+          "y": 0.255,
+          "observationTip": "Handle with thick gloves or folded newspaper; the spines are sharp.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "crown",
+          "label": "Woolly crown",
+          "explanation": "The fuzzy top of the plant, where new growth and areoles form.",
+          "x": 0.81,
+          "y": 0.5,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "rib",
+          "label": "Rib",
+          "explanation": "One of the vertical ridges of the stem. Ribs let the stem expand when it stores water.",
+          "x": 0.32,
+          "y": 0.43,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "heartleaf-philodendron": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf-blade",
+          "label": "Leaf blade",
+          "explanation": "The smooth, heart-shaped part of the leaf.",
+          "x": 0.12,
+          "y": 0.7,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "midrib",
+          "label": "Midrib",
+          "explanation": "The central vein running from the base of the heart to the tip.",
+          "x": 0.19,
+          "y": 0.82,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "new-leaf",
+          "label": "New leaf",
+          "explanation": "A young leaf unfurling, lighter green than older leaves.",
+          "x": 0.45,
+          "y": 0.66,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "cataphyll",
+          "label": "Cataphyll",
+          "explanation": "A thin sheath that protects a new leaf as it emerges, then dries and falls away.",
+          "x": 0.42,
+          "y": 0.82,
+          "observationTip": "A papery tan sheath near new growth is normal.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "node",
+          "label": "Node",
+          "explanation": "The point on the stem where a leaf and aerial root grow. Cuttings root from nodes.",
+          "x": 0.82,
+          "y": 0.79,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "aerial-root",
+          "label": "Aerial root",
+          "explanation": "A root that grows from a node above the soil, helping the vine cling as it climbs.",
+          "x": 0.775,
+          "y": 0.88,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "jade-plant": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf",
+          "label": "Succulent leaf",
+          "explanation": "A thick, glossy, oval leaf that stores water.",
+          "x": 0.84,
+          "y": 0.8,
+          "observationTip": "Plump, firm leaves are well hydrated. Wrinkling can mean the plant is dry.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-margin",
+          "label": "Leaf margin",
+          "explanation": "The edge of the leaf, which can turn red in bright light.",
+          "x": 0.935,
+          "y": 0.71,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "node",
+          "label": "Node",
+          "explanation": "A ring on the stem where leaves are attached.",
+          "x": 0.8,
+          "y": 0.51,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "trunk",
+          "label": "Trunk",
+          "explanation": "The thick, woody main stem that develops as the plant ages.",
+          "x": 0.33,
+          "y": 0.88,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "growing-tip",
+          "label": "Growing tip",
+          "explanation": "The new pair of leaves at the end of a branch.",
+          "x": 0.82,
+          "y": 0.18,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "money-tree": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaflet",
+          "label": "Leaflet",
+          "explanation": "One of the glossy blades of the compound leaf.",
+          "x": 0.88,
+          "y": 0.22,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaflet-junction",
+          "label": "Leaflet junction",
+          "explanation": "The point at the end of the leaf stalk where the leaflets spread out like fingers on a hand (palmate).",
+          "x": 0.765,
+          "y": 0.15,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "midrib",
+          "label": "Midrib",
+          "explanation": "The central vein of a leaflet.",
+          "x": 0.8,
+          "y": 0.51,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "braided-stems",
+          "label": "Braided stems",
+          "explanation": "Several stems grown and woven together by growers, a decorative style rather than a natural trait.",
+          "x": 0.78,
+          "y": 0.82,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "moth-orchid": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "lip",
+          "label": "Lip (labellum)",
+          "explanation": "A specialized, often colorful petal at the front of the flower. It acts as a landing platform for pollinators.",
+          "x": 0.79,
+          "y": 0.255,
+          "badgeX": 0.66,
+          "badgeY": 0.05,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "petal",
+          "label": "Petal",
+          "explanation": "One of the two broad, rounded side petals.",
+          "x": 0.68,
+          "y": 0.17,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "flower-bud",
+          "label": "Flower bud",
+          "explanation": "An unopened flower along the flower spike.",
+          "x": 0.72,
+          "y": 0.4,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "flower-spike",
+          "label": "Flower spike",
+          "explanation": "The stalk that carries the flowers and buds. It's a stem, not a root.",
+          "x": 0.9,
+          "y": 0.385,
+          "observationTip": "Don't confuse the spike with a root: spikes grow upward and end in buds; roots are silvery-green.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf",
+          "label": "Leaf",
+          "explanation": "A thick, leathery leaf that stores water.",
+          "x": 0.8,
+          "y": 0.58,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "aerial-root",
+          "label": "Aerial root",
+          "explanation": "A thick root covered in a silvery layer (velamen) that absorbs water. It turns greener when wet.",
+          "x": 0.7,
+          "y": 0.88,
+          "observationTip": "Silvery roots usually mean the plant is ready for water; green roots mean it was watered recently.",
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "parlor-palm": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "rachis",
+          "label": "Rachis",
+          "explanation": "The central stalk of the frond that the leaflets grow from.",
+          "x": 0.735,
+          "y": 0.26,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaflet",
+          "label": "Leaflet (pinna)",
+          "explanation": "One of the narrow leaflets along the frond. The whole frond is one leaf.",
+          "x": 0.86,
+          "y": 0.18,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "stem",
+          "label": "Stem",
+          "explanation": "One of the slender green stems; parlor palms often grow as a cluster of stems.",
+          "x": 0.68,
+          "y": 0.75,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-scar-ring",
+          "label": "Leaf scar ring",
+          "explanation": "A ring on the stem marking where an older frond was attached.",
+          "x": 0.645,
+          "y": 0.86,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "polka-dot-plant": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf-blade",
+          "label": "Leaf blade",
+          "explanation": "The spotted, oval part of the leaf. Spot color varies by variety (pink, white, or red).",
+          "x": 0.88,
+          "y": 0.2,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "midrib",
+          "label": "Midrib",
+          "explanation": "The central vein of the leaf.",
+          "x": 0.76,
+          "y": 0.25,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "stem",
+          "label": "Stem",
+          "explanation": "The purplish, soft stem that carries the leaves.",
+          "x": 0.79,
+          "y": 0.62,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "node",
+          "label": "Node",
+          "explanation": "The point where a pair of leaves joins the stem. Leaves grow opposite each other here.",
+          "x": 0.795,
+          "y": 0.56,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "new-growth",
+          "label": "New growth",
+          "explanation": "Young leaves at the stem tip. Pinching tips here keeps the plant bushy.",
+          "x": 0.75,
+          "y": 0.75,
+          "observationTip": "Pinch off the top pair of leaves to encourage branching.",
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "rubber-plant": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf-blade",
+          "label": "Leaf blade",
+          "explanation": "The thick, glossy, oval part of the leaf.",
+          "x": 0.15,
+          "y": 0.75,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "midrib",
+          "label": "Midrib",
+          "explanation": "The pale central vein of the leaf.",
+          "x": 0.205,
+          "y": 0.8,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "petiole",
+          "label": "Petiole",
+          "explanation": "The short stalk joining the leaf to the stem.",
+          "x": 0.205,
+          "y": 0.94,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "stipule",
+          "label": "Stipule",
+          "explanation": "A red sheath that wraps and protects the new leaf. It falls off as the leaf unfurls.",
+          "x": 0.45,
+          "y": 0.8,
+          "observationTip": "A red sheath at the top of a stem is a stipule protecting the next leaf.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "stem",
+          "label": "Stem",
+          "explanation": "The upright main stem that carries the leaves.",
+          "x": 0.485,
+          "y": 0.38,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "spider-plant": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf",
+          "label": "Leaf",
+          "explanation": "A long, arching, strap-shaped leaf. This variety has a cream center stripe.",
+          "x": 0.12,
+          "y": 0.44,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "stolon",
+          "label": "Stolon (runner)",
+          "explanation": "A long stem that grows out from the plant and produces plantlets at its tip.",
+          "x": 0.645,
+          "y": 0.62,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "plantlet",
+          "label": "Plantlet",
+          "explanation": "A baby plant growing on the runner. It can be rooted to make a new plant.",
+          "x": 0.82,
+          "y": 0.6,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "plantlet-roots",
+          "label": "Plantlet roots",
+          "explanation": "Small roots forming at the base of a plantlet, ready to grow into soil or water.",
+          "x": 0.635,
+          "y": 0.89,
+          "observationTip": "A plantlet with visible root nubs is ready to propagate.",
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "string-of-pearls": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaf",
+          "label": "Succulent leaf (pearl)",
+          "explanation": "Each 'pearl' is a round, water-storing leaf, not a berry or a bead.",
+          "x": 0.69,
+          "y": 0.44,
+          "observationTip": "Plump, round pearls are well hydrated; shriveled or flat pearls can mean the plant is dry.",
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaf-window",
+          "label": "Leaf window",
+          "explanation": "A translucent stripe on each pearl that lets light reach the inside of the leaf.",
+          "x": 0.86,
+          "y": 0.4,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "stem",
+          "label": "Stem",
+          "explanation": "The thin trailing stem that the pearls grow along.",
+          "x": 0.76,
+          "y": 0.2,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "flower-head",
+          "label": "Flower head",
+          "explanation": "A small cluster of white flowers with colorful stamens.",
+          "x": 0.72,
+          "y": 0.7,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "flower-bud",
+          "label": "Flower bud",
+          "explanation": "An unopened flower head on its stalk.",
+          "x": 0.88,
+          "y": 0.69,
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "zz-plant": {
+      "verified": false,
+      "parts": [
+        {
+          "id": "leaflet",
+          "label": "Leaflet",
+          "explanation": "One of the glossy, waxy leaflets along the leaf.",
+          "x": 0.12,
+          "y": 0.83,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "rachis",
+          "label": "Rachis",
+          "explanation": "The central stalk of the compound leaf that the leaflets grow from.",
+          "x": 0.55,
+          "y": 0.84,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "petiole-base",
+          "label": "Swollen petiole base",
+          "explanation": "The thick lower part of the leaf stalk, which stores water. (The water-storing rhizome is underground and not shown.)",
+          "x": 0.83,
+          "y": 0.8,
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "compound-leaf",
+          "label": "Compound leaf",
+          "explanation": "Each upright 'stem' is actually one leaf made of many leaflets.",
+          "x": 0.76,
+          "y": 0.17,
+          "observationTip": "What looks like a branch is a single leaf: follow it down to the soil.",
+          "reviewStatus": "draft"
+        }
+      ]
+    }
+  }
+}

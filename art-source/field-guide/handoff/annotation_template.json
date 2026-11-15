@@ -1,0 +1,17 @@
+{
+  "description": "Example only. No hotspot coordinates have been verified. Add coordinates only after reviewing each final artwork at its original proportions.",
+  "plants": [
+    {
+      "species_id": "monstera",
+      "image": "assets/plants/monstera.png",
+      "hotspots": [],
+      "example_hotspot_shape": {
+        "id": "leaf-blade",
+        "name": "Leaf blade",
+        "x_normalized": 0.42,
+        "y_normalized": 0.32,
+        "description": "The broad surface of a leaf; this coordinate is an EXAMPLE, not a verified position."
+      }
+    }
+  ]
+}

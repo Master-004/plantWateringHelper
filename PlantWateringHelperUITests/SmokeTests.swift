@@ -171,7 +171,9 @@ final class SmokeTests: XCTestCase {
     /// Rooms CRUD in Settings: add, then delete (plants move to No Room).
     func testAddAndDeleteRoom() {
         tab("Settings")
-        app.buttons.containing(NSPredicate(format: "label BEGINSWITH 'Rooms'")).firstMatch.tap()
+        let rooms = element("settings-rooms")   // below the fold on taller layouts
+        for _ in 0..<5 where !(rooms.exists && rooms.isHittable) { app.swipeUp() }
+        rooms.tap()
         app.navigationBars.buttons.element(boundBy: 1).tap()   // +
         let field = app.textFields["Room name"]
         XCTAssertTrue(field.waitForExistence(timeout: 3))
@@ -201,6 +203,57 @@ final class SmokeTests: XCTestCase {
         sleep(2)   // the bug re-pushed the plant a moment later
         XCTAssertTrue(app.navigationBars["House"].exists, "Bounced back to the plant after tapping House")
         XCTAssertFalse(app.navigationBars["Fern"].exists)
+    }
+
+    /// Field Guide: browse → species → tap an anatomy label → open a lesson → zoom viewer.
+    func testFieldGuideAnatomyAndLessons() {
+        tab("Learn")
+        let entry = element("field-guide-entry")   // at the bottom of Learn
+        for _ in 0..<4 where !entry.isHittable { app.swipeUp() }
+        entry.tap()
+        let tile = element("guide-species-peace-lily")
+        XCTAssertTrue(tile.waitForExistence(timeout: 3))
+        tile.tap()
+
+        let spathe = element("anatomy-marker-spathe")
+        XCTAssertTrue(spathe.waitForExistence(timeout: 3))
+        spathe.tap()
+        XCTAssertTrue(app.staticTexts["1. Spathe"].waitForExistence(timeout: 3), "Tapping a label didn't show its name")
+        element("anatomy-marker-spadix").tap()
+        XCTAssertTrue(app.staticTexts["2. Spadix"].waitForExistence(timeout: 3))
+        // The parts list selects the same label as the markers.
+        let chip = element("anatomy-chip-leaf-blade")
+        for _ in 0..<3 where !chip.isHittable { app.swipeUp() }
+        chip.tap()
+        XCTAssertTrue(app.staticTexts["4. Leaf blade"].waitForExistence(timeout: 3))
+
+        // Full-screen zoom viewer
+        button(containing: "Enlarge").tap()
+        let done = app.buttons["Done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 3))
+        app.images.firstMatch.pinch(withScale: 2.5, velocity: 2)
+        app.images.firstMatch.doubleTap()
+        done.tap()
+
+        // A lesson without text yet shows "coming soon"
+        app.swipeUp()
+        button(containing: "Watering").tap()
+        XCTAssertTrue(element("lesson-coming-soon").waitForExistence(timeout: 3))
+        assertStillRunning("field guide")
+    }
+
+    /// Plant detail links to its Field Guide entry.
+    func testPlantDetailLinksToFieldGuide() {
+        tab("House")
+        element("room-tile-Living Room").tap()
+        let monstera = app.staticTexts["Monstera"].firstMatch
+        XCTAssertTrue(monstera.waitForExistence(timeout: 3))
+        monstera.tap()
+        let link = element("plant-field-guide-link")   // info button under the plant's name
+        XCTAssertTrue(link.waitForExistence(timeout: 3))
+        link.tap()
+        XCTAssertTrue(element("anatomy-marker-fenestrations").waitForExistence(timeout: 3))
+        assertStillRunning("plant detail → field guide")
     }
 
     /// Seeded random tapping across House, Calendar and Settings (Learn is skipped because

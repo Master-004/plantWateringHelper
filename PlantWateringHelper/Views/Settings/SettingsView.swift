@@ -62,6 +62,7 @@ struct SettingsView: View {
                     } label: {
                         LabeledContent("Rooms", value: "\(store.rooms.count)")
                     }
+                    .accessibilityIdentifier("settings-rooms")
                 }
 
                 Section("Account") {

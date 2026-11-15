@@ -9,3 +9,8 @@ Secrets.xcconfig
 
 # macOS
 .DS_Store
+
+# Field guide source zips (58 MB): kept locally, compressed copies ship in Assets.xcassets/Botanical
+art-source/field-guide/*.zip
+art-source/field-guide/handoff/assets/
+art-source/field-guide/handoff/preview_contact_sheet.jpg

@@ -25,6 +25,7 @@ struct HouseView: View {
             .navigationTitle("House")
             .navigationDestination(for: RoomFilter.self) { RoomView(filter: $0) }
             .navigationDestination(for: PlantRoute.self) { PlantDetailView(plantID: $0.id) }
+            .fieldGuideDestinations()
             .overlay(alignment: .bottomTrailing) {
                 Button { showingAddPlant = true } label: {
                     Image(systemName: "plus")

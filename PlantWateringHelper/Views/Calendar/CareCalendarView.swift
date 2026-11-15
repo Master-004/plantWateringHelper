@@ -104,6 +104,7 @@ struct CareCalendarView: View {
             }
             .navigationTitle("Calendar")
             .navigationDestination(for: PlantRoute.self) { PlantDetailView(plantID: $0.id) }
+            .fieldGuideDestinations()
         }
     }
 

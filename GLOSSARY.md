@@ -82,3 +82,15 @@ _Avoid_: Quiet day, skip day
 **Care Tip**:
 A short, general piece of plant-care guidance for beginners that ships with the app, optionally linking to an outside source; never tied to a specific Plant.
 _Avoid_: Wiki, article, plant info
+
+**Field Guide Species**:
+One of the plant kinds described in the Botanical Field Guide, shown with its botanical study plate. A Plant links to one through its Plant Icon.
+_Avoid_: Plant (that's the user's own plant), plant type, catalog entry
+
+**Lesson**:
+One of the four short readings for a Field Guide Species: identifying features, light, watering, or plant health.
+_Avoid_: Article, tip (Care Tips are general, Lessons are per species)
+
+**Anatomy Label**:
+A numbered, tappable marker on a study plate that names a visible plant structure and explains it.
+_Avoid_: Hotspot (in prose), pin, callout

@@ -64,6 +64,16 @@ enum PlantIcon: String, CaseIterable, Identifiable, Codable {
         }
     }
 
+    /// The matching Botanical Field Guide species (art manifest slug). Every icon has one.
+    var guideSpeciesID: String {
+        switch self {
+        case .barrelCactus: "golden-barrel-cactus"
+        case .philodendron: "heartleaf-philodendron"
+        case .orchid: "moth-orchid"
+        default: rawValue.replacingOccurrences(of: "_", with: "-")
+        }
+    }
+
     /// Best guess from a plant's name or species, used to pre-select an icon on Add Plant.
     static func guess(from text: String) -> PlantIcon? {
         let t = text.lowercased()

@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "source": "art-source/field-guide/handoff/manifest.json (+ 3 replacement plates)",
+  "species": [
+    {
+      "id": "monstera",
+      "displayName": "Monstera",
+      "scientificName": "Monstera deliciosa",
+      "imageName": "botanical_monstera",
+      "pixelWidth": 1122,
+      "pixelHeight": 1402,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "snake-plant",
+      "displayName": "Snake Plant",
+      "scientificName": "Dracaena trifasciata",
+      "imageName": "botanical_snake_plant",
+      "pixelWidth": 1122,
+      "pixelHeight": 1402,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "pothos",
+      "displayName": "Pothos",
+      "scientificName": "Epipremnum aureum",
+      "imageName": "botanical_pothos",
+      "pixelWidth": 1122,
+      "pixelHeight": 1402,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "echeveria",
+      "displayName": "Echeveria",
+      "scientificName": "Echeveria spp.",
+      "imageName": "botanical_echeveria",
+      "pixelWidth": 1122,
+      "pixelHeight": 1402,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "spider-plant",
+      "displayName": "Spider Plant",
+      "scientificName": "Chlorophytum comosum",
+      "imageName": "botanical_spider_plant",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "heartleaf-philodendron",
+      "displayName": "Heartleaf Philodendron",
+      "scientificName": "Philodendron hederaceum",
+      "imageName": "botanical_heartleaf_philodendron",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "peace-lily",
+      "displayName": "Peace Lily",
+      "scientificName": "Spathiphyllum spp.",
+      "imageName": "botanical_peace_lily",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "zz-plant",
+      "displayName": "ZZ Plant",
+      "scientificName": "Zamioculcas zamiifolia",
+      "imageName": "botanical_zz_plant",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "rubber-plant",
+      "displayName": "Rubber Plant",
+      "scientificName": "Ficus elastica",
+      "imageName": "botanical_rubber_plant",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "fiddle-leaf-fig",
+      "displayName": "Fiddle Leaf Fig",
+      "scientificName": "Ficus lyrata",
+      "imageName": "botanical_fiddle_leaf_fig",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": "Replacement study plate (botanical_studies_3_replacements.zip), accepted as final 2026-11-14.",
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "dracaena",
+      "displayName": "Dracaena",
+      "scientificName": "Dracaena fragrans cultivar",
+      "imageName": "botanical_dracaena",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "money-tree",
+      "displayName": "Money Tree",
+      "scientificName": "Pachira aquatica",
+      "imageName": "botanical_money_tree",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "parlor-palm",
+      "displayName": "Parlor Palm",
+      "scientificName": "Chamaedorea elegans",
+      "imageName": "botanical_parlor_palm",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "chinese-evergreen",
+      "displayName": "Chinese Evergreen",
+      "scientificName": "Aglaonema spp.",
+      "imageName": "botanical_chinese_evergreen",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "aloe-vera",
+      "displayName": "Aloe Vera",
+      "scientificName": "Aloe vera",
+      "imageName": "botanical_aloe_vera",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "jade-plant",
+      "displayName": "Jade Plant",
+      "scientificName": "Crassula ovata",
+      "imageName": "botanical_jade_plant",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "golden-barrel-cactus",
+      "displayName": "Golden Barrel Cactus",
+      "scientificName": "Kroenleinia grusonii",
+      "imageName": "botanical_golden_barrel_cactus",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": "Replacement study plate (botanical_studies_3_replacements.zip), accepted as final 2026-11-14.",
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "bunny-ear-cactus",
+      "displayName": "Bunny Ear Cactus",
+      "scientificName": "Opuntia microdasys",
+      "imageName": "botanical_bunny_ear_cactus",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": "Replacement study plate (botanical_studies_3_replacements.zip), accepted as final 2026-11-14.",
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "string-of-pearls",
+      "displayName": "String of Pearls",
+      "scientificName": "Curio rowleyanus",
+      "imageName": "botanical_string_of_pearls",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "african-violet",
+      "displayName": "African Violet",
+      "scientificName": "Streptocarpus sect. Saintpaulia",
+      "imageName": "botanical_african_violet",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "anthurium",
+      "displayName": "Anthurium",
+      "scientificName": "Anthurium andraeanum",
+      "imageName": "botanical_anthurium",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "calathea",
+      "displayName": "Calathea",
+      "scientificName": "Goeppertia spp. (often sold as Calathea)",
+      "imageName": "botanical_calathea",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "moth-orchid",
+      "displayName": "Moth Orchid",
+      "scientificName": "Phalaenopsis spp.",
+      "imageName": "botanical_moth_orchid",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    },
+    {
+      "id": "polka-dot-plant",
+      "displayName": "Polka Dot Plant",
+      "scientificName": "Hypoestes phyllostachya",
+      "imageName": "botanical_polka_dot_plant",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "artworkKind": "botanical_study",
+      "artworkNote": null,
+      "reviewStatus": "study_ready_for_botanical_review"
+    }
+  ]
+}

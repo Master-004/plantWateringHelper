@@ -11,6 +11,7 @@ struct PlantDetailView: View {
     @State private var showingPostpone = false
     @State private var wateringSheet: WateringSheet.Mode?
     @State private var confirmingDelete = false
+    @State private var showingGuide = false
 
     var body: some View {
         if let plant = store.plant(id: plantID) {
@@ -25,10 +26,34 @@ struct PlantDetailView: View {
         return List {
             Section {
                 VStack(alignment: .leading, spacing: 10) {
-                    HStack(spacing: 14) {
+                    HStack(alignment: .top, spacing: 14) {
                         PlantThumb(plant: plant, size: 72)
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(plant.name).font(.title2.bold())
+                            // Name row holds the guide button at the card's top-right; the species
+                            // line below gets the full width so it isn't truncated.
+                            HStack(alignment: .top, spacing: 8) {
+                                Text(plant.name).font(.title2.bold())
+                                Spacer(minLength: 4)
+                                if let guideSpecies = FieldGuide.shared.species(for: plant.icon) {
+                                    Button { showingGuide = true } label: {
+                                        HStack(spacing: 4) {
+                                            Image(systemName: "info.circle")
+                                            Text("Plant guide")
+                                        }
+                                        .font(.footnote.weight(.semibold))
+                                        .foregroundStyle(Color.accentColor)
+                                        .lineLimit(1)
+                                        .fixedSize()
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 6)
+                                        .background(Color.accentColor.opacity(0.12), in: Capsule())
+                                    }
+                                    .buttonStyle(.borderless)   // own tap target inside the List row
+                                    .accessibilityLabel("Plant guide: \(guideSpecies.displayName)")
+                                    .accessibilityHint("Opens the botanical guide for this plant's species")
+                                    .accessibilityIdentifier("plant-field-guide-link")
+                                }
+                            }
                             if let species = plant.species { Text(species).foregroundStyle(.secondary) }
                         }
                     }
@@ -129,6 +154,11 @@ struct PlantDetailView: View {
         .sheet(isPresented: $showingEdit) { PlantFormView(mode: .edit(plant)) }
         .sheet(isPresented: $showingPostpone) { PostponeSheet(plant: plant) }
         .sheet(item: $wateringSheet) { mode in WateringSheet(plant: plant, mode: mode) }
+        .navigationDestination(isPresented: $showingGuide) {
+            if let species = FieldGuide.shared.species(for: plant.icon) {
+                SpeciesGuideView(speciesID: species.id)
+            }
+        }
     }
 }
 
