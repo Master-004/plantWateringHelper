@@ -107,11 +107,127 @@ struct FieldGuideTests {
         }
     }
 
+    @Test func smallStructuresUseLeaderLines() {
+        // A badge drawn on a thin part (midrib, petiole, node…) hides the very thing it names.
+        // Only large surfaces may carry their badge directly.
+        let largeSurfaces: Set<String> = ["leaf-blade", "leaf", "leaflet", "pad", "spathe", "petal",
+                                          "leaf-underside", "juvenile-leaf", "compound-leaf", "new-pads",
+                                          "leaf-skin", "inner-gel", "plantlet", "rib", "fenestrations"]
+        for species in guide.species {
+            for part in guide.anatomy(for: species.id)?.parts ?? [] where !largeSurfaces.contains(part.id) {
+                #expect(part.hasLeader, "\(species.id)/\(part.id) needs a badge beside it with a leader line")
+            }
+        }
+    }
+
     @Test func peaceLilyUsesCorrectFlowerTerms() throws {
         // The pack warns against calling the white spathe a petal.
         let parts = try #require(guide.anatomy(for: "peace-lily")).parts
         #expect(parts.contains { $0.label == "Spathe" })
         #expect(parts.contains { $0.label == "Spadix" })
         #expect(!parts.contains { $0.label.localizedCaseInsensitiveContains("petal") })
+    }
+}
+
+/// Checks the plant-health lessons against the art pack's manifest and the editorial rules:
+/// observable signs, several possible causes, concrete checks, and never a single diagnosis.
+@Suite("Plant health lessons")
+struct PlantHealthTests {
+    let guide = FieldGuide.shared
+
+    struct Manifest: Decodable {
+        struct Asset: Decodable { let id: String; let file: String; let width: Int; let height: Int; let observedConditions: [String] }
+        let assets: [Asset]
+    }
+
+    /// The pack's manifest, read from the repo (it ships with the source, not the app).
+    func manifest() throws -> Manifest {
+        let url = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("art-source/field-guide/health/plant_health_24_swiftui_handoff/manifest.json")
+        return try JSONDecoder().decode(Manifest.self, from: Data(contentsOf: url))
+    }
+
+    /// App species id → pack id (only Pothos differs).
+    func packID(for speciesID: String) -> String { speciesID == "pothos" ? "golden-pothos" : speciesID }
+
+    @Test func all24SpeciesMapToTheirOwnHealthPlate() throws {
+        let assets = try manifest().assets
+        #expect(assets.count == 24)
+        for species in guide.species {
+            let health = try #require(guide.health(for: species.id), "\(species.id) has no health lesson")
+            let asset = try #require(assets.first { $0.id == packID(for: species.id) }, "\(species.id) missing from manifest")
+            #expect(health.imageName == "\(asset.id)-health", "\(species.id) points at the wrong plate")
+            #expect(asset.file == "images/\(health.imageName).png")
+            #expect(health.pixelWidth == asset.width && health.pixelHeight == asset.height, "\(species.id) size differs from manifest")
+            let image = try #require(UIImage(named: health.imageName), "Missing asset \(health.imageName)")
+            #expect(Int(image.size.width * image.scale) == asset.width, "\(health.imageName) width")
+            #expect(Int(image.size.height * image.scale) == asset.height, "\(health.imageName) height")
+            // Every manifest condition has a card; extra cards cover panels the manifest doesn't list.
+            let covered = Set(health.conditions.compactMap(\.manifestCondition))
+            #expect(covered == Set(asset.observedConditions), "\(species.id) cards don't cover the manifest's conditions")
+        }
+        #expect(guide.health(for: "pothos")?.imageName == "golden-pothos-health")
+    }
+
+    @Test func everySymptomHasSeveralCausesAndSomethingToCheck() {
+        for species in guide.species {
+            guard let health = guide.health(for: species.id) else { continue }
+            #expect(health.conditions.first?.kind == .reference, "\(species.id) should start with a healthy reference")
+            #expect(health.conditions.filter { $0.kind == .reference }.count == 1)
+            for c in health.conditions where c.kind == .concern {
+                #expect(c.possibleCauses.count >= 2, "\(species.id)/\(c.id) needs more than one possible cause")
+                #expect(!c.whatToCheck.isEmpty, "\(species.id)/\(c.id) needs something to check")
+                #expect(!c.whatYouSee.isEmpty)
+            }
+            #expect(!health.normalVariation.isEmpty, "\(species.id) needs a 'normal for this plant' note")
+            #expect(!health.plateDescription.isEmpty, "\(species.id) needs a VoiceOver description")
+            #expect(!health.verified && health.conditions.allSatisfy { $0.reviewStatus == "draft" })
+        }
+    }
+
+    @Test func noCardClaimsADiagnosis() {
+        let banned = ["this means", "means your", "caused by", "is caused", "definitely", "proves", "diagnos", "always means", "is a sign of"]
+        for species in guide.species {
+            guard let health = guide.health(for: species.id) else { continue }
+            let texts = health.normalVariation + health.conditions.flatMap {
+                [$0.label, $0.whatYouSee, $0.normalVariation ?? ""] + $0.possibleCauses + $0.whatToCheck
+            }
+            for text in texts {
+                for phrase in banned {
+                    #expect(!text.localizedCaseInsensitiveContains(phrase), "\(species.id): \"\(text)\" uses \"\(phrase)\"")
+                }
+            }
+        }
+    }
+
+    @Test func variegatedPlantsSayTheirPatternIsNormal() throws {
+        for id in ["pothos", "snake-plant", "dracaena", "chinese-evergreen", "calathea", "polka-dot-plant", "spider-plant"] {
+            let notes = try #require(guide.health(for: id)).normalVariation.joined(separator: " ")
+            #expect(notes.localizedCaseInsensitiveContains("normal"), "\(id) should call its pattern normal")
+        }
+        let orchid = try #require(guide.health(for: "moth-orchid")).normalVariation.joined(separator: " ")
+        #expect(orchid.localizedCaseInsensitiveContains("silver"), "Healthy silvery orchid roots must be called normal")
+    }
+
+    @Test func markersAreOnThePlateAndNumberedLikeTheChips() {
+        for species in guide.species {
+            guard let health = guide.health(for: species.id) else { continue }
+            // Shown conditions come first, so marker N and chip N are the same condition.
+            let shown = health.conditions.map(\.isShownOnPlate)
+            #expect(shown == shown.sorted { $0 && !$1 }, "\(species.id): unshown conditions must come last")
+            for c in health.conditions where c.isShownOnPlate {
+                #expect(c.badgeX != nil && c.badgeY != nil, "\(species.id)/\(c.id) needs a leader-line badge")
+                for v in [c.x!, c.y!, c.marker.badgePoint.x, c.marker.badgePoint.y] {
+                    #expect((0.02...0.98).contains(v), "\(species.id)/\(c.id) is off the plate edge")
+                }
+            }
+            #expect(Set(health.conditions.map(\.id)).count == health.conditions.count)
+        }
+    }
+
+    @Test func healthLessonCountsAsReady() {
+        #expect(guide.isReady(guide.lesson(.observe, for: "monstera"), for: "monstera"))
+        #expect(!guide.isReady(guide.lesson(.water, for: "monstera"), for: "monstera") || guide.lesson(.water, for: "monstera").body != nil)
     }
 }

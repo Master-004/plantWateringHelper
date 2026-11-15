@@ -52,11 +52,16 @@ struct LearnView: View {
             .navigationDestination(for: Tip.self) { TipDetailView(tip: $0) }
             .fieldGuideDestinations()
             .task {
-                // Debug shortcut: -openGuide peace-lily (once per launch).
+                // Debug shortcuts: -openGuide peace-lily, -openHealth pothos (once per launch).
                 guard !didApplyDemoLaunch else { return }
                 didApplyDemoLaunch = true
                 if let id = DemoLaunch.value(after: "-openGuide"), FieldGuide.shared.species(id: id) != nil {
                     path.append(GuideRoute(speciesID: id))
+                }
+                // -openHealth pothos: straight to that species' Plant health lesson.
+                if let id = DemoLaunch.value(after: "-openHealth"), FieldGuide.shared.species(id: id) != nil {
+                    path.append(GuideRoute(speciesID: id))
+                    path.append(LessonRoute(speciesID: id, kind: .observe))
                 }
             }
         }

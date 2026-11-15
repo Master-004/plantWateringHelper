@@ -122,7 +122,8 @@ struct SpeciesGuideView: View {
                         ForEach(Array(guide.lessons(for: species.id).enumerated()), id: \.element.kind) { index, lesson in
                             if index > 0 { Divider().padding(.leading, 52) }
                             NavigationLink(value: LessonRoute(speciesID: species.id, kind: lesson.kind)) {
-                                LessonRow(lesson: lesson, number: index + 1)
+                                LessonRow(lesson: lesson, number: index + 1,
+                                          isReady: guide.isReady(lesson, for: species.id))
                             }
                             .buttonStyle(.plain)
                         }
@@ -159,6 +160,7 @@ private struct SectionHeader: View {
 private struct LessonRow: View {
     let lesson: GuideLesson
     let number: Int
+    let isReady: Bool
 
     var body: some View {
         HStack(spacing: 12) {
@@ -169,7 +171,7 @@ private struct LessonRow: View {
                 .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(number). \(lesson.displayTitle)").font(.body.weight(.semibold))
-                Text(lesson.isPlaceholder ? "Coming soon" : "Ready to read")
+                Text(isReady ? "Ready to read" : "Coming soon")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -197,27 +199,12 @@ struct LessonView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(species.displayName).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
 
-                    illustration(for: lesson, species: species)
-
-                    if lesson.isPlaceholder {
-                        ContentUnavailableView {
-                            Label("Lesson coming soon", systemImage: "text.book.closed")
-                        } description: {
-                            Text("This lesson's text hasn't been added yet.")
-                        }
-                        .accessibilityIdentifier("lesson-coming-soon")
-                    } else if let body = lesson.body {
-                        Text(body)
-                    }
-
-                    if let sources = lesson.sources, !sources.isEmpty {
-                        VStack(alignment: .leading, spacing: 8) {
-                            ForEach(sources, id: \.url) { source in
-                                Link(destination: source.url) {
-                                    Label(source.title, systemImage: "safari")
-                                }
-                            }
-                        }
+                    if lesson.kind == .observe, let health = guide.health(for: species.id) {
+                        if let body = lesson.body, !lesson.isPlaceholder { Text(body) }
+                        HealthLessonContent(species: species, health: health,
+                                            sources: (lesson.sources ?? []) + guide.healthSources)
+                    } else {
+                        lessonText(lesson, species: species)
                     }
                 }
                 .padding()
@@ -232,6 +219,32 @@ struct LessonView: View {
             }
         } else {
             ContentUnavailableView("Not in the field guide", systemImage: "book.closed")
+        }
+    }
+
+    @ViewBuilder
+    private func lessonText(_ lesson: GuideLesson, species: GuideSpecies) -> some View {
+        illustration(for: lesson, species: species)
+
+        if lesson.isPlaceholder {
+            ContentUnavailableView {
+                Label("Lesson coming soon", systemImage: "text.book.closed")
+            } description: {
+                Text("This lesson's text hasn't been added yet.")
+            }
+            .accessibilityIdentifier("lesson-coming-soon")
+        } else if let body = lesson.body {
+            Text(body)
+        }
+
+        if let sources = lesson.sources, !sources.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(sources, id: \.url) { source in
+                    Link(destination: source.url) {
+                        Label(source.title, systemImage: "safari")
+                    }
+                }
+            }
         }
     }
 

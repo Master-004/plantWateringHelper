@@ -26,6 +26,14 @@ Built from the art pack in `art-source/field-guide/`. Content format: [FIELD_GUI
 - Shared care art, optional: images named `care_light`, `care_water`, `care_health`.
 - A botanical review of the pilot labels.
 
+## Plant Health lessons ✅ (not yet committed)
+
+All 24 species' Plant health lessons now show their plate (JPEG 90, 12 MB), 86 draft symptom cards (78 with markers and leader lines; 10 cover panels the manifest didn't list), and a "Normal for this plant" box. Pack `golden-pothos` maps to `pothos`. **Waiting on you:** review the symptom cards in `docs/HEALTH_CARDS_REVIEW.md`.
+
+## Later: Shelves in Rooms
+
+Art: `Minimalist Warm Oak Floating Shelf Layer.png` (2172×724, project root for now). Idea: show each Room's plants standing on shelves. To plan together before building.
+
 ## Then: before Dec 8
 
 1. **Live run-through of the demo checklist** (spec §10), including a second Google account seeing none of your data.
@@ -40,6 +48,6 @@ Built from the art pack in `art-source/field-guide/`. Content format: [FIELD_GUI
 - No lazy grids or stacks inside List or Form rows, and no rows that swap view types mid-update; they crash UIKit. Back UI changes with the XCUITest smoke tests.
 - Every hidden interaction needs a visible hint.
 - Debug launch shortcuts (`-openPlant`, `-openGuide`, …) run **once** per launch.
-- Run tests with `-test-timeouts-enabled YES`; macOS has no `timeout` command.
+- Run tests with `-test-timeouts-enabled YES`; macOS has no `timeout` command. Run only the tests that cover the change (`-only-testing:`), not the whole suite.
 - The simulator is now **iPhone 17 (iOS 27)**; the old iPhone 16 Pro is gone. Your Google sign-in needs redoing there.
 - The HW 8 PDF is frozen. Keep the spec, glossary and ADRs current instead.

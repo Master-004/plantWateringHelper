@@ -94,3 +94,7 @@ _Avoid_: Article, tip (Care Tips are general, Lessons are per species)
 **Anatomy Label**:
 A numbered, tappable marker on a study plate that names a visible plant structure and explains it.
 _Avoid_: Hotspot (in prose), pin, callout
+
+**Symptom Card**:
+In a species' Plant health lesson, one visible sign (such as yellowing leaves) with what it looks like, several things it can be linked to, and what to check. It never names a single cause. Each lesson starts with a healthy reference and lists what is normal for that plant.
+_Avoid_: Diagnosis, problem, disease

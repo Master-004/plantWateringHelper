@@ -242,6 +242,43 @@ final class SmokeTests: XCTestCase {
         assertStillRunning("field guide")
     }
 
+    /// Plant health lesson: plate markers and chips open symptom cards; zoom viewer works.
+    func testPlantHealthLesson() {
+        tab("Learn")
+        let entry = element("field-guide-entry")
+        for _ in 0..<4 where !entry.isHittable { app.swipeUp() }
+        entry.tap()
+        let tile = element("guide-species-pothos")
+        for _ in 0..<4 where !tile.isHittable { app.swipeUp() }
+        tile.tap()
+        let lesson = button(containing: "Plant health")
+        for _ in 0..<4 where !lesson.isHittable { app.swipeUp() }
+        lesson.tap()
+
+        XCTAssertTrue(element("health-not-a-diagnosis").waitForExistence(timeout: 3))
+        let marker = element("anatomy-marker-yellowing")
+        XCTAssertTrue(marker.waitForExistence(timeout: 3))
+        marker.tap()
+        XCTAssertTrue(app.staticTexts["2. Yellowing leaves"].waitForExistence(timeout: 3), "Marker didn't open its card")
+        XCTAssertTrue(app.staticTexts["What to check"].exists)
+        let chip = element("health-chip-healthy")
+        for _ in 0..<3 where !chip.isHittable { app.swipeUp() }
+        chip.tap()
+        XCTAssertTrue(app.staticTexts["Healthy reference"].waitForExistence(timeout: 3))
+
+        let enlarge = element("health-enlarge")
+        for _ in 0..<3 where !enlarge.isHittable { app.swipeUp() }
+        enlarge.tap()
+        let done = app.buttons["Done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 3))
+        app.images.firstMatch.doubleTap()
+        done.tap()
+        let normal = element("health-normal-variation")
+        for _ in 0..<4 where !normal.isHittable { app.swipeUp() }
+        XCTAssertTrue(normal.exists)
+        assertStillRunning("plant health lesson")
+    }
+
     /// Plant detail links to its Field Guide entry.
     func testPlantDetailLinksToFieldGuide() {
         tab("House")

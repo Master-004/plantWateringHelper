@@ -52,12 +52,25 @@ The Light, Watering and Plant health lessons are text-only until shared art exis
 
 - `x`, `y`: the exact spot on the structure, from 0 to 1 across the **full** image, measured from the top-left.
 - `badgeX`, `badgeY` (optional): put the numbered badge in nearby empty space. A leader line joins it to `x, y`, so small structures aren't hidden.
+- **Rule:** every label on a small or narrow structure (midrib, petiole, node, stem, tip, root, areole, bud and so on) gets a badge with a leader line, so the badge never covers the part it names. Only large surfaces (a leaf blade, pad, spathe or petal) keep the badge on the structure itself. 80 of the 115 labels use leader lines.
 - Only label structures that are **visible** in the plate. Hidden parts, such as a rhizome in a pot, get no marker.
 - `verified: false` shows "Labels pending botanical review". Set it to `true` once a reviewer has checked the labels and their placement.
 - All 24 species have 3–6 labels, placed by eye on 2026-11-14. Every part is `"reviewStatus": "draft"` and every species `verified: false` until a botanical review adds sources.
 - Optional `observationTip`: a "try this on your plant" line, shown with an eye icon.
 - Debug builds have a grid button in the full-screen viewer for checking placement.
 - `FieldGuideTests` checks that coordinates are on the plate, IDs are unique, labels name structures rather than patterns, and the plant-specific terms are right (spathe and spadix, areoles, pearls as leaves, no hidden rhizome markers).
+
+## Plant health lessons
+
+Each species' **Plant health** lesson shows its health plate (`Assets.xcassets/Health/<pack-id>-health`) with numbered markers, symptom cards and a "Normal for this plant" box. Data: `Resources/FieldGuide/FieldGuideHealth.json`.
+
+- Plates come from `botanical_plant_health_24_handoff.zip`. They are stored as JPEG quality 90 at full resolution, with no crop or resize. The original PNGs stay in `art-source/field-guide/health/` and match the manifest's SHA-256 checksums.
+- The pack's `golden-pothos` maps to the app's `pothos`. Every other ID is the same.
+- Each condition has `whatYouSee`, `possibleCauses` (2 or more), `whatToCheck`, and optionally `normalVariation`. `manifestCondition` must match one of the manifest's `observedConditions`.
+- The first condition is always the healthy reference. Conditions the plate doesn't clearly show have no `x`/`y`, come last, and appear as chips only. The two cactus plates show healthy tissue only.
+- Every marker has a leader-line badge.
+- All cards are `"reviewStatus": "draft"`, and the app says so until a review sets `verified: true`.
+- `PlantHealthTests` checks the mapping to the manifest (24 plates, sizes, conditions), at least two causes per sign, at least one check, no diagnosis wording ("this means", "caused by"…), and a normal-variation note on every species.
 
 ## Art status
 

@@ -14,3 +14,6 @@ Secrets.xcconfig
 art-source/field-guide/*.zip
 art-source/field-guide/handoff/assets/
 art-source/field-guide/handoff/preview_contact_sheet.jpg
+art-source/field-guide/health/plant_health_24_swiftui_handoff/images/
+art-source/field-guide/health/plant_health_24_swiftui_handoff/contact-sheet.jpg
+docs/review-plates/

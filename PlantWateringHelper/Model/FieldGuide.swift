@@ -106,11 +106,69 @@ struct SpeciesAnatomy: Decodable, Hashable {
     let parts: [AnatomyPart]
 }
 
+// MARK: - Plant health (GLOSSARY: Symptom Card)
+
+/// One condition on a species' plant-health plate. `reference` is the healthy comparison,
+/// `normal` is something that looks unusual but is healthy (e.g. silvery orchid roots), and
+/// `concern` is a visible symptom. Text describes what you can see and what to check:
+/// it never names a single cause, because one visual sign can't prove one.
+struct HealthCondition: Identifiable, Decodable, Hashable {
+    enum Kind: String, Decodable, Hashable { case reference, normal, concern }
+
+    let id: String
+    let label: String
+    let kind: Kind
+    /// The matching `observedConditions` entry in the art pack's manifest. Nil for panels the
+    /// plate shows that the manifest doesn't list.
+    let manifestCondition: String?
+    /// Exact spot on the plate (0...1 of the full image). Nil when the plate doesn't clearly show it.
+    let x: CGFloat?
+    let y: CGFloat?
+    let badgeX: CGFloat?
+    let badgeY: CGFloat?
+    let whatYouSee: String
+    let possibleCauses: [String]
+    let whatToCheck: [String]
+    /// What can look similar but is normal for this plant.
+    let normalVariation: String?
+    let reviewStatus: String?
+
+    var isShownOnPlate: Bool { x != nil && y != nil }
+
+    /// The plate marker for this condition, reusing the anatomy marker components.
+    var marker: AnatomyPart {
+        AnatomyPart(id: id, label: label, explanation: whatYouSee, x: x ?? 0.5, y: y ?? 0.5,
+                    badgeX: badgeX, badgeY: badgeY, observationTip: nil, reviewStatus: reviewStatus)
+    }
+}
+
+/// A species' plant-health plate plus its symptom cards.
+struct SpeciesHealth: Decodable, Hashable {
+    let imageName: String           // asset name from the pack, e.g. "golden-pothos-health"
+    let pixelWidth: Int
+    let pixelHeight: Int
+    let verified: Bool
+    /// VoiceOver description of the whole plate.
+    let plateDescription: String
+    /// Things that look unusual but are normal for this plant (variegation, ageing…).
+    let normalVariation: [String]
+    let conditions: [HealthCondition]
+    /// Shown above the plate, e.g. when the plate shows healthy tissue only.
+    let plateNote: String?
+
+    var aspectRatio: CGFloat { CGFloat(pixelWidth) / CGFloat(pixelHeight) }
+    /// Markers for conditions the plate shows, in the same order as `conditions`.
+    var markers: [AnatomyPart] { conditions.filter(\.isShownOnPlate).map(\.marker) }
+}
+
 /// Loads and serves the guide's data files.
 struct FieldGuide {
     let species: [GuideSpecies]
     private let lessonsByID: [String: [GuideLesson]]
     private let anatomyByID: [String: SpeciesAnatomy]
+    private let healthByID: [String: SpeciesHealth]
+    /// "Read more" links for the plant-health lessons.
+    let healthSources: [LessonSource]
 
     static let shared = FieldGuide.load()
 
@@ -118,16 +176,20 @@ struct FieldGuide {
         struct SpeciesFile: Decodable { let species: [GuideSpecies] }
         struct LessonsFile: Decodable { let lessons: [String: [GuideLesson]] }
         struct AnatomyFile: Decodable { let anatomy: [String: SpeciesAnatomy] }
+        struct HealthFile: Decodable { let health: [String: SpeciesHealth]; let sources: [LessonSource] }
 
         func decode<T: Decodable>(_ name: String, as type: T.Type) -> T? {
             guard let url = bundle.url(forResource: name, withExtension: "json"),
                   let data = try? Data(contentsOf: url) else { return nil }
             return try? JSONDecoder().decode(T.self, from: data)
         }
+        let health = decode("FieldGuideHealth", as: HealthFile.self)
         return FieldGuide(
             species: decode("FieldGuideSpecies", as: SpeciesFile.self)?.species ?? [],
             lessonsByID: decode("FieldGuideLessons", as: LessonsFile.self)?.lessons ?? [:],
-            anatomyByID: decode("FieldGuideAnatomy", as: AnatomyFile.self)?.anatomy ?? [:]
+            anatomyByID: decode("FieldGuideAnatomy", as: AnatomyFile.self)?.anatomy ?? [:],
+            healthByID: health?.health ?? [:],
+            healthSources: health?.sources ?? []
         )
     }
 
@@ -146,6 +208,16 @@ struct FieldGuide {
 
     func lesson(_ kind: LessonKind, for speciesID: String) -> GuideLesson {
         lessons(for: speciesID).first { $0.kind == kind } ?? .placeholder(kind)
+    }
+
+    func health(for speciesID: String) -> SpeciesHealth? {
+        guard let health = healthByID[speciesID], !health.conditions.isEmpty else { return nil }
+        return health
+    }
+
+    /// A lesson counts as ready when it has text, or (Plant health) when its plate and cards exist.
+    func isReady(_ lesson: GuideLesson, for speciesID: String) -> Bool {
+        !lesson.isPlaceholder || (lesson.kind == .observe && health(for: speciesID) != nil)
     }
 
     func anatomy(for speciesID: String) -> SpeciesAnatomy? {

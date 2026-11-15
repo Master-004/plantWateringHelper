@@ -14,19 +14,24 @@ struct BotanicalPlateView: View {
     /// Markers stay the same on-screen size when the plate is zoomed (pass the zoom scale).
     var markerScale: CGFloat = 1
     var showDebugGrid = false
+    /// Show a different plate of the same species (e.g. its plant-health plate).
+    var plate: PlateOverride? = nil
     var onSelect: ((AnatomyPart) -> Void)? = nil
+
+    private var imageName: String { plate?.imageName ?? species.imageName }
+    private var aspectRatio: CGFloat { plate?.aspectRatio ?? species.aspectRatio }
 
     var body: some View {
         Group {
-            if UIImage(named: species.imageName) != nil {
-                Image(species.imageName)
+            if UIImage(named: imageName) != nil {
+                Image(imageName)
                     .resizable()
                     .interpolation(.high)
-                    .aspectRatio(species.aspectRatio, contentMode: .fit)
-                    .accessibilityLabel("Botanical study of \(species.displayName)")
+                    .aspectRatio(aspectRatio, contentMode: .fit)
+                    .accessibilityLabel(plate?.accessibilityLabel ?? "Botanical study of \(species.displayName)")
             } else {
                 MissingPlateView(species: species)
-                    .aspectRatio(species.aspectRatio, contentMode: .fit)
+                    .aspectRatio(aspectRatio, contentMode: .fit)
             }
         }
         .overlay {
@@ -59,6 +64,19 @@ struct BotanicalPlateView: View {
                 }
             }
         }
+    }
+}
+
+/// A non-default plate image for a species, always shown whole.
+struct PlateOverride: Hashable {
+    let imageName: String
+    let aspectRatio: CGFloat
+    let accessibilityLabel: String
+}
+
+extension SpeciesHealth {
+    var plate: PlateOverride {
+        PlateOverride(imageName: imageName, aspectRatio: aspectRatio, accessibilityLabel: plateDescription)
     }
 }
 
@@ -217,6 +235,8 @@ struct AnatomyExplorerView: View {
     let species: GuideSpecies
     let anatomy: SpeciesAnatomy?
     @Binding var selectedPartID: String?
+    /// When set, shows the plant-health plate and symptom cards instead of anatomy labels.
+    var health: SpeciesHealth? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -226,14 +246,23 @@ struct AnatomyExplorerView: View {
     @State private var lastOffset: CGSize = .zero
     @State private var showDebugGrid = false
 
-    private var parts: [AnatomyPart] { anatomy?.parts ?? [] }
+    private var parts: [AnatomyPart] { health?.markers ?? anatomy?.parts ?? [] }
     private var selected: AnatomyPart? { parts.first { $0.id == selectedPartID } }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
                 zoomArea
-                if let anatomy {
+                if let health {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 12) {
+                            HealthConditionCard(health: health, selectedID: selectedPartID)
+                            HealthChips(health: health, selectedID: $selectedPartID)
+                        }
+                        .padding()
+                    }
+                    .frame(maxHeight: 300)
+                } else if let anatomy {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 12) {
                             PartExplanation(part: selected,
@@ -267,7 +296,7 @@ struct AnatomyExplorerView: View {
     private var zoomArea: some View {
         GeometryReader { proxy in
             BotanicalPlateView(species: species, parts: parts, selectedPartID: selectedPartID,
-                               markerScale: scale, showDebugGrid: showDebugGrid) { part in select(part) }
+                               markerScale: scale, showDebugGrid: showDebugGrid, plate: health?.plate) { part in select(part) }
                 .frame(width: proxy.size.width, height: proxy.size.height)
                 .scaleEffect(scale)
                 .offset(offset)
@@ -323,11 +352,14 @@ struct AnatomyExplorerView: View {
 struct PartChips: View {
     let parts: [AnatomyPart]
     @Binding var selectedPartID: String?
+    var title = "Parts"
+    var hint = "Shows what this part is"
+    var identifierPrefix = "anatomy-chip-"
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Parts").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                 .accessibilityAddTraits(.isHeader)
             FlowLayout(spacing: 8) {
                 ForEach(Array(parts.enumerated()), id: \.element.id) { index, part in
@@ -343,9 +375,9 @@ struct PartChips: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(index + 1). \(part.label)")
-                    .accessibilityHint("Shows what this part is")
+                    .accessibilityHint(hint)
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
-                    .accessibilityIdentifier("anatomy-chip-\(part.id)")
+                    .accessibilityIdentifier("\(identifierPrefix)\(part.id)")
                 }
             }
         }

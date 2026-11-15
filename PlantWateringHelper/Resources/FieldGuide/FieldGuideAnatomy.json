@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Hotspots placed by visual inspection of each plate on 2026-11-14 (pilot 4) and 2026-11-14 (remaining 20). x/y are 0...1 of the full image (top-left origin). badgeX/badgeY (optional) place the numbered badge in nearby empty space with a leader line to x/y. Every part is reviewStatus 'draft' and every species verified=false pending botanical review and source references.",
+  "note": "Hotspots placed by visual inspection of each plate on 2026-11-14 (pilot 4) and 2026-11-14 (remaining 20). x/y are 0...1 of the full image (top-left origin). badgeX/badgeY (optional) place the numbered badge in nearby empty space with a leader line to x/y. Every part is reviewStatus 'draft' and every species verified=false pending botanical review and source references. Leader lines added 2026-11-14: every label on a small or narrow structure has its badge on clear background beside the part.",
   "anatomy": {
     "monstera": {
       "verified": false,
@@ -28,6 +28,8 @@
           "explanation": "The main central vein. It supports the leaf and carries water and sugars between the leaf and the stem.",
           "x": 0.698,
           "y": 0.86,
+          "badgeX": 0.867,
+          "badgeY": 0.909,
           "reviewStatus": "draft"
         },
         {
@@ -36,6 +38,8 @@
           "explanation": "The leaf stalk that connects each leaf blade to the stem.",
           "x": 0.483,
           "y": 0.44,
+          "badgeX": 0.551,
+          "badgeY": 0.534,
           "reviewStatus": "draft",
           "observationTip": "Follow a leaf stalk down to where it meets the main stem."
         }
@@ -59,8 +63,8 @@
           "explanation": "The upright spike covered in many tiny flowers. This is where pollen is produced.",
           "x": 0.652,
           "y": 0.77,
-          "badgeX": 0.655,
-          "badgeY": 0.655,
+          "badgeX": 0.721,
+          "badgeY": 0.828,
           "reviewStatus": "draft",
           "observationTip": "Look closely at the spike: it's covered in tiny bumps, each a small flower."
         },
@@ -70,8 +74,8 @@
           "explanation": "The stalk that holds up the spathe and spadix.",
           "x": 0.628,
           "y": 0.915,
-          "badgeX": 0.535,
-          "badgeY": 0.95,
+          "badgeX": 0.558,
+          "badgeY": 0.941,
           "reviewStatus": "draft"
         },
         {
@@ -88,6 +92,8 @@
           "explanation": "The main central vein, running from the leaf stalk to the tip.",
           "x": 0.178,
           "y": 0.818,
+          "badgeX": 0.291,
+          "badgeY": 0.859,
           "reviewStatus": "draft"
         },
         {
@@ -96,6 +102,8 @@
           "explanation": "The leaf stalk. Peace lily leaves rise from the base of the plant on long petioles.",
           "x": 0.181,
           "y": 0.94,
+          "badgeX": 0.106,
+          "badgeY": 0.94,
           "reviewStatus": "draft"
         }
       ]
@@ -117,8 +125,8 @@
           "explanation": "The point on the stem where a leaf and an aerial root grow. Cuttings root from nodes.",
           "x": 0.51,
           "y": 0.785,
-          "badgeX": 0.42,
-          "badgeY": 0.785,
+          "badgeX": 0.436,
+          "badgeY": 0.795,
           "reviewStatus": "draft",
           "observationTip": "Find a node on your vine: it's the slightly swollen spot where a leaf joins the stem. Cuttings need at least one."
         },
@@ -128,8 +136,8 @@
           "explanation": "A root that grows from a node above the soil. In nature it helps the vine cling as it climbs.",
           "x": 0.556,
           "y": 0.85,
-          "badgeX": 0.63,
-          "badgeY": 0.925,
+          "badgeX": 0.631,
+          "badgeY": 0.85,
           "reviewStatus": "draft",
           "observationTip": "Look for small brown nubs at the nodes. These are aerial roots starting to grow."
         },
@@ -139,8 +147,8 @@
           "explanation": "The leaf stalk joining the leaf to the stem at the node.",
           "x": 0.62,
           "y": 0.76,
-          "badgeX": 0.645,
-          "badgeY": 0.825,
+          "badgeX": 0.66,
+          "badgeY": 0.64,
           "reviewStatus": "draft"
         },
         {
@@ -149,8 +157,8 @@
           "explanation": "The trailing stem that carries the leaves and nodes.",
           "x": 0.59,
           "y": 0.72,
-          "badgeX": 0.5,
-          "badgeY": 0.69,
+          "badgeX": 0.47,
+          "badgeY": 0.66,
           "reviewStatus": "draft"
         }
       ]
@@ -164,6 +172,8 @@
           "explanation": "The edge of the leaf. On this variegated form it's a yellow band with less chlorophyll than the green center.",
           "x": 0.744,
           "y": 0.75,
+          "badgeX": 0.819,
+          "badgeY": 0.75,
           "reviewStatus": "draft"
         },
         {
@@ -180,6 +190,8 @@
           "explanation": "The pointed end of the leaf.",
           "x": 0.278,
           "y": 0.6,
+          "badgeX": 0.348,
+          "badgeY": 0.621,
           "reviewStatus": "draft"
         },
         {
@@ -188,6 +200,8 @@
           "explanation": "Leaves grow upright from the base in a rosette. They rise from a thick underground rhizome, which is hidden in the pot and not shown here.",
           "x": 0.5,
           "y": 0.385,
+          "badgeX": 0.56,
+          "badgeY": 0.468,
           "reviewStatus": "draft",
           "observationTip": "Gently check the base: new leaves emerge from the center of the cluster."
         }
@@ -210,8 +224,8 @@
           "explanation": "The yellow, pollen-bearing tips of the stamens at the center of the flower.",
           "x": 0.81,
           "y": 0.17,
-          "badgeX": 0.62,
-          "badgeY": 0.08,
+          "badgeX": 0.618,
+          "badgeY": 0.136,
           "observationTip": "Look at the flower's center for the small yellow cluster.",
           "reviewStatus": "draft"
         },
@@ -221,6 +235,8 @@
           "explanation": "An unopened flower. Buds form in clusters on short stalks above the leaves.",
           "x": 0.72,
           "y": 0.585,
+          "badgeX": 0.702,
+          "badgeY": 0.482,
           "reviewStatus": "draft"
         },
         {
@@ -229,6 +245,8 @@
           "explanation": "Fine hairs cover the upper surface of the leaf, giving it a fuzzy, velvety texture.",
           "x": 0.43,
           "y": 0.885,
+          "badgeX": 0.253,
+          "badgeY": 0.916,
           "observationTip": "Look closely at a leaf in good light to see the fuzz. Water left sitting on these hairy leaves can spot them.",
           "reviewStatus": "draft"
         },
@@ -246,6 +264,8 @@
           "explanation": "The fleshy stalk that connects the leaf to the center of the plant.",
           "x": 0.795,
           "y": 0.86,
+          "badgeX": 0.87,
+          "badgeY": 0.86,
           "reviewStatus": "draft"
         }
       ]
@@ -267,8 +287,8 @@
           "explanation": "Small, firm, pale teeth along the leaf edges.",
           "x": 0.735,
           "y": 0.305,
-          "badgeX": 0.8,
-          "badgeY": 0.41,
+          "badgeX": 0.668,
+          "badgeY": 0.225,
           "observationTip": "Look along a leaf edge for the teeth. They're mildly sharp.",
           "reviewStatus": "draft"
         },
@@ -292,8 +312,10 @@
           "id": "leaf-tip",
           "label": "Leaf tip",
           "explanation": "The pointed end of the leaf.",
-          "x": 0.93,
-          "y": 0.07,
+          "x": 0.945,
+          "y": 0.05,
+          "badgeX": 0.855,
+          "badgeY": 0.07,
           "reviewStatus": "draft"
         }
       ]
@@ -316,8 +338,8 @@
           "explanation": "The upright spike covered with many tiny true flowers.",
           "x": 0.84,
           "y": 0.145,
-          "badgeX": 0.6,
-          "badgeY": 0.05,
+          "badgeX": 0.629,
+          "badgeY": 0.068,
           "reviewStatus": "draft"
         },
         {
@@ -326,22 +348,26 @@
           "explanation": "The stalk that holds up the spathe and spadix.",
           "x": 0.83,
           "y": 0.345,
+          "badgeX": 0.929,
+          "badgeY": 0.309,
           "reviewStatus": "draft"
         },
         {
           "id": "leaf-blade",
           "label": "Leaf blade",
           "explanation": "The broad, glossy, heart-shaped part of the leaf.",
-          "x": 0.72,
-          "y": 0.53,
+          "x": 0.69,
+          "y": 0.47,
           "reviewStatus": "draft"
         },
         {
           "id": "emerging-flower",
           "label": "Emerging inflorescence",
           "explanation": "A young flower stalk, with its spathe still wrapped up as it rises.",
-          "x": 0.865,
-          "y": 0.67,
+          "x": 0.888,
+          "y": 0.64,
+          "badgeX": 0.8,
+          "badgeY": 0.575,
           "reviewStatus": "draft"
         },
         {
@@ -350,6 +376,8 @@
           "explanation": "The long stalk that connects the leaf blade to the base of the plant.",
           "x": 0.865,
           "y": 0.83,
+          "badgeX": 0.925,
+          "badgeY": 0.934,
           "reviewStatus": "draft"
         }
       ]
@@ -371,6 +399,8 @@
           "explanation": "A small cushion-like spot on the pad that produces glochids, new pads, and flowers. Areoles are what make a cactus a cactus.",
           "x": 0.712,
           "y": 0.53,
+          "badgeX": 0.63,
+          "badgeY": 0.673,
           "reviewStatus": "draft"
         },
         {
@@ -379,6 +409,8 @@
           "explanation": "Tiny barbed bristles that grow in tufts from each areole. They detach easily and lodge in skin.",
           "x": 0.88,
           "y": 0.43,
+          "badgeX": 0.94,
+          "badgeY": 0.326,
           "observationTip": "Look but don't touch: glochids are hard to remove and can irritate skin. Use gloves or tongs when handling.",
           "reviewStatus": "draft"
         },
@@ -409,6 +441,8 @@
           "explanation": "The central vein running from the leaf stalk to the tip.",
           "x": 0.79,
           "y": 0.26,
+          "badgeX": 0.613,
+          "badgeY": 0.229,
           "reviewStatus": "draft"
         },
         {
@@ -426,6 +460,8 @@
           "explanation": "A young leaf emerging tightly rolled before it unfurls.",
           "x": 0.64,
           "y": 0.52,
+          "badgeX": 0.573,
+          "badgeY": 0.637,
           "reviewStatus": "draft"
         },
         {
@@ -434,6 +470,8 @@
           "explanation": "The leaf stalk joining the leaf to the base of the plant.",
           "x": 0.705,
           "y": 0.355,
+          "badgeX": 0.63,
+          "badgeY": 0.355,
           "reviewStatus": "draft"
         }
       ]
@@ -455,6 +493,8 @@
           "explanation": "The central vein that supports the leaf.",
           "x": 0.775,
           "y": 0.36,
+          "badgeX": 0.65,
+          "badgeY": 0.211,
           "reviewStatus": "draft"
         },
         {
@@ -463,6 +503,8 @@
           "explanation": "The leaf stalk that connects the blade to the base of the plant.",
           "x": 0.7,
           "y": 0.46,
+          "badgeX": 0.662,
+          "badgeY": 0.395,
           "reviewStatus": "draft"
         },
         {
@@ -471,6 +513,8 @@
           "explanation": "The sheathing bases of the leaf stalks, clustered where the plant meets the soil.",
           "x": 0.75,
           "y": 0.8,
+          "badgeX": 0.632,
+          "badgeY": 0.779,
           "observationTip": "New leaves emerge from the center of this cluster.",
           "reviewStatus": "draft"
         }
@@ -493,6 +537,8 @@
           "explanation": "The tuft of leaves at the top of a cane, where new growth appears.",
           "x": 0.8,
           "y": 0.53,
+          "badgeX": 0.877,
+          "badgeY": 0.319,
           "reviewStatus": "draft"
         },
         {
@@ -501,6 +547,8 @@
           "explanation": "The woody, upright stem that carries the leaves.",
           "x": 0.29,
           "y": 0.5,
+          "badgeX": 0.155,
+          "badgeY": 0.661,
           "reviewStatus": "draft"
         },
         {
@@ -509,6 +557,8 @@
           "explanation": "Ring-like marks on the cane, left where older leaves were attached and dropped.",
           "x": 0.78,
           "y": 0.85,
+          "badgeX": 0.87,
+          "badgeY": 0.85,
           "observationTip": "Run your eyes down a cane: each ring marks where a leaf once grew.",
           "reviewStatus": "draft"
         }
@@ -530,8 +580,10 @@
           "id": "leaf-tip",
           "label": "Leaf tip",
           "explanation": "The pointed tip of the leaf. On this type the tip and edges blush pink.",
-          "x": 0.345,
-          "y": 0.63,
+          "x": 0.328,
+          "y": 0.623,
+          "badgeX": 0.42,
+          "badgeY": 0.63,
           "reviewStatus": "draft"
         },
         {
@@ -540,6 +592,8 @@
           "explanation": "Where the leaf attached to the stem. Healthy detached leaves can root from here.",
           "x": 0.13,
           "y": 0.89,
+          "badgeX": 0.117,
+          "badgeY": 0.949,
           "reviewStatus": "draft"
         },
         {
@@ -547,7 +601,9 @@
           "label": "Growing point",
           "explanation": "The center of the rosette, where new leaves form.",
           "x": 0.69,
-          "y": 0.71,
+          "y": 0.735,
+          "badgeX": 0.762,
+          "badgeY": 0.552,
           "reviewStatus": "draft"
         }
       ]
@@ -569,6 +625,8 @@
           "explanation": "The thick central vein of the leaf.",
           "x": 0.72,
           "y": 0.3,
+          "badgeX": 0.558,
+          "badgeY": 0.329,
           "reviewStatus": "draft"
         },
         {
@@ -577,6 +635,8 @@
           "explanation": "The short stalk that joins the leaf to the stem.",
           "x": 0.67,
           "y": 0.385,
+          "badgeX": 0.892,
+          "badgeY": 0.346,
           "reviewStatus": "draft"
         },
         {
@@ -585,6 +645,8 @@
           "explanation": "A brownish sheath that protects the newest leaf at the tip. It dries and falls off as the leaf opens.",
           "x": 0.78,
           "y": 0.57,
+          "badgeX": 0.544,
+          "badgeY": 0.612,
           "observationTip": "A papery brown sheath at the top of a stem is normal: it's a stipule, not a sign of disease.",
           "reviewStatus": "draft"
         },
@@ -594,6 +656,8 @@
           "explanation": "The point on the stem where a leaf or branch grows.",
           "x": 0.725,
           "y": 0.81,
+          "badgeX": 0.656,
+          "badgeY": 0.868,
           "reviewStatus": "draft"
         },
         {
@@ -602,6 +666,8 @@
           "explanation": "The woody main stem.",
           "x": 0.76,
           "y": 0.93,
+          "badgeX": 0.55,
+          "badgeY": 0.93,
           "reviewStatus": "draft"
         }
       ]
@@ -615,6 +681,8 @@
           "explanation": "A woolly cushion on the rib from which the spines grow. Areoles are what make a cactus a cactus.",
           "x": 0.82,
           "y": 0.21,
+          "badgeX": 0.648,
+          "badgeY": 0.065,
           "reviewStatus": "draft"
         },
         {
@@ -623,6 +691,8 @@
           "explanation": "Stiff, sharp, golden spines that are modified leaves. They shade and protect the stem.",
           "x": 0.72,
           "y": 0.255,
+          "badgeX": 0.679,
+          "badgeY": 0.368,
           "observationTip": "Handle with thick gloves or folded newspaper; the spines are sharp.",
           "reviewStatus": "draft"
         },
@@ -632,6 +702,8 @@
           "explanation": "The fuzzy top of the plant, where new growth and areoles form.",
           "x": 0.81,
           "y": 0.5,
+          "badgeX": 0.649,
+          "badgeY": 0.635,
           "reviewStatus": "draft"
         },
         {
@@ -661,6 +733,8 @@
           "explanation": "The central vein running from the base of the heart to the tip.",
           "x": 0.19,
           "y": 0.82,
+          "badgeX": 0.294,
+          "badgeY": 0.88,
           "reviewStatus": "draft"
         },
         {
@@ -669,6 +743,8 @@
           "explanation": "A young leaf unfurling, lighter green than older leaves.",
           "x": 0.45,
           "y": 0.66,
+          "badgeX": 0.38,
+          "badgeY": 0.634,
           "reviewStatus": "draft"
         },
         {
@@ -677,6 +753,8 @@
           "explanation": "A thin sheath that protects a new leaf as it emerges, then dries and falls away.",
           "x": 0.42,
           "y": 0.82,
+          "badgeX": 0.533,
+          "badgeY": 0.861,
           "observationTip": "A papery tan sheath near new growth is normal.",
           "reviewStatus": "draft"
         },
@@ -686,6 +764,8 @@
           "explanation": "The point on the stem where a leaf and aerial root grow. Cuttings root from nodes.",
           "x": 0.82,
           "y": 0.79,
+          "badgeX": 0.91,
+          "badgeY": 0.79,
           "reviewStatus": "draft"
         },
         {
@@ -694,6 +774,8 @@
           "explanation": "A root that grows from a node above the soil, helping the vine cling as it climbs.",
           "x": 0.775,
           "y": 0.88,
+          "badgeX": 0.686,
+          "badgeY": 0.864,
           "reviewStatus": "draft"
         }
       ]
@@ -716,6 +798,8 @@
           "explanation": "The edge of the leaf, which can turn red in bright light.",
           "x": 0.935,
           "y": 0.71,
+          "badgeX": 0.728,
+          "badgeY": 0.674,
           "reviewStatus": "draft"
         },
         {
@@ -724,6 +808,8 @@
           "explanation": "A ring on the stem where leaves are attached.",
           "x": 0.8,
           "y": 0.51,
+          "badgeX": 0.695,
+          "badgeY": 0.328,
           "reviewStatus": "draft"
         },
         {
@@ -732,6 +818,8 @@
           "explanation": "The thick, woody main stem that develops as the plant ages.",
           "x": 0.33,
           "y": 0.88,
+          "badgeX": 0.245,
+          "badgeY": 0.911,
           "reviewStatus": "draft"
         },
         {
@@ -740,6 +828,8 @@
           "explanation": "The new pair of leaves at the end of a branch.",
           "x": 0.82,
           "y": 0.18,
+          "badgeX": 0.623,
+          "badgeY": 0.108,
           "reviewStatus": "draft"
         }
       ]
@@ -761,6 +851,8 @@
           "explanation": "The point at the end of the leaf stalk where the leaflets spread out like fingers on a hand (palmate).",
           "x": 0.765,
           "y": 0.15,
+          "badgeX": 0.908,
+          "badgeY": 0.067,
           "reviewStatus": "draft"
         },
         {
@@ -769,6 +861,8 @@
           "explanation": "The central vein of a leaflet.",
           "x": 0.8,
           "y": 0.51,
+          "badgeX": 0.674,
+          "badgeY": 0.404,
           "reviewStatus": "draft"
         },
         {
@@ -777,6 +871,8 @@
           "explanation": "Several stems grown and woven together by growers, a decorative style rather than a natural trait.",
           "x": 0.78,
           "y": 0.82,
+          "badgeX": 0.625,
+          "badgeY": 0.876,
           "reviewStatus": "draft"
         }
       ]
@@ -790,8 +886,8 @@
           "explanation": "A specialized, often colorful petal at the front of the flower. It acts as a landing platform for pollinators.",
           "x": 0.79,
           "y": 0.255,
-          "badgeX": 0.66,
-          "badgeY": 0.05,
+          "badgeX": 0.595,
+          "badgeY": 0.255,
           "reviewStatus": "draft"
         },
         {
@@ -808,6 +904,8 @@
           "explanation": "An unopened flower along the flower spike.",
           "x": 0.72,
           "y": 0.4,
+          "badgeX": 0.624,
+          "badgeY": 0.515,
           "reviewStatus": "draft"
         },
         {
@@ -816,6 +914,8 @@
           "explanation": "The stalk that carries the flowers and buds. It's a stem, not a root.",
           "x": 0.9,
           "y": 0.385,
+          "badgeX": 0.678,
+          "badgeY": 0.346,
           "observationTip": "Don't confuse the spike with a root: spikes grow upward and end in buds; roots are silvery-green.",
           "reviewStatus": "draft"
         },
@@ -833,6 +933,8 @@
           "explanation": "A thick root covered in a silvery layer (velamen) that absorbs water. It turns greener when wet.",
           "x": 0.7,
           "y": 0.88,
+          "badgeX": 0.55,
+          "badgeY": 0.88,
           "observationTip": "Silvery roots usually mean the plant is ready for water; green roots mean it was watered recently.",
           "reviewStatus": "draft"
         }
@@ -847,6 +949,8 @@
           "explanation": "The central stalk of the frond that the leaflets grow from.",
           "x": 0.735,
           "y": 0.26,
+          "badgeX": 0.666,
+          "badgeY": 0.318,
           "reviewStatus": "draft"
         },
         {
@@ -863,6 +967,8 @@
           "explanation": "One of the slender green stems; parlor palms often grow as a cluster of stems.",
           "x": 0.68,
           "y": 0.75,
+          "badgeX": 0.581,
+          "badgeY": 0.786,
           "reviewStatus": "draft"
         },
         {
@@ -871,6 +977,8 @@
           "explanation": "A ring on the stem marking where an older frond was attached.",
           "x": 0.645,
           "y": 0.86,
+          "badgeX": 0.597,
+          "badgeY": 0.917,
           "reviewStatus": "draft"
         }
       ]
@@ -892,6 +1000,8 @@
           "explanation": "The central vein of the leaf.",
           "x": 0.76,
           "y": 0.25,
+          "badgeX": 0.635,
+          "badgeY": 0.101,
           "reviewStatus": "draft"
         },
         {
@@ -900,6 +1010,8 @@
           "explanation": "The purplish, soft stem that carries the leaves.",
           "x": 0.79,
           "y": 0.62,
+          "badgeX": 0.598,
+          "badgeY": 0.654,
           "reviewStatus": "draft"
         },
         {
@@ -908,6 +1020,8 @@
           "explanation": "The point where a pair of leaves joins the stem. Leaves grow opposite each other here.",
           "x": 0.795,
           "y": 0.56,
+          "badgeX": 0.936,
+          "badgeY": 0.509,
           "reviewStatus": "draft"
         },
         {
@@ -916,6 +1030,8 @@
           "explanation": "Young leaves at the stem tip. Pinching tips here keeps the plant bushy.",
           "x": 0.75,
           "y": 0.75,
+          "badgeX": 0.514,
+          "badgeY": 0.792,
           "observationTip": "Pinch off the top pair of leaves to encourage branching.",
           "reviewStatus": "draft"
         }
@@ -938,6 +1054,8 @@
           "explanation": "The pale central vein of the leaf.",
           "x": 0.205,
           "y": 0.8,
+          "badgeX": 0.075,
+          "badgeY": 0.875,
           "reviewStatus": "draft"
         },
         {
@@ -946,6 +1064,8 @@
           "explanation": "The short stalk joining the leaf to the stem.",
           "x": 0.205,
           "y": 0.94,
+          "badgeX": 0.295,
+          "badgeY": 0.94,
           "reviewStatus": "draft"
         },
         {
@@ -954,6 +1074,8 @@
           "explanation": "A red sheath that wraps and protects the new leaf. It falls off as the leaf unfurls.",
           "x": 0.45,
           "y": 0.8,
+          "badgeX": 0.414,
+          "badgeY": 0.701,
           "observationTip": "A red sheath at the top of a stem is a stipule protecting the next leaf.",
           "reviewStatus": "draft"
         },
@@ -963,6 +1085,8 @@
           "explanation": "The upright main stem that carries the leaves.",
           "x": 0.485,
           "y": 0.38,
+          "badgeX": 0.511,
+          "badgeY": 0.528,
           "reviewStatus": "draft"
         }
       ]
@@ -984,6 +1108,8 @@
           "explanation": "A long stem that grows out from the plant and produces plantlets at its tip.",
           "x": 0.645,
           "y": 0.62,
+          "badgeX": 0.725,
+          "badgeY": 0.687,
           "reviewStatus": "draft"
         },
         {
@@ -999,7 +1125,9 @@
           "label": "Plantlet roots",
           "explanation": "Small roots forming at the base of a plantlet, ready to grow into soil or water.",
           "x": 0.635,
-          "y": 0.89,
+          "y": 0.865,
+          "badgeX": 0.692,
+          "badgeY": 0.938,
           "observationTip": "A plantlet with visible root nubs is ready to propagate.",
           "reviewStatus": "draft"
         }
@@ -1023,6 +1151,8 @@
           "explanation": "A translucent stripe on each pearl that lets light reach the inside of the leaf.",
           "x": 0.86,
           "y": 0.4,
+          "badgeX": 0.94,
+          "badgeY": 0.333,
           "reviewStatus": "draft"
         },
         {
@@ -1031,6 +1161,8 @@
           "explanation": "The thin trailing stem that the pearls grow along.",
           "x": 0.76,
           "y": 0.2,
+          "badgeX": 0.796,
+          "badgeY": 0.299,
           "reviewStatus": "draft"
         },
         {
@@ -1039,6 +1171,8 @@
           "explanation": "A small cluster of white flowers with colorful stamens.",
           "x": 0.72,
           "y": 0.7,
+          "badgeX": 0.668,
+          "badgeY": 0.791,
           "reviewStatus": "draft"
         },
         {
@@ -1047,6 +1181,8 @@
           "explanation": "An unopened flower head on its stalk.",
           "x": 0.88,
           "y": 0.69,
+          "badgeX": 0.854,
+          "badgeY": 0.62,
           "reviewStatus": "draft"
         }
       ]
@@ -1068,6 +1204,8 @@
           "explanation": "The central stalk of the compound leaf that the leaflets grow from.",
           "x": 0.55,
           "y": 0.84,
+          "badgeX": 0.663,
+          "badgeY": 0.881,
           "reviewStatus": "draft"
         },
         {
@@ -1076,6 +1214,8 @@
           "explanation": "The thick lower part of the leaf stalk, which stores water. (The water-storing rhizome is underground and not shown.)",
           "x": 0.83,
           "y": 0.8,
+          "badgeX": 0.779,
+          "badgeY": 0.659,
           "reviewStatus": "draft"
         },
         {

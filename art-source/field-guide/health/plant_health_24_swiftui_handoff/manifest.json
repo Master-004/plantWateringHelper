@@ -1,0 +1,396 @@
+{
+  "version": "1.0",
+  "collection": "Botanical Field Guide – Plant Health",
+  "imageUsage": "Use entire image with aspectFit / scaledToFit; text and interactive UI are separate SwiftUI code. These show observable conditions, not diagnoses.",
+  "qualityReview": "Visual/editorial approved; not professional pathology certification.",
+  "assets": [
+    {
+      "id": "monstera",
+      "name": "Monstera",
+      "file": "images/monstera-health.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "9ae6edb3218fe03c34f30fef8e32741ccdb5d5f0d04654a31efa3a506d6529bd",
+      "reviewDecision": "Keep",
+      "observedConditions": [
+        "healthy foliage",
+        "abnormal yellowing",
+        "crispy brown leaf margins",
+        "drooping foliage"
+      ],
+      "implementationCaution": "Drooping may reflect support needs rather than loss of turgor; yellowing and brown edges have multiple causes.",
+      "originFile": "a_detailed_botanical_style_illustration_on_a_cream.png"
+    },
+    {
+      "id": "snake-plant",
+      "name": "Snake Plant",
+      "file": "images/snake-plant-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "de224ef5e746ed274bb833952fde1f1bb384aed6f28a4f9b99e1aa31404de980",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy cultivar banding",
+        "wrinkled or curling leaves",
+        "soft darkened leaf bases",
+        "dry brown lesions"
+      ],
+      "implementationCaution": "Yellow leaf margins and horizontal mottling are normal cultivar coloration; diagnose soft dark bases by texture, not color alone.",
+      "originFile": "snake_plant_health_comparison.png"
+    },
+    {
+      "id": "golden-pothos",
+      "name": "Golden Pothos",
+      "file": "images/golden-pothos-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "b1b59278af4a654d2918a3a07f46b906bc94a6d125410e7217f0092a81ba707f",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy golden variegation",
+        "abnormal yellowing",
+        "wilting or limp leaves",
+        "crispy brown margins"
+      ],
+      "implementationCaution": "Golden variegation is normal; distinguish irregular new chlorosis and limp leaves from permanent yellow patterning.",
+      "originFile": "golden_pothos_health_comparison.png"
+    },
+    {
+      "id": "echeveria",
+      "name": "Echeveria",
+      "file": "images/echeveria-health.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4516f5691832a13515d3a4b570287dad60e8d2e432764cd46310d9ffa533195d",
+      "reviewDecision": "Keep",
+      "observedConditions": [
+        "healthy compact rosette",
+        "elongated low-light growth",
+        "translucent or soft lower leaves"
+      ],
+      "implementationCaution": "Etiolated stretched growth and translucent lower leaves are clear; dry aging lower leaves can be normal.",
+      "originFile": "a_detailed_botanical_illustration_collage_of_echev.png"
+    },
+    {
+      "id": "spider-plant",
+      "name": "Spider Plant",
+      "file": "images/spider-plant-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e233fcea47ece15ec93d658523225cd3c03c8099347119f0343d56ffdad2729c",
+      "reviewDecision": "Keep",
+      "observedConditions": [
+        "healthy striped foliage",
+        "brown leaf tips",
+        "abnormal yellowing"
+      ],
+      "implementationCaution": "Brown tips and leaf yellowing clear; do not assign a single cause to browning.",
+      "originFile": "spider_plant_care_study_healthy_and_stressed_foli.png"
+    },
+    {
+      "id": "heartleaf-philodendron",
+      "name": "Heartleaf Philodendron",
+      "file": "images/heartleaf-philodendron-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c26b97e7bdf9cc55bf15c375fafee11e53d52c506178f05a46c9dcdc0d6be234",
+      "reviewDecision": "Keep",
+      "observedConditions": [
+        "healthy foliage",
+        "yellowing leaves",
+        "brown crispy margins"
+      ],
+      "implementationCaution": "Yellowing, brown margins and drooping distinguishable; observable symptoms, not diagnoses.",
+      "originFile": "heartleaf_philodendron_health_guide.png"
+    },
+    {
+      "id": "peace-lily",
+      "name": "Peace Lily",
+      "file": "images/peace-lily-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c4a0010e908aed259a3d0d43d3cedaf62c0728ba8c5c82cff5896c67d09e0fa6",
+      "reviewDecision": "Keep",
+      "observedConditions": [
+        "healthy foliage",
+        "wilting leaves",
+        "brown tips and margins"
+      ],
+      "implementationCaution": "Wilt and tip browning shown; wilting can arise from dry soil or damaged roots.",
+      "originFile": "peace_lily_care_comparison_illustration.png"
+    },
+    {
+      "id": "zz-plant",
+      "name": "ZZ Plant",
+      "file": "images/zz-plant-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "688d91e4915f2d9192c607b42b92313cd1e2367549e277733cb9e16c318db9fd",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy shiny leaflets",
+        "yellowing leaflets",
+        "brown or damaged stem bases"
+      ],
+      "implementationCaution": "Brown basal markings may be scars or dried sheaths; only soft/wet damage suggests rot; avoid diagnosis based on brown color.",
+      "originFile": "zz_plant_health_comparison_study.png"
+    },
+    {
+      "id": "rubber-plant",
+      "name": "Rubber Plant",
+      "file": "images/rubber-plant-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f1515af7bd6bd443f0c5a0a05c9ed016bd1781ebfd88d7f98bc8e71fd1c90f04",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy glossy leaves",
+        "spots on foliage",
+        "large necrotic patches"
+      ],
+      "implementationCaution": "Spots and necrotic patches clear; spots cannot be assigned to an organism without evidence.",
+      "originFile": "rubber_plant_leaf_health_study.png"
+    },
+    {
+      "id": "fiddle-leaf-fig",
+      "name": "Fiddle Leaf Fig",
+      "file": "images/fiddle-leaf-fig-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "23c09085547bc81e848b88a87d204022e2b17204c7b0b02565979847c4c8e0d8",
+      "reviewDecision": "Keep",
+      "observedConditions": [
+        "healthy broad leaves",
+        "brown leaf spots",
+        "yellowing",
+        "crispy leaf edges"
+      ],
+      "implementationCaution": "Brown spots, yellowing and crispy margins clear; do not imply they share one cause.",
+      "originFile": "fiddle_leaf_fig_with_leaf_studies.png"
+    },
+    {
+      "id": "dracaena",
+      "name": "Dracaena",
+      "file": "images/dracaena-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "b3198e1a9118ed22b607f10b35cff0f97a4087a85ea96ce53b389bafbe8e2ce3",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy yellow-green variegation",
+        "brown tips",
+        "abnormal yellowing"
+      ],
+      "implementationCaution": "Normal yellow leaf stripes can resemble chlorosis; label abnormal change relative to established pattern.",
+      "originFile": "variegated_dracaena_health_study.png"
+    },
+    {
+      "id": "money-tree",
+      "name": "Money Tree",
+      "file": "images/money-tree-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "fd210f360e0277f8b9acfc2d07719501295ece5edd55f9e2f01379e8af6390c2",
+      "reviewDecision": "Keep",
+      "observedConditions": [
+        "healthy palmate foliage",
+        "yellowing leaflets",
+        "drooping leaflets"
+      ],
+      "implementationCaution": "Yellowing and drooping clear; braided trunk is cultivated arrangement, not health indicator.",
+      "originFile": "money_tree_health_study.png"
+    },
+    {
+      "id": "parlor-palm",
+      "name": "Parlor Palm",
+      "file": "images/parlor-palm-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "928f35db5fe2ad6d31599a5bdf9904356add0eb9c21036729870dc2d2454f4b0",
+      "reviewDecision": "Keep",
+      "observedConditions": [
+        "healthy fronds",
+        "brown leaflet tips",
+        "yellowing fronds"
+      ],
+      "implementationCaution": "Brown tips and general yellowing clear; older frond senescence may be normal.",
+      "originFile": "parlor_palm_health_study_illustration.png"
+    },
+    {
+      "id": "chinese-evergreen",
+      "name": "Chinese Evergreen",
+      "file": "images/chinese-evergreen-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "98adca24bd6c736f705bfd09d01607b041c71da8f7d1c5e80a0e14440a560e07",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy silver-green variegation",
+        "abnormal yellowing",
+        "brown leaf patches"
+      ],
+      "implementationCaution": "Silvery/cream variegation is healthy; emphasize newly developing yellowing and brown patches.",
+      "originFile": "chinese_evergreen_health_study.png"
+    },
+    {
+      "id": "aloe-vera",
+      "name": "Aloe Vera",
+      "file": "images/aloe-vera-health.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "190124de0ed41e92a166d4edda80eddd636b552ac4811f027dcb559b8f5eeb49",
+      "reviewDecision": "Keep",
+      "observedConditions": [
+        "healthy thick leaves",
+        "wrinkled and thinner leaves",
+        "soft translucent or brown leaf tissue"
+      ],
+      "implementationCaution": "Healthy thick leaves, wrinkles and soft/translucent tissue distinct; water status requires inspection.",
+      "originFile": "a_botanical_style_realistic_illustration_photograp.png"
+    },
+    {
+      "id": "jade-plant",
+      "name": "Jade Plant",
+      "file": "images/jade-plant-health.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "6c18aebfbc55b577805b202f1bde430c88ba8b08154b7686111ca3af8a1bb72c",
+      "reviewDecision": "Keep",
+      "observedConditions": [
+        "healthy plump leaves",
+        "wrinkled leaves",
+        "yellowing or brown damaged tissues"
+      ],
+      "implementationCaution": "Plump, wrinkled and yellow-brown tissues distinct; note red leaf rims may be normal.",
+      "originFile": "a_highly_detailed_botanical_illustration_photoreal.png"
+    },
+    {
+      "id": "golden-barrel-cactus",
+      "name": "Golden Barrel Cactus",
+      "file": "images/golden-barrel-cactus-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "afdad98352cd61071459f8e3e2f96448a897b16a7618bae16f9d430f9fc110f7",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy green ribs and golden spines",
+        "pale or scarred tissue",
+        "dark damaged tissue at base"
+      ],
+      "implementationCaution": "Pale patches and dark base pictured; dry corking and scars can be normal, whereas soft wet areas warrant concern.",
+      "originFile": "a_highly_detailed_botanical_illustration_on_a_warm.png"
+    },
+    {
+      "id": "bunny-ear-cactus",
+      "name": "Bunny Ear Cactus",
+      "file": "images/bunny-ear-cactus-health.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "2b8dd9db131e89ac73f1b8b5b382deef344e34dce0985ad5817677ec831a2e1f",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy glochid-covered pads",
+        "wrinkled or shrunken pads",
+        "brown or damaged pads"
+      ],
+      "implementationCaution": "Shriveled and brown patches clear; dry corking/scars vs soft lesions need distinction; glochids are normal.",
+      "originFile": "a_highly_detailed_botanical_illustration_realistic.png"
+    },
+    {
+      "id": "string-of-pearls",
+      "name": "String of Pearls",
+      "file": "images/string-of-pearls-health.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "116ac98ebb391e3c25b6c6f4e9294c72bdd3dcdd38731a76b858e9b82287d790",
+      "reviewDecision": "Keep",
+      "observedConditions": [
+        "healthy round green pearls",
+        "shriveled pearls",
+        "soft translucent or brown pearls"
+      ],
+      "implementationCaution": "Smooth pearls, wrinkling and translucent brown pearls clear; avoid equating color alone with root rot.",
+      "originFile": "a_detailed_botanical_illustration_style_infographi.png"
+    },
+    {
+      "id": "african-violet",
+      "name": "African Violet",
+      "file": "images/african-violet-health.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c131fba8db25aa0101ef07ebcea05540faeee743bd341cc8f60c9c65e924fb24",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy fuzzy foliage and blooms",
+        "drooping or faded flowers",
+        "yellowing and brown leaf edges"
+      ],
+      "implementationCaution": "Fuzzy leaves and damaged edges clear; faded/drooping blooms may reflect normal bloom aging.",
+      "originFile": "a_detailed_botanical_infographic_style_illustratio.png"
+    },
+    {
+      "id": "anthurium",
+      "name": "Anthurium",
+      "file": "images/anthurium-health.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "24d8a8d2361631a44544307bf1618ba6f6ba41acf0878ada24937f924c48d6c5",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy spathes and leaves",
+        "drooping or fading spathes",
+        "yellowing and brown leaf damage"
+      ],
+      "implementationCaution": "Healthy spathes and spotted leaves clear; older spathes naturally change appearance, and spathe is not a petal.",
+      "originFile": "a_detailed_botanical_infographic_in_the_same_reali.png"
+    },
+    {
+      "id": "calathea",
+      "name": "Calathea",
+      "file": "images/calathea-health.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "e27decad9f3dd1f9261fd64db1eadac1d6a94336f6c3dbe8da24e7e605e82386",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy patterned foliage",
+        "crispy brown curled edges",
+        "abnormal yellowing"
+      ],
+      "implementationCaution": "Normal striping and purple undersides must be distinguished from new yellowing and crispy edges.",
+      "originFile": "a_detailed_botanical_infographic_in_the_same_style.png"
+    },
+    {
+      "id": "moth-orchid",
+      "name": "Moth Orchid",
+      "file": "images/moth-orchid-health.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a8f8f22b8960216b0e7cc05ed360e872df794321bf7244d2106153b809b3536d",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy blooms and roots",
+        "wrinkled leaves and faded blooms",
+        "yellowing and damaged roots"
+      ],
+      "implementationCaution": "Silver dry roots can be healthy; flower fade may be normal; hollow versus mushy roots need explanation.",
+      "originFile": "a_detailed_botanical_infographic_illustration_of_a.png"
+    },
+    {
+      "id": "polka-dot-plant",
+      "name": "Polka Dot Plant",
+      "file": "images/polka-dot-plant-health.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "add3caccc16c636834798c0276b5766b6315103ffb5c3dbbcd8747e25c14335b",
+      "reviewDecision": "Keep + lesson caution",
+      "observedConditions": [
+        "healthy pink-speckled leaves",
+        "leggy sparse growth",
+        "yellowing and crispy leaf edges"
+      ],
+      "implementationCaution": "Pink speckling is normal; leggy stems plausible low-light sign; leaf distress has several causes.",
+      "originFile": "a_detailed_high_quality_botanical_infographic_in.png"
+    }
+  ]
+}

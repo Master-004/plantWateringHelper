@@ -1,0 +1,2178 @@
+{
+  "version": 1,
+  "note": "Plant-health plates from botanical_plant_health_24_handoff (2026-11-14). Pack id golden-pothos maps to app species pothos. Every symptom card is a DRAFT for review. Cards describe what you can see and what to check; they never diagnose. x/y are 0..1 of the full image; conditions without x/y are not clearly shown on the plate.",
+  "packIDs": {
+    "pothos": "golden-pothos"
+  },
+  "sources": [
+    {
+      "title": "UMN Extension: Cacti and succulents",
+      "url": "https://extension.umn.edu/houseplants/cacti-and-succulents"
+    },
+    {
+      "title": "UMN Extension: Lighting for indoor plants",
+      "url": "https://extension.umn.edu/houseplants/lighting-indoor-plants"
+    },
+    {
+      "title": "UMN Extension: Insects on indoor plants",
+      "url": "https://extension.umn.edu/product-and-houseplant-pests/insects-indoor-plants"
+    }
+  ],
+  "health": {
+    "monstera": {
+      "imageName": "monstera-health",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "verified": false,
+      "plateDescription": "A healthy Monstera on the left, then rows comparing healthy leaves, yellowing leaves, leaves with crispy brown edges, and drooping stems, each with a close-up.",
+      "normalVariation": [
+        "Young leaves are often solid and heart-shaped; splits come with age.",
+        "An occasional old lower leaf yellowing and dropping can be normal ageing.",
+        "Long stems leaning outward can just need a moss pole or stake."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy foliage",
+          "kind": "reference",
+          "manifestCondition": "healthy foliage",
+          "whatYouSee": "Deep green, glossy leaves held up on firm stems.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.18,
+          "y": 0.3,
+          "badgeX": 0.06,
+          "badgeY": 0.612
+        },
+        {
+          "id": "yellowing",
+          "label": "Yellowing leaves",
+          "kind": "concern",
+          "manifestCondition": "abnormal yellowing",
+          "whatYouSee": "Leaves turning yellow from the edges or in patches, while veins may stay green longer.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.5,
+          "y": 0.48,
+          "badgeX": 0.415,
+          "badgeY": 0.526
+        },
+        {
+          "id": "crispy-margins",
+          "label": "Crispy brown edges",
+          "kind": "concern",
+          "manifestCondition": "crispy brown leaf margins",
+          "whatYouSee": "Dry, brown, papery edges, often with a yellow band between brown and green.",
+          "possibleCauses": [
+            "Dry indoor air, especially near heaters or vents",
+            "Soil drying out too far between waterings",
+            "Salt or fertilizer build-up in the soil",
+            "Cold drafts or leaves touching a cold window",
+            "Direct hot sun on the leaf"
+          ],
+          "whatToCheck": [
+            "Feel the brown area: is it dry and papery, or soft and dark?",
+            "Is the plant near a heater, vent, door or cold glass?",
+            "Is there a white crust on the soil surface or the pot rim?",
+            "Are new leaves affected, or only older ones?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.735,
+          "y": 0.62,
+          "badgeX": 0.766,
+          "badgeY": 0.747
+        },
+        {
+          "id": "drooping",
+          "label": "Drooping leaves",
+          "kind": "concern",
+          "manifestCondition": "drooping foliage",
+          "whatYouSee": "Stems arch over and leaves hang lower than usual.",
+          "possibleCauses": [
+            "Soil that has dried out",
+            "Soil that has stayed wet so roots can't take up water",
+            "Root damage",
+            "A sudden change in temperature or location",
+            "Long stems needing support"
+          ],
+          "whatToCheck": [
+            "Check soil moisture a few centimetres down before watering.",
+            "Lift the pot: a very light pot suggests dry soil, a heavy one suggests wet soil.",
+            "If the soil is wet and the plant still droops, gently check whether roots are firm and white or brown and mushy.",
+            "Did it perk up within a day after a watering? Note what you found for next time."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.545,
+          "y": 0.8,
+          "badgeX": 0.383,
+          "badgeY": 0.757,
+          "normalVariation": "Monstera stems naturally lean as they get long; drooping with firm leaves may just mean it needs support."
+        }
+      ]
+    },
+    "snake-plant": {
+      "imageName": "snake-plant-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy Snake Plant with a close-up of its banding, then panels of curling wrinkled leaves, a soft darkened base, and a dry brown lesion.",
+      "normalVariation": [
+        "The wavy horizontal bands and yellow leaf edges are normal for this cultivar, not a symptom.",
+        "Leaves grow slowly; a plant can look the same for months."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy banding",
+          "kind": "reference",
+          "manifestCondition": "healthy cultivar banding",
+          "whatYouSee": "Upright, stiff leaves with crisp dark-green bands and bright yellow edges.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.2,
+          "y": 0.35,
+          "badgeX": 0.075,
+          "badgeY": 0.201
+        },
+        {
+          "id": "wrinkled",
+          "label": "Wrinkled or curling leaves",
+          "kind": "concern",
+          "manifestCondition": "wrinkled or curling leaves",
+          "whatYouSee": "Leaves fold, curl or show lengthwise wrinkles instead of standing flat and firm.",
+          "possibleCauses": [
+            "Soil staying dry for a long time",
+            "Roots that can't take up water (damaged or rotted roots)",
+            "Very bright, hot conditions",
+            "A recent repot or root disturbance"
+          ],
+          "whatToCheck": [
+            "Is the soil bone dry all the way down?",
+            "Squeeze a leaf gently: firm but wrinkled, or soft and squishy?",
+            "If the soil is wet and leaves still wrinkle, check the roots for soft, dark sections."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.6,
+          "y": 0.36,
+          "badgeX": 0.73,
+          "badgeY": 0.285
+        },
+        {
+          "id": "soft-base",
+          "label": "Soft, darkened leaf base",
+          "kind": "concern",
+          "manifestCondition": "soft darkened leaf bases",
+          "whatYouSee": "The bottom of a leaf turns yellow-brown near the soil.",
+          "possibleCauses": [
+            "Soil staying wet for a long time",
+            "Poor drainage or no drainage hole",
+            "Cold temperatures combined with wet soil",
+            "Physical damage or a bruise"
+          ],
+          "whatToCheck": [
+            "Feel the tissue: soft, translucent or mushy tissue is more concerning than dry, firm scarring.",
+            "Is the soil still wet days after watering?",
+            "Does the pot have a drainage hole and fast-draining mix?",
+            "Look at the base of the stem and the roots for dark, soft areas."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.555,
+          "y": 0.7,
+          "badgeX": 0.463,
+          "badgeY": 0.777,
+          "normalVariation": "Colour alone isn't enough: judge by texture. A firm base is less worrying than a soft, mushy one."
+        },
+        {
+          "id": "dry-lesion",
+          "label": "Dry brown patch",
+          "kind": "concern",
+          "manifestCondition": "dry brown lesions",
+          "whatYouSee": "A tan, papery patch in the middle of a leaf.",
+          "possibleCauses": [
+            "An old injury or crease from bending",
+            "Sunburn after a move into strong light",
+            "A cold injury",
+            "Damage from handling or pets"
+          ],
+          "whatToCheck": [
+            "Is the patch dry and firm, or soft and spreading?",
+            "Has the plant been moved or knocked recently?",
+            "Is it next to cold glass in winter?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.6,
+          "y": 0.85,
+          "badgeX": 0.704,
+          "badgeY": 0.91
+        }
+      ]
+    },
+    "pothos": {
+      "imageName": "golden-pothos-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy Golden Pothos at top left, then cuttings showing yellowing leaves, limp wilting leaves, and leaves with crispy brown margins.",
+      "normalVariation": [
+        "Golden-yellow streaks and patches are normal variegation, present from when the leaf unfurls.",
+        "What matters is change: new, spreading yellow or a limp leaf, not the permanent pattern."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy variegation",
+          "kind": "reference",
+          "manifestCondition": "healthy golden variegation",
+          "whatYouSee": "Firm green leaves with streaks of gold that stay the same as the leaf matures.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.33,
+          "y": 0.22,
+          "badgeX": 0.33,
+          "badgeY": 0.415
+        },
+        {
+          "id": "yellowing",
+          "label": "Yellowing leaves",
+          "kind": "concern",
+          "manifestCondition": "abnormal yellowing",
+          "whatYouSee": "Whole leaves turning soft yellow, beyond their usual gold streaks.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.82,
+          "y": 0.33,
+          "badgeX": 0.851,
+          "badgeY": 0.507,
+          "normalVariation": "Compare against the leaf's original pattern; permanent gold streaks are normal."
+        },
+        {
+          "id": "wilting",
+          "label": "Limp, wilting leaves",
+          "kind": "concern",
+          "manifestCondition": "wilting or limp leaves",
+          "whatYouSee": "Leaves hang down and feel soft instead of firm.",
+          "possibleCauses": [
+            "Soil that has dried out",
+            "Soil that has stayed wet so roots can't take up water",
+            "Root damage",
+            "A sudden change in temperature or location",
+            "Long stems needing support"
+          ],
+          "whatToCheck": [
+            "Check soil moisture a few centimetres down before watering.",
+            "Lift the pot: a very light pot suggests dry soil, a heavy one suggests wet soil.",
+            "If the soil is wet and the plant still droops, gently check whether roots are firm and white or brown and mushy.",
+            "Did it perk up within a day after a watering? Note what you found for next time."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.3,
+          "y": 0.78,
+          "badgeX": 0.242,
+          "badgeY": 0.849
+        },
+        {
+          "id": "crispy-margins",
+          "label": "Crispy brown margins",
+          "kind": "concern",
+          "manifestCondition": "crispy brown margins",
+          "whatYouSee": "Brown, dry edges along the leaf, often with yellowing just inside.",
+          "possibleCauses": [
+            "Dry indoor air, especially near heaters or vents",
+            "Soil drying out too far between waterings",
+            "Salt or fertilizer build-up in the soil",
+            "Cold drafts or leaves touching a cold window",
+            "Direct hot sun on the leaf"
+          ],
+          "whatToCheck": [
+            "Feel the brown area: is it dry and papery, or soft and dark?",
+            "Is the plant near a heater, vent, door or cold glass?",
+            "Is there a white crust on the soil surface or the pot rim?",
+            "Are new leaves affected, or only older ones?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.9,
+          "y": 0.86,
+          "badgeX": 0.795,
+          "badgeY": 0.86
+        }
+      ]
+    },
+    "echeveria": {
+      "imageName": "echeveria-health",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "verified": false,
+      "plateDescription": "A healthy compact Echeveria rosette, then a stretched plant with widely spaced leaves, and a rosette whose lower leaves have turned yellow and translucent, each with a close-up.",
+      "normalVariation": [
+        "Pink or red leaf tips and edges are normal colouring, often stronger in bright light.",
+        "The lowest leaves slowly drying up and shrivelling, while the centre stays firm, is normal."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Compact rosette",
+          "kind": "reference",
+          "manifestCondition": "healthy compact rosette",
+          "whatYouSee": "Tight, symmetrical rosette of plump, powdery leaves.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.22,
+          "y": 0.3,
+          "badgeX": 0.381,
+          "badgeY": 0.098
+        },
+        {
+          "id": "stretched",
+          "label": "Stretched growth",
+          "kind": "concern",
+          "manifestCondition": "elongated low-light growth",
+          "whatYouSee": "The stem lengthens and leaves spread apart, with a pale centre.",
+          "possibleCauses": [
+            "Too little light",
+            "Light coming from one side only",
+            "Natural growth if the plant hasn't been pinched back"
+          ],
+          "whatToCheck": [
+            "How far is the plant from the nearest window, and which way does the window face?",
+            "Is it leaning toward the light?",
+            "Compare spacing between leaves on old and new growth."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.585,
+          "y": 0.52,
+          "badgeX": 0.754,
+          "badgeY": 0.612
+        },
+        {
+          "id": "soft-lower",
+          "label": "Soft, translucent lower leaves",
+          "kind": "concern",
+          "manifestCondition": "translucent or soft lower leaves",
+          "whatYouSee": "Lower leaves turn yellow, glassy or see-through and feel soft.",
+          "possibleCauses": [
+            "Soil staying wet for a long time",
+            "Poor drainage or no drainage hole",
+            "Cold temperatures combined with wet soil",
+            "Physical damage or a bruise"
+          ],
+          "whatToCheck": [
+            "Feel the tissue: soft, translucent or mushy tissue is more concerning than dry, firm scarring.",
+            "Is the soil still wet days after watering?",
+            "Does the pot have a drainage hole and fast-draining mix?",
+            "Look at the base of the stem and the roots for dark, soft areas."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.48,
+          "y": 0.83,
+          "badgeX": 0.391,
+          "badgeY": 0.853,
+          "normalVariation": "Dry, crispy old leaves at the bottom are normal; soft, watery ones are the concern."
+        }
+      ]
+    },
+    "spider-plant": {
+      "imageName": "spider-plant-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy Spider Plant with runners and plantlets, then panels of leaves with brown tips and yellowing leaves, plus a second healthy plant.",
+      "normalVariation": [
+        "Cream and green stripes are normal variegation.",
+        "Runners and baby plantlets are normal, healthy growth."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy striped leaves",
+          "kind": "reference",
+          "manifestCondition": "healthy striped foliage",
+          "whatYouSee": "Arching leaves with clean stripes and green tips.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.25,
+          "y": 0.3,
+          "badgeX": 0.332,
+          "badgeY": 0.526
+        },
+        {
+          "id": "brown-tips",
+          "label": "Brown leaf tips",
+          "kind": "concern",
+          "manifestCondition": "brown leaf tips",
+          "whatYouSee": "The very tips of leaves turn brown and dry.",
+          "possibleCauses": [
+            "Dry indoor air",
+            "Salt or fluoride build-up from tap water or fertilizer",
+            "Soil drying out too far",
+            "Leaf tips touching walls or being bent"
+          ],
+          "whatToCheck": [
+            "Is there white crust on the soil or pot?",
+            "How dry does the soil get between waterings?",
+            "Are tips touching anything?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.765,
+          "y": 0.235,
+          "badgeX": 0.717,
+          "badgeY": 0.292,
+          "normalVariation": "A few brown tips on older leaves are very common and don't mean the plant is failing."
+        },
+        {
+          "id": "yellowing",
+          "label": "Yellowing leaves",
+          "kind": "concern",
+          "manifestCondition": "abnormal yellowing",
+          "whatYouSee": "Leaves lose their stripes and turn a flat pale yellow.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.83,
+          "y": 0.47,
+          "badgeX": 0.83,
+          "badgeY": 0.605
+        }
+      ]
+    },
+    "heartleaf-philodendron": {
+      "imageName": "heartleaf-philodendron-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy trailing Heartleaf Philodendron, then single leaves showing yellowing, crispy brown margins and drooping, each with a matching cutting.",
+      "normalVariation": [
+        "New leaves can emerge lighter green and darken as they mature.",
+        "An old lower leaf yellowing occasionally is normal ageing."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy foliage",
+          "kind": "reference",
+          "manifestCondition": "healthy foliage",
+          "whatYouSee": "Smooth, heart-shaped green leaves on flexible vines.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.37,
+          "y": 0.22,
+          "badgeX": 0.46,
+          "badgeY": 0.376
+        },
+        {
+          "id": "yellowing",
+          "label": "Yellowing leaves",
+          "kind": "concern",
+          "manifestCondition": "yellowing leaves",
+          "whatYouSee": "Leaves fading to yellow, often starting at the tip or edges.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.2,
+          "y": 0.74,
+          "badgeX": 0.333,
+          "badgeY": 0.763
+        },
+        {
+          "id": "crispy-margins",
+          "label": "Crispy brown margins",
+          "kind": "concern",
+          "manifestCondition": "brown crispy margins",
+          "whatYouSee": "Brown, curled, dry edges with a yellow border.",
+          "possibleCauses": [
+            "Dry indoor air, especially near heaters or vents",
+            "Soil drying out too far between waterings",
+            "Salt or fertilizer build-up in the soil",
+            "Cold drafts or leaves touching a cold window",
+            "Direct hot sun on the leaf"
+          ],
+          "whatToCheck": [
+            "Feel the brown area: is it dry and papery, or soft and dark?",
+            "Is the plant near a heater, vent, door or cold glass?",
+            "Is there a white crust on the soil surface or the pot rim?",
+            "Are new leaves affected, or only older ones?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.515,
+          "y": 0.78,
+          "badgeX": 0.6,
+          "badgeY": 0.86
+        },
+        {
+          "id": "drooping",
+          "label": "Drooping leaves",
+          "kind": "concern",
+          "manifestCondition": null,
+          "x": 0.84,
+          "y": 0.8,
+          "badgeX": 0.936,
+          "badgeY": 0.915,
+          "whatYouSee": "Leaves hang limply from bent stems.",
+          "possibleCauses": [
+            "Soil that has dried out",
+            "Soil that has stayed wet so roots can't take up water",
+            "Root damage",
+            "A sudden change in temperature or location",
+            "Long stems needing support"
+          ],
+          "whatToCheck": [
+            "Check soil moisture a few centimetres down before watering.",
+            "Lift the pot: a very light pot suggests dry soil, a heavy one suggests wet soil.",
+            "If the soil is wet and the plant still droops, gently check whether roots are firm and white or brown and mushy.",
+            "Did it perk up within a day after a watering? Note what you found for next time."
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "peace-lily": {
+      "imageName": "peace-lily-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy Peace Lily at top, then three small plants and matching leaves: a wilting plant, a plant with brown tips and edges, and one with a yellow leaf.",
+      "normalVariation": [
+        "The white spathe turns green or brown as it ages; that's normal.",
+        "An old outer leaf yellowing now and then is normal."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy foliage",
+          "kind": "reference",
+          "manifestCondition": "healthy foliage",
+          "whatYouSee": "Upright, glossy dark leaves and white spathes.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.4,
+          "y": 0.2,
+          "badgeX": 0.244,
+          "badgeY": 0.11
+        },
+        {
+          "id": "wilting",
+          "label": "Wilting leaves",
+          "kind": "concern",
+          "manifestCondition": "wilting leaves",
+          "whatYouSee": "The whole plant slumps, with leaves hanging over the pot.",
+          "possibleCauses": [
+            "Soil that has dried out",
+            "Soil that has stayed wet so roots can't take up water",
+            "Root damage",
+            "A sudden change in temperature or location",
+            "Long stems needing support"
+          ],
+          "whatToCheck": [
+            "Check soil moisture a few centimetres down before watering.",
+            "Lift the pot: a very light pot suggests dry soil, a heavy one suggests wet soil.",
+            "If the soil is wet and the plant still droops, gently check whether roots are firm and white or brown and mushy.",
+            "Did it perk up within a day after a watering? Note what you found for next time."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.15,
+          "y": 0.62,
+          "badgeX": 0.127,
+          "badgeY": 0.487,
+          "normalVariation": "Peace Lilies wilt visibly when dry and often recover within hours of watering. If the soil is wet and it still wilts, look at the roots."
+        },
+        {
+          "id": "brown-tips",
+          "label": "Brown tips and edges",
+          "kind": "concern",
+          "manifestCondition": "brown tips and margins",
+          "whatYouSee": "Leaf tips and margins turn brown and dry.",
+          "possibleCauses": [
+            "Dry indoor air, especially near heaters or vents",
+            "Soil drying out too far between waterings",
+            "Salt or fertilizer build-up in the soil",
+            "Cold drafts or leaves touching a cold window",
+            "Direct hot sun on the leaf"
+          ],
+          "whatToCheck": [
+            "Feel the brown area: is it dry and papery, or soft and dark?",
+            "Is the plant near a heater, vent, door or cold glass?",
+            "Is there a white crust on the soil surface or the pot rim?",
+            "Are new leaves affected, or only older ones?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.43,
+          "y": 0.925,
+          "badgeX": 0.352,
+          "badgeY": 0.88
+        },
+        {
+          "id": "yellow-leaf",
+          "label": "Yellowing leaf",
+          "kind": "concern",
+          "manifestCondition": null,
+          "x": 0.76,
+          "y": 0.64,
+          "badgeX": 0.68,
+          "badgeY": 0.707,
+          "whatYouSee": "One whole leaf turns yellow while the others stay green.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "normalVariation": "One old outer leaf yellowing now and then is normal."
+        }
+      ]
+    },
+    "zz-plant": {
+      "imageName": "zz-plant-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy ZZ Plant, then panels of yellowing leaflets, stem bases with brown marks, curled leaflets, and a leaflet with a brown patch.",
+      "normalVariation": [
+        "Papery tan sheaths at the base of new stems are normal.",
+        "Old healed scars on stems can stay brown and firm."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy shiny leaflets",
+          "kind": "reference",
+          "manifestCondition": "healthy shiny leaflets",
+          "whatYouSee": "Waxy, deep-green leaflets on thick upright stems.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.4,
+          "y": 0.18,
+          "badgeX": 0.441,
+          "badgeY": 0.067
+        },
+        {
+          "id": "yellowing",
+          "label": "Yellowing leaflets",
+          "kind": "concern",
+          "manifestCondition": "yellowing leaflets",
+          "whatYouSee": "Leaflets turn yellow, sometimes from the bottom of the stem upward.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.1,
+          "y": 0.83,
+          "badgeX": 0.205,
+          "badgeY": 0.648
+        },
+        {
+          "id": "stem-base",
+          "label": "Brown marks on stem bases",
+          "kind": "concern",
+          "manifestCondition": "brown or damaged stem bases",
+          "whatYouSee": "Dark brown streaks or patches low on the stems.",
+          "possibleCauses": [
+            "Soil staying wet for a long time",
+            "Poor drainage or no drainage hole",
+            "Cold temperatures combined with wet soil",
+            "Physical damage or a bruise"
+          ],
+          "whatToCheck": [
+            "Feel the tissue: soft, translucent or mushy tissue is more concerning than dry, firm scarring.",
+            "Is the soil still wet days after watering?",
+            "Does the pot have a drainage hole and fast-draining mix?",
+            "Look at the base of the stem and the roots for dark, soft areas."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.42,
+          "y": 0.8,
+          "badgeX": 0.524,
+          "badgeY": 0.74,
+          "normalVariation": "Brown colour alone isn't a problem: dry scars and sheaths are normal. Only soft, wet, mushy tissue suggests trouble."
+        },
+        {
+          "id": "curled-leaflets",
+          "label": "Curled, dull leaflets",
+          "kind": "concern",
+          "manifestCondition": null,
+          "x": 0.62,
+          "y": 0.82,
+          "badgeX": 0.661,
+          "badgeY": 0.933,
+          "whatYouSee": "Leaflets curl inward and lose their shine.",
+          "possibleCauses": [
+            "Soil staying dry for a long time",
+            "Very bright, hot direct sun",
+            "Root damage that limits water uptake"
+          ],
+          "whatToCheck": [
+            "Is the soil dry all the way down?",
+            "Is the plant in strong afternoon sun?",
+            "If the soil is wet, check the rhizomes and roots for soft, dark areas."
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "leaflet-patch",
+          "label": "Brown patch on a leaflet",
+          "kind": "concern",
+          "manifestCondition": null,
+          "x": 0.91,
+          "y": 0.73,
+          "badgeX": 0.897,
+          "badgeY": 0.656,
+          "whatYouSee": "A brown patch with a yellow edge on one leaflet.",
+          "possibleCauses": [
+            "Sunburn after a move into strong light",
+            "A cold injury",
+            "An old bump or scrape",
+            "Long periods of wet soil"
+          ],
+          "whatToCheck": [
+            "Is the patch dry and firm, or soft and spreading?",
+            "Did the plant move recently?",
+            "Is the soil staying wet?"
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "rubber-plant": {
+      "imageName": "rubber-plant-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy Rubber Plant, then three leaves: one with a large brown patch, one with scattered spots, and one with a dry, curled edge.",
+      "normalVariation": [
+        "New leaves emerge inside a red or pink sheath that falls off; that's normal.",
+        "Lower leaves drop occasionally as the plant grows."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy glossy leaves",
+          "kind": "reference",
+          "manifestCondition": "healthy glossy leaves",
+          "whatYouSee": "Thick, glossy, dark leaves with a pale midrib.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.4,
+          "y": 0.1,
+          "badgeX": 0.267,
+          "badgeY": 0.077
+        },
+        {
+          "id": "spots",
+          "label": "Spots on leaves",
+          "kind": "concern",
+          "manifestCondition": "spots on foliage",
+          "whatYouSee": "Small yellow-ringed brown spots scattered across the leaf.",
+          "possibleCauses": [
+            "Water sitting on leaves for a long time",
+            "Overly wet soil and stressed roots",
+            "Sunburn or a cold injury",
+            "Pests feeding on the leaf",
+            "Fungal or bacterial leaf spots"
+          ],
+          "whatToCheck": [
+            "Look at the underside with a light: any tiny insects, webbing or sticky residue?",
+            "Are spots dry and tan, or dark, soft and spreading?",
+            "Did spots appear after a move into stronger sun or a cold window?",
+            "Remove badly affected leaves and watch whether new spots appear."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.53,
+          "y": 0.77,
+          "badgeX": 0.626,
+          "badgeY": 0.885,
+          "normalVariation": "Spots can't be pinned on a specific pest or disease from looks alone."
+        },
+        {
+          "id": "necrotic",
+          "label": "Large brown patches",
+          "kind": "concern",
+          "manifestCondition": "large necrotic patches",
+          "whatYouSee": "A big area of the leaf turns brown and dry.",
+          "possibleCauses": [
+            "Sunburn after a move into direct sun",
+            "Cold injury from a window or draft",
+            "Long periods of wet soil stressing roots",
+            "Physical damage"
+          ],
+          "whatToCheck": [
+            "Did it appear after the plant was moved?",
+            "Is the patch on the side facing the window?",
+            "Is the soil staying wet for many days?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.27,
+          "y": 0.86,
+          "badgeX": 0.344,
+          "badgeY": 0.873
+        },
+        {
+          "id": "curled-edge",
+          "label": "Dry, curled leaf edge",
+          "kind": "concern",
+          "manifestCondition": null,
+          "x": 0.875,
+          "y": 0.77,
+          "badgeX": 0.94,
+          "badgeY": 0.808,
+          "whatYouSee": "The leaf edge turns tan and papery and curls back.",
+          "possibleCauses": [
+            "Dry indoor air, especially near heaters or vents",
+            "Soil drying out too far between waterings",
+            "Salt or fertilizer build-up in the soil",
+            "Cold drafts or leaves touching a cold window",
+            "Direct hot sun on the leaf"
+          ],
+          "whatToCheck": [
+            "Feel the brown area: is it dry and papery, or soft and dark?",
+            "Is the plant near a heater, vent, door or cold glass?",
+            "Is there a white crust on the soil surface or the pot rim?",
+            "Are new leaves affected, or only older ones?"
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "fiddle-leaf-fig": {
+      "imageName": "fiddle-leaf-fig-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy Fiddle Leaf Fig, then three leaves: one with brown spots, one yellowing, and one with crispy edges.",
+      "normalVariation": [
+        "Leaves can drop after a move; it often settles once the plant adjusts.",
+        "New leaves start light green and darken."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy broad leaves",
+          "kind": "reference",
+          "manifestCondition": "healthy broad leaves",
+          "whatYouSee": "Large, wavy, deep-green leaves with clear veins.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.35,
+          "y": 0.25,
+          "badgeX": 0.188,
+          "badgeY": 0.221
+        },
+        {
+          "id": "brown-spots",
+          "label": "Brown leaf spots",
+          "kind": "concern",
+          "manifestCondition": "brown leaf spots",
+          "whatYouSee": "Dark brown spots, sometimes with a yellow halo.",
+          "possibleCauses": [
+            "Water sitting on leaves for a long time",
+            "Overly wet soil and stressed roots",
+            "Sunburn or a cold injury",
+            "Pests feeding on the leaf",
+            "Fungal or bacterial leaf spots"
+          ],
+          "whatToCheck": [
+            "Look at the underside with a light: any tiny insects, webbing or sticky residue?",
+            "Are spots dry and tan, or dark, soft and spreading?",
+            "Did spots appear after a move into stronger sun or a cold window?",
+            "Remove badly affected leaves and watch whether new spots appear."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.28,
+          "y": 0.76,
+          "badgeX": 0.347,
+          "badgeY": 0.84
+        },
+        {
+          "id": "yellowing",
+          "label": "Yellowing",
+          "kind": "concern",
+          "manifestCondition": "yellowing",
+          "whatYouSee": "Patches of the leaf turning yellow.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.58,
+          "y": 0.78,
+          "badgeX": 0.649,
+          "badgeY": 0.838
+        },
+        {
+          "id": "crispy-edges",
+          "label": "Crispy leaf edges",
+          "kind": "concern",
+          "manifestCondition": "crispy leaf edges",
+          "whatYouSee": "Dry brown edges that curl and crack.",
+          "possibleCauses": [
+            "Dry indoor air, especially near heaters or vents",
+            "Soil drying out too far between waterings",
+            "Salt or fertilizer build-up in the soil",
+            "Cold drafts or leaves touching a cold window",
+            "Direct hot sun on the leaf"
+          ],
+          "whatToCheck": [
+            "Feel the brown area: is it dry and papery, or soft and dark?",
+            "Is the plant near a heater, vent, door or cold glass?",
+            "Is there a white crust on the soil surface or the pot rim?",
+            "Are new leaves affected, or only older ones?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.87,
+          "y": 0.7,
+          "badgeX": 0.888,
+          "badgeY": 0.597
+        }
+      ]
+    },
+    "dracaena": {
+      "imageName": "dracaena-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy variegated Dracaena on canes, then a leaf with a brown tip, a cluster of yellowing leaves, and leaves with brown edges.",
+      "normalVariation": [
+        "Yellow-green stripes are normal for variegated Dracaenas.",
+        "Lower leaves yellowing and dropping as the cane grows is normal."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy variegation",
+          "kind": "reference",
+          "manifestCondition": "healthy yellow-green variegation",
+          "whatYouSee": "Arching leaves with crisp yellow and green stripes.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.25,
+          "y": 0.3,
+          "badgeX": 0.068,
+          "badgeY": 0.195
+        },
+        {
+          "id": "brown-tips",
+          "label": "Brown tips",
+          "kind": "concern",
+          "manifestCondition": "brown tips",
+          "whatYouSee": "Leaf tips turn brown and dry.",
+          "possibleCauses": [
+            "Dry indoor air",
+            "Fluoride or salt build-up from tap water or fertilizer",
+            "Soil drying out too far"
+          ],
+          "whatToCheck": [
+            "Is there white crust on the soil?",
+            "How dry does the soil get?",
+            "Is it near a heater?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.69,
+          "y": 0.29,
+          "badgeX": 0.649,
+          "badgeY": 0.177
+        },
+        {
+          "id": "yellowing",
+          "label": "Yellowing beyond the stripes",
+          "kind": "concern",
+          "manifestCondition": "abnormal yellowing",
+          "whatYouSee": "Whole leaves turning yellow, beyond the established stripes.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.775,
+          "y": 0.55,
+          "badgeX": 0.634,
+          "badgeY": 0.601,
+          "normalVariation": "Judge against the leaf's own pattern: new, spreading yellow is the concern, not the stripes."
+        },
+        {
+          "id": "brown-edges",
+          "label": "Brown leaf edges",
+          "kind": "concern",
+          "manifestCondition": null,
+          "x": 0.62,
+          "y": 0.85,
+          "badgeX": 0.545,
+          "badgeY": 0.85,
+          "whatYouSee": "Leaf edges brown along their length.",
+          "possibleCauses": [
+            "Dry indoor air, especially near heaters or vents",
+            "Soil drying out too far between waterings",
+            "Salt or fertilizer build-up in the soil",
+            "Cold drafts or leaves touching a cold window",
+            "Direct hot sun on the leaf"
+          ],
+          "whatToCheck": [
+            "Feel the brown area: is it dry and papery, or soft and dark?",
+            "Is the plant near a heater, vent, door or cold glass?",
+            "Is there a white crust on the soil surface or the pot rim?",
+            "Are new leaves affected, or only older ones?"
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "money-tree": {
+      "imageName": "money-tree-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy braided Money Tree, then a yellowing leaf cluster, a drooping stem, and a leaf with brown edges.",
+      "normalVariation": [
+        "The braided trunk is how it's grown in nurseries, not a health sign.",
+        "Old leaves yellowing and dropping one at a time can be normal."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy foliage",
+          "kind": "reference",
+          "manifestCondition": "healthy palmate foliage",
+          "whatYouSee": "Glossy hand-shaped leaf clusters on a firm trunk.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.2,
+          "y": 0.2,
+          "badgeX": 0.084,
+          "badgeY": 0.062
+        },
+        {
+          "id": "yellowing",
+          "label": "Yellowing leaflets",
+          "kind": "concern",
+          "manifestCondition": "yellowing leaflets",
+          "whatYouSee": "Leaflets fading to yellow from the tips.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.7,
+          "y": 0.2,
+          "badgeX": 0.62,
+          "badgeY": 0.267
+        },
+        {
+          "id": "drooping",
+          "label": "Drooping leaflets",
+          "kind": "concern",
+          "manifestCondition": "drooping leaflets",
+          "whatYouSee": "Stems bend and leaflets hang down.",
+          "possibleCauses": [
+            "Soil that has dried out",
+            "Soil that has stayed wet so roots can't take up water",
+            "Root damage",
+            "A sudden change in temperature or location",
+            "Long stems needing support"
+          ],
+          "whatToCheck": [
+            "Check soil moisture a few centimetres down before watering.",
+            "Lift the pot: a very light pot suggests dry soil, a heavy one suggests wet soil.",
+            "If the soil is wet and the plant still droops, gently check whether roots are firm and white or brown and mushy.",
+            "Did it perk up within a day after a watering? Note what you found for next time."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.72,
+          "y": 0.33,
+          "badgeX": 0.942,
+          "badgeY": 0.291
+        },
+        {
+          "id": "brown-tips",
+          "label": "Brown leaflet tips and edges",
+          "kind": "concern",
+          "manifestCondition": null,
+          "x": 0.72,
+          "y": 0.93,
+          "badgeX": 0.645,
+          "badgeY": 0.93,
+          "whatYouSee": "Leaflets brown and crisp at the tips, with yellow behind.",
+          "possibleCauses": [
+            "Dry indoor air, especially near heaters or vents",
+            "Soil drying out too far between waterings",
+            "Salt or fertilizer build-up in the soil",
+            "Cold drafts or leaves touching a cold window",
+            "Direct hot sun on the leaf"
+          ],
+          "whatToCheck": [
+            "Feel the brown area: is it dry and papery, or soft and dark?",
+            "Is the plant near a heater, vent, door or cold glass?",
+            "Is there a white crust on the soil surface or the pot rim?",
+            "Are new leaves affected, or only older ones?"
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "parlor-palm": {
+      "imageName": "parlor-palm-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy Parlor Palm, then three fronds: one with brown leaflet tips, one yellowing, and one with browning leaflets.",
+      "normalVariation": [
+        "The oldest, lowest fronds slowly yellow and brown as new ones grow; that's normal."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy fronds",
+          "kind": "reference",
+          "manifestCondition": "healthy fronds",
+          "whatYouSee": "Arching green fronds with narrow leaflets.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.25,
+          "y": 0.15,
+          "badgeX": 0.303,
+          "badgeY": 0.059
+        },
+        {
+          "id": "brown-tips",
+          "label": "Brown leaflet tips",
+          "kind": "concern",
+          "manifestCondition": "brown leaflet tips",
+          "whatYouSee": "The ends of leaflets turn brown.",
+          "possibleCauses": [
+            "Dry indoor air, especially near heaters or vents",
+            "Soil drying out too far between waterings",
+            "Salt or fertilizer build-up in the soil",
+            "Cold drafts or leaves touching a cold window",
+            "Direct hot sun on the leaf"
+          ],
+          "whatToCheck": [
+            "Feel the brown area: is it dry and papery, or soft and dark?",
+            "Is the plant near a heater, vent, door or cold glass?",
+            "Is there a white crust on the soil surface or the pot rim?",
+            "Are new leaves affected, or only older ones?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.72,
+          "y": 0.27,
+          "badgeX": 0.672,
+          "badgeY": 0.327
+        },
+        {
+          "id": "yellowing",
+          "label": "Yellowing fronds",
+          "kind": "concern",
+          "manifestCondition": "yellowing fronds",
+          "whatYouSee": "A whole frond fading to yellow.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.8,
+          "y": 0.55,
+          "badgeX": 0.899,
+          "badgeY": 0.586
+        },
+        {
+          "id": "browning-leaflets",
+          "label": "Browning leaflets",
+          "kind": "concern",
+          "manifestCondition": null,
+          "x": 0.74,
+          "y": 0.82,
+          "badgeX": 0.87,
+          "badgeY": 0.895,
+          "whatYouSee": "Whole leaflets turn brown and shrivel.",
+          "possibleCauses": [
+            "An old frond ageing naturally",
+            "Soil drying out too far",
+            "Dry indoor air",
+            "Salt build-up in the soil"
+          ],
+          "whatToCheck": [
+            "Is it the oldest, lowest frond?",
+            "How dry does the soil get between waterings?",
+            "Is there white crust on the soil?"
+          ],
+          "reviewStatus": "draft",
+          "normalVariation": "The oldest fronds browning one at a time as new ones grow is normal."
+        }
+      ]
+    },
+    "chinese-evergreen": {
+      "imageName": "chinese-evergreen-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy silver-green Chinese Evergreen, then a yellowing leaf, a leaf with brown patches, and one with a brown edge.",
+      "normalVariation": [
+        "Silver, cream or pink patterning is normal variegation.",
+        "Older lower leaves yellowing slowly is normal."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy variegation",
+          "kind": "reference",
+          "manifestCondition": "healthy silver-green variegation",
+          "whatYouSee": "Silvery-green patterned leaves on upright stems.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.3,
+          "y": 0.2,
+          "badgeX": 0.346,
+          "badgeY": 0.073
+        },
+        {
+          "id": "yellowing",
+          "label": "Yellowing beyond the pattern",
+          "kind": "concern",
+          "manifestCondition": "abnormal yellowing",
+          "whatYouSee": "Part of the leaf turns solid yellow, outside its silver pattern.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.92,
+          "y": 0.2,
+          "badgeX": 0.712,
+          "badgeY": 0.08,
+          "normalVariation": "Pale silver areas are normal; newly developing yellow is the concern."
+        },
+        {
+          "id": "brown-patches",
+          "label": "Brown leaf patches",
+          "kind": "concern",
+          "manifestCondition": "brown leaf patches",
+          "whatYouSee": "Brown, dry patches inside the leaf.",
+          "possibleCauses": [
+            "Cold injury from drafts or windows",
+            "Sunburn",
+            "Long periods of wet soil",
+            "Leaf spot infections"
+          ],
+          "whatToCheck": [
+            "Is the plant near cold glass or a door?",
+            "Did it move into stronger light?",
+            "Is the soil staying wet?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.86,
+          "y": 0.55,
+          "badgeX": 0.94,
+          "badgeY": 0.617
+        },
+        {
+          "id": "brown-edge",
+          "label": "Brown, dry leaf edge",
+          "kind": "concern",
+          "manifestCondition": null,
+          "x": 0.78,
+          "y": 0.9,
+          "badgeX": 0.928,
+          "badgeY": 0.926,
+          "whatYouSee": "The leaf tip and edge turn brown and crisp.",
+          "possibleCauses": [
+            "Dry indoor air, especially near heaters or vents",
+            "Soil drying out too far between waterings",
+            "Salt or fertilizer build-up in the soil",
+            "Cold drafts or leaves touching a cold window",
+            "Direct hot sun on the leaf"
+          ],
+          "whatToCheck": [
+            "Feel the brown area: is it dry and papery, or soft and dark?",
+            "Is the plant near a heater, vent, door or cold glass?",
+            "Is there a white crust on the soil surface or the pot rim?",
+            "Are new leaves affected, or only older ones?"
+          ],
+          "reviewStatus": "draft"
+        }
+      ]
+    },
+    "aloe-vera": {
+      "imageName": "aloe-vera-health",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "verified": false,
+      "plateDescription": "A healthy Aloe, then rows of firm leaves, thin wrinkled leaves, and leaves with soft brown tissue, each with a cross-section close-up.",
+      "normalVariation": [
+        "Pale spots and small soft teeth along the edges are normal.",
+        "Aloe can blush orange or red in strong sun; that's a stress colour, not a disease."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy thick leaves",
+          "kind": "reference",
+          "manifestCondition": "healthy thick leaves",
+          "whatYouSee": "Plump, firm, upright leaves full of clear gel.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.15,
+          "y": 0.25,
+          "badgeX": 0.21,
+          "badgeY": 0.094
+        },
+        {
+          "id": "wrinkled",
+          "label": "Thin, wrinkled leaves",
+          "kind": "concern",
+          "manifestCondition": "wrinkled and thinner leaves",
+          "whatYouSee": "Leaves look flatter and thinner, with wrinkles along their length.",
+          "possibleCauses": [
+            "Soil staying dry for a long time",
+            "Roots that can't take up water (damaged or rotted roots)",
+            "Very bright, hot conditions",
+            "A recent repot or root disturbance"
+          ],
+          "whatToCheck": [
+            "Is the soil bone dry all the way down?",
+            "Squeeze a leaf gently: firm but wrinkled, or soft and squishy?",
+            "If the soil is wet and leaves still wrinkle, check the roots for soft, dark sections."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.6,
+          "y": 0.5,
+          "badgeX": 0.423,
+          "badgeY": 0.547
+        },
+        {
+          "id": "soft",
+          "label": "Soft, translucent or brown tissue",
+          "kind": "concern",
+          "manifestCondition": "soft translucent or brown leaf tissue",
+          "whatYouSee": "Parts of the leaf turn brown, glassy or mushy.",
+          "possibleCauses": [
+            "Soil staying wet for a long time",
+            "Poor drainage or no drainage hole",
+            "Cold temperatures combined with wet soil",
+            "Physical damage or a bruise"
+          ],
+          "whatToCheck": [
+            "Feel the tissue: soft, translucent or mushy tissue is more concerning than dry, firm scarring.",
+            "Is the soil still wet days after watering?",
+            "Does the pot have a drainage hole and fast-draining mix?",
+            "Look at the base of the stem and the roots for dark, soft areas."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.6,
+          "y": 0.8,
+          "badgeX": 0.393,
+          "badgeY": 0.855
+        }
+      ]
+    },
+    "jade-plant": {
+      "imageName": "jade-plant-health",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "verified": false,
+      "plateDescription": "A healthy Jade Plant, then rows of plump leaves, wrinkled leaves, and yellowing leaves with brown tips, each with a close-up.",
+      "normalVariation": [
+        "Red leaf edges are normal, often stronger in bright light.",
+        "Old lower leaves occasionally dropping is normal."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy plump leaves",
+          "kind": "reference",
+          "manifestCondition": "healthy plump leaves",
+          "whatYouSee": "Thick, glossy, oval leaves on a woody trunk.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.15,
+          "y": 0.25,
+          "badgeX": 0.376,
+          "badgeY": 0.127
+        },
+        {
+          "id": "wrinkled",
+          "label": "Wrinkled leaves",
+          "kind": "concern",
+          "manifestCondition": "wrinkled leaves",
+          "whatYouSee": "Leaves lose their plumpness and show fine wrinkles.",
+          "possibleCauses": [
+            "Soil staying dry for a long time",
+            "Roots that can't take up water (damaged or rotted roots)",
+            "Very bright, hot conditions",
+            "A recent repot or root disturbance"
+          ],
+          "whatToCheck": [
+            "Is the soil bone dry all the way down?",
+            "Squeeze a leaf gently: firm but wrinkled, or soft and squishy?",
+            "If the soil is wet and leaves still wrinkle, check the roots for soft, dark sections."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.5,
+          "y": 0.42,
+          "badgeX": 0.383,
+          "badgeY": 0.521
+        },
+        {
+          "id": "yellow-brown",
+          "label": "Yellowing or brown tissue",
+          "kind": "concern",
+          "manifestCondition": "yellowing or brown damaged tissues",
+          "whatYouSee": "Leaves fade to yellow and may develop brown, soft tips.",
+          "possibleCauses": [
+            "Soil staying wet for a long time",
+            "Poor drainage or no drainage hole",
+            "Cold temperatures combined with wet soil",
+            "Physical damage or a bruise",
+            "An old leaf ageing naturally"
+          ],
+          "whatToCheck": [
+            "Feel the tissue: soft, translucent or mushy tissue is more concerning than dry, firm scarring.",
+            "Is the soil still wet days after watering?",
+            "Does the pot have a drainage hole and fast-draining mix?",
+            "Look at the base of the stem and the roots for dark, soft areas."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.755,
+          "y": 0.86,
+          "badgeX": 0.786,
+          "badgeY": 0.733
+        }
+      ]
+    },
+    "golden-barrel-cactus": {
+      "imageName": "golden-barrel-cactus-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy Golden Barrel Cactus in a pot, with close-ups of an areole and spines, the woolly crown from above, and the ribs from the side.",
+      "normalVariation": [
+        "The woolly yellow crown on top is normal new growth.",
+        "Dry, tan, corky patches near the base can form naturally with age.",
+        "Old healed scars stay firm and dry."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy ribs and spines",
+          "kind": "reference",
+          "manifestCondition": "healthy green ribs and golden spines",
+          "whatYouSee": "Firm green ribs with evenly spaced golden spines.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.3,
+          "y": 0.35,
+          "badgeX": 0.064,
+          "badgeY": 0.392
+        },
+        {
+          "id": "pale",
+          "label": "Pale or scarred patches",
+          "kind": "concern",
+          "manifestCondition": "pale or scarred tissue",
+          "whatYouSee": "Areas that look washed-out, bleached or scarred on the ribs.",
+          "possibleCauses": [
+            "Sunburn after a sudden move into strong sun",
+            "Old physical damage",
+            "Pests such as spider mites or scale",
+            "Natural corking with age"
+          ],
+          "whatToCheck": [
+            "Is the patch on the side facing the window?",
+            "Is it firm and dry, or soft?",
+            "Look closely for tiny insects or webbing."
+          ],
+          "reviewStatus": "draft",
+          "normalVariation": "Dry corking and old scars are normal; soft, wet areas warrant concern."
+        },
+        {
+          "id": "dark-base",
+          "label": "Dark tissue at the base",
+          "kind": "concern",
+          "manifestCondition": "dark damaged tissue at base",
+          "whatYouSee": "Dark brown or black areas near the soil line.",
+          "possibleCauses": [
+            "Soil staying wet for a long time",
+            "Poor drainage or no drainage hole",
+            "Cold temperatures combined with wet soil",
+            "Physical damage or a bruise"
+          ],
+          "whatToCheck": [
+            "Feel the tissue: soft, translucent or mushy tissue is more concerning than dry, firm scarring.",
+            "Is the soil still wet days after watering?",
+            "Does the pot have a drainage hole and fast-draining mix?",
+            "Look at the base of the stem and the roots for dark, soft areas."
+          ],
+          "reviewStatus": "draft",
+          "normalVariation": "Firm, dry, corky brown at the base can be normal ageing; soft, dark, wet tissue is the concern."
+        }
+      ],
+      "plateNote": "This plate shows healthy tissue only. Use the cards below to learn what these symptoms look like on your own plant."
+    },
+    "bunny-ear-cactus": {
+      "imageName": "bunny-ear-cactus-health",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "verified": false,
+      "plateDescription": "A healthy Bunny Ear Cactus in a pot, with close-ups of a pad, glochid tufts, and young pads growing from an older one.",
+      "normalVariation": [
+        "The fuzzy dots (glochids) are normal; don't touch them, they stick in skin.",
+        "New pads start bright green and darken.",
+        "Dry, corky scars on old pads are normal."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy pads",
+          "kind": "reference",
+          "manifestCondition": "healthy glochid-covered pads",
+          "whatYouSee": "Flat, firm green pads dotted with glochid tufts.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.3,
+          "y": 0.35,
+          "badgeX": 0.382,
+          "badgeY": 0.124
+        },
+        {
+          "id": "shrunken",
+          "label": "Wrinkled or shrunken pads",
+          "kind": "concern",
+          "manifestCondition": "wrinkled or shrunken pads",
+          "whatYouSee": "Pads look thin, puckered or deflated.",
+          "possibleCauses": [
+            "Soil staying dry for a long time",
+            "Roots that can't take up water (damaged or rotted roots)",
+            "Very bright, hot conditions",
+            "A recent repot or root disturbance"
+          ],
+          "whatToCheck": [
+            "Is the soil bone dry all the way down?",
+            "Squeeze a leaf gently: firm but wrinkled, or soft and squishy?",
+            "If the soil is wet and leaves still wrinkle, check the roots for soft, dark sections."
+          ],
+          "reviewStatus": "draft"
+        },
+        {
+          "id": "brown-pads",
+          "label": "Brown or damaged pads",
+          "kind": "concern",
+          "manifestCondition": "brown or damaged pads",
+          "whatYouSee": "Brown, discoloured or damaged areas on pads.",
+          "possibleCauses": [
+            "Soil staying wet for a long time",
+            "Poor drainage or no drainage hole",
+            "Cold temperatures combined with wet soil",
+            "Physical damage or a bruise",
+            "Sunburn",
+            "Old corking scars"
+          ],
+          "whatToCheck": [
+            "Feel the tissue: soft, translucent or mushy tissue is more concerning than dry, firm scarring.",
+            "Is the soil still wet days after watering?",
+            "Does the pot have a drainage hole and fast-draining mix?",
+            "Look at the base of the stem and the roots for dark, soft areas."
+          ],
+          "reviewStatus": "draft",
+          "normalVariation": "Dry corking or scars are normal; soft lesions are the concern."
+        }
+      ],
+      "plateNote": "This plate shows healthy tissue only. Use the cards below to learn what these symptoms look like on your own plant."
+    },
+    "string-of-pearls": {
+      "imageName": "string-of-pearls-health",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "verified": false,
+      "plateDescription": "A healthy String of Pearls, then rows of round pearls, shrivelled pearls, and soft brown translucent pearls, each with a close-up.",
+      "normalVariation": [
+        "Each pearl has a thin translucent stripe (a leaf window); that's normal.",
+        "Old strands thinning at the top of the pot is common."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy round pearls",
+          "kind": "reference",
+          "manifestCondition": "healthy round green pearls",
+          "whatYouSee": "Plump, round green pearls on fine trailing stems.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.15,
+          "y": 0.25,
+          "badgeX": 0.332,
+          "badgeY": 0.092
+        },
+        {
+          "id": "shrivelled",
+          "label": "Shrivelled pearls",
+          "kind": "concern",
+          "manifestCondition": "shriveled pearls",
+          "whatYouSee": "Pearls look wrinkled or puckered instead of round.",
+          "possibleCauses": [
+            "Soil staying dry for a long time",
+            "Roots that can't take up water (damaged or rotted roots)",
+            "Very bright, hot conditions",
+            "A recent repot or root disturbance"
+          ],
+          "whatToCheck": [
+            "Is the soil bone dry all the way down?",
+            "Squeeze a leaf gently: firm but wrinkled, or soft and squishy?",
+            "If the soil is wet and leaves still wrinkle, check the roots for soft, dark sections."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.62,
+          "y": 0.42,
+          "badgeX": 0.678,
+          "badgeY": 0.317
+        },
+        {
+          "id": "soft-brown",
+          "label": "Soft, translucent or brown pearls",
+          "kind": "concern",
+          "manifestCondition": "soft translucent or brown pearls",
+          "whatYouSee": "Pearls turn glassy, yellow or brown and feel mushy.",
+          "possibleCauses": [
+            "Soil staying wet for a long time",
+            "Poor drainage or no drainage hole",
+            "Cold temperatures combined with wet soil",
+            "Physical damage or a bruise"
+          ],
+          "whatToCheck": [
+            "Feel the tissue: soft, translucent or mushy tissue is more concerning than dry, firm scarring.",
+            "Is the soil still wet days after watering?",
+            "Does the pot have a drainage hole and fast-draining mix?",
+            "Look at the base of the stem and the roots for dark, soft areas."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.48,
+          "y": 0.85,
+          "badgeX": 0.347,
+          "badgeY": 0.885,
+          "normalVariation": "Colour alone doesn't confirm root rot. Feel the pearls and check the soil and roots."
+        }
+      ]
+    },
+    "african-violet": {
+      "imageName": "african-violet-health",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "verified": false,
+      "plateDescription": "A healthy African Violet, then rows of healthy leaves and flowers, drooping faded flowers, and yellowing leaves with brown edges, each with a leaf close-up.",
+      "normalVariation": [
+        "Fuzzy, hairy leaves are normal.",
+        "Flowers fade, droop and drop as they age; that's the normal bloom cycle."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy leaves and blooms",
+          "kind": "reference",
+          "manifestCondition": "healthy fuzzy foliage and blooms",
+          "whatYouSee": "Fuzzy dark-green leaves in a rosette with upright purple flowers.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.2,
+          "y": 0.25,
+          "badgeX": 0.074,
+          "badgeY": 0.091
+        },
+        {
+          "id": "faded-flowers",
+          "label": "Drooping or faded flowers",
+          "kind": "concern",
+          "manifestCondition": "drooping or faded flowers",
+          "whatYouSee": "Flowers nod down, fade or close.",
+          "possibleCauses": [
+            "Normal ageing of older blooms",
+            "Soil drying out",
+            "Too little light",
+            "Temperature swings"
+          ],
+          "whatToCheck": [
+            "Are these old flowers or new buds?",
+            "How dry is the soil?",
+            "Is the plant getting bright, indirect light?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.73,
+          "y": 0.43,
+          "badgeX": 0.8,
+          "badgeY": 0.392,
+          "normalVariation": "Old flowers fading is normal; pinch them off to tidy the plant."
+        },
+        {
+          "id": "yellow-brown",
+          "label": "Yellowing and brown leaf edges",
+          "kind": "concern",
+          "manifestCondition": "yellowing and brown leaf edges",
+          "whatYouSee": "Leaves yellow at the edges and develop brown, dry margins.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil",
+            "Cold water splashed on the leaves"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.46,
+          "y": 0.79,
+          "badgeX": 0.383,
+          "badgeY": 0.652
+        }
+      ]
+    },
+    "anthurium": {
+      "imageName": "anthurium-health",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "verified": false,
+      "plateDescription": "A healthy Anthurium, then rows of healthy spathes and leaves, a drooping spathe, and yellowing leaves with brown damage, each with a leaf close-up.",
+      "normalVariation": [
+        "The red part is a spathe, not a petal; it fades and turns green or brown with age.",
+        "Old spathes drooping as they finish is normal."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy spathes and leaves",
+          "kind": "reference",
+          "manifestCondition": "healthy spathes and leaves",
+          "whatYouSee": "Glossy heart-shaped leaves and bright red spathes.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.15,
+          "y": 0.3,
+          "badgeX": 0.358,
+          "badgeY": 0.12
+        },
+        {
+          "id": "drooping-spathe",
+          "label": "Drooping or fading spathe",
+          "kind": "concern",
+          "manifestCondition": "drooping or fading spathes",
+          "whatYouSee": "The flower stem bends and the spathe darkens or droops.",
+          "possibleCauses": [
+            "Normal ageing of an older spathe",
+            "Soil drying out",
+            "Too little light",
+            "Root stress from wet soil"
+          ],
+          "whatToCheck": [
+            "How old is this flower?",
+            "Check soil moisture a few centimetres down.",
+            "Are new flowers forming?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.69,
+          "y": 0.43,
+          "badgeX": 0.768,
+          "badgeY": 0.362,
+          "normalVariation": "An older spathe fading is normal and not a sign the plant is unhealthy."
+        },
+        {
+          "id": "yellow-brown",
+          "label": "Yellowing and brown leaf damage",
+          "kind": "concern",
+          "manifestCondition": "yellowing and brown leaf damage",
+          "whatYouSee": "Leaves yellow and develop brown, dry tips.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.43,
+          "y": 0.88,
+          "badgeX": 0.341,
+          "badgeY": 0.857
+        }
+      ]
+    },
+    "calathea": {
+      "imageName": "calathea-health",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "verified": false,
+      "plateDescription": "A healthy Calathea, then rows of healthy patterned leaves, leaves with crispy curled edges, and yellowing leaves, each with a close-up.",
+      "normalVariation": [
+        "Dark stripes and purple leaf undersides are normal.",
+        "Leaves fold up at night and open by day; that movement is normal."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy patterned leaves",
+          "kind": "reference",
+          "manifestCondition": "healthy patterned foliage",
+          "whatYouSee": "Striped green leaves with purple undersides, held open.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.15,
+          "y": 0.2,
+          "badgeX": 0.375,
+          "badgeY": 0.2
+        },
+        {
+          "id": "crispy-edges",
+          "label": "Crispy, curled edges",
+          "kind": "concern",
+          "manifestCondition": "crispy brown curled edges",
+          "whatYouSee": "Leaf edges turn tan, crisp and curl inward.",
+          "possibleCauses": [
+            "Dry indoor air, especially near heaters or vents",
+            "Soil drying out too far between waterings",
+            "Salt or fertilizer build-up in the soil",
+            "Cold drafts or leaves touching a cold window",
+            "Direct hot sun on the leaf",
+            "Minerals in tap water"
+          ],
+          "whatToCheck": [
+            "Feel the brown area: is it dry and papery, or soft and dark?",
+            "Is the plant near a heater, vent, door or cold glass?",
+            "Is there a white crust on the soil surface or the pot rim?",
+            "Are new leaves affected, or only older ones?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.43,
+          "y": 0.43,
+          "badgeX": 0.348,
+          "badgeY": 0.644
+        },
+        {
+          "id": "yellowing",
+          "label": "Yellowing leaves",
+          "kind": "concern",
+          "manifestCondition": "abnormal yellowing",
+          "whatYouSee": "Yellow spreading between and over the stripes.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.66,
+          "y": 0.82,
+          "badgeX": 0.75,
+          "badgeY": 0.586,
+          "normalVariation": "The light-green stripes are normal; new yellowing that spreads is the concern."
+        }
+      ]
+    },
+    "moth-orchid": {
+      "imageName": "moth-orchid-health",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "verified": false,
+      "plateDescription": "A healthy Moth Orchid, then rows of healthy blooms, faded blooms with wrinkled leaves, and a yellow leaf, each with a root close-up.",
+      "normalVariation": [
+        "Silvery-grey dry roots are healthy; they turn green when wet.",
+        "Flowers fade and drop after weeks of blooming; that's normal."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy blooms and roots",
+          "kind": "reference",
+          "manifestCondition": "healthy blooms and roots",
+          "whatYouSee": "Firm leaves, open flowers, and plump green or silver roots.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.2,
+          "y": 0.2,
+          "badgeX": 0.372,
+          "badgeY": 0.417
+        },
+        {
+          "id": "wrinkled-faded",
+          "label": "Wrinkled leaves, faded blooms",
+          "kind": "concern",
+          "manifestCondition": "wrinkled leaves and faded blooms",
+          "whatYouSee": "Leaves look limp and wrinkled; flowers wilt and drop.",
+          "possibleCauses": [
+            "Soil staying dry for a long time",
+            "Roots that can't take up water (damaged or rotted roots)",
+            "Very bright, hot conditions",
+            "A recent repot or root disturbance",
+            "Normal end of the bloom cycle"
+          ],
+          "whatToCheck": [
+            "Is the soil bone dry all the way down?",
+            "Squeeze a leaf gently: firm but wrinkled, or soft and squishy?",
+            "If the soil is wet and leaves still wrinkle, check the roots for soft, dark sections.",
+            "Are the roots firm and plump, or hollow and papery?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.66,
+          "y": 0.42,
+          "badgeX": 0.776,
+          "badgeY": 0.627,
+          "normalVariation": "Flowers fading after a long bloom is normal; wrinkled leaves are the concern."
+        },
+        {
+          "id": "yellow-roots",
+          "label": "Yellowing leaf and damaged roots",
+          "kind": "concern",
+          "manifestCondition": "yellowing and damaged roots",
+          "whatYouSee": "A leaf turns yellow; roots look brown, flattened or mushy.",
+          "possibleCauses": [
+            "Bark or moss staying wet for long periods",
+            "Old potting mix breaking down",
+            "An old bottom leaf ageing naturally"
+          ],
+          "whatToCheck": [
+            "Squeeze a root: firm is healthy, mushy or hollow is damaged.",
+            "How long since it was repotted?",
+            "Is it the lowest, oldest leaf?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.88,
+          "y": 0.87,
+          "badgeX": 0.762,
+          "badgeY": 0.901,
+          "normalVariation": "One old bottom leaf yellowing now and then is normal."
+        },
+        {
+          "id": "silver-roots",
+          "label": "Silvery dry roots",
+          "kind": "normal",
+          "manifestCondition": null,
+          "x": 0.88,
+          "y": 0.55,
+          "badgeX": 0.774,
+          "badgeY": 0.36,
+          "whatYouSee": "Grey-silver roots that are still firm and plump.",
+          "possibleCauses": [],
+          "whatToCheck": [
+            "Squeeze a root gently: firm is healthy, hollow or mushy is not.",
+            "Water and watch: healthy roots turn green within minutes."
+          ],
+          "reviewStatus": "draft",
+          "normalVariation": "Silvery roots are healthy when dry. This is normal, not damage."
+        }
+      ]
+    },
+    "polka-dot-plant": {
+      "imageName": "polka-dot-plant-health",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "verified": false,
+      "plateDescription": "A healthy Polka Dot Plant, then rows of healthy speckled leaves, leggy sparse stems, and yellowing leaves with crispy edges, each with a close-up.",
+      "normalVariation": [
+        "The pink speckles are normal colouring, not spots.",
+        "Pinching the tips keeps it bushy; it grows leggy naturally otherwise."
+      ],
+      "conditions": [
+        {
+          "id": "healthy",
+          "label": "Healthy speckled leaves",
+          "kind": "reference",
+          "manifestCondition": "healthy pink-speckled leaves",
+          "whatYouSee": "Dense, bushy growth with pink-speckled leaves.",
+          "possibleCauses": [],
+          "whatToCheck": [],
+          "reviewStatus": "draft",
+          "x": 0.15,
+          "y": 0.25,
+          "badgeX": 0.332,
+          "badgeY": 0.092
+        },
+        {
+          "id": "leggy",
+          "label": "Leggy, sparse growth",
+          "kind": "concern",
+          "manifestCondition": "leggy sparse growth",
+          "whatYouSee": "Long bare stems with few, small, faded leaves.",
+          "possibleCauses": [
+            "Too little light",
+            "Light coming from one side only",
+            "Natural growth if the plant hasn't been pinched back"
+          ],
+          "whatToCheck": [
+            "How far is the plant from the nearest window, and which way does the window face?",
+            "Is it leaning toward the light?",
+            "Compare spacing between leaves on old and new growth."
+          ],
+          "reviewStatus": "draft",
+          "x": 0.6,
+          "y": 0.5,
+          "badgeX": 0.782,
+          "badgeY": 0.658
+        },
+        {
+          "id": "yellow-crispy",
+          "label": "Yellowing, crispy edges",
+          "kind": "concern",
+          "manifestCondition": "yellowing and crispy leaf edges",
+          "whatYouSee": "Leaves yellow and develop brown, crispy edges.",
+          "possibleCauses": [
+            "Soil staying wet for long periods",
+            "Soil drying out completely and staying dry",
+            "Too little light for this plant",
+            "An older leaf ageing naturally",
+            "Low nutrients after a long time in the same soil",
+            "Dry air"
+          ],
+          "whatToCheck": [
+            "Push a finger or wooden skewer a few centimetres into the soil: is it wet, damp or dry?",
+            "Is it one old lower leaf, or several new leaves at once?",
+            "Does the pot drain, and is water left sitting in the saucer?",
+            "Has the plant moved, or has the light changed with the season?"
+          ],
+          "reviewStatus": "draft",
+          "x": 0.42,
+          "y": 0.82,
+          "badgeX": 0.34,
+          "badgeY": 0.719
+        }
+      ]
+    }
+  }
+}
