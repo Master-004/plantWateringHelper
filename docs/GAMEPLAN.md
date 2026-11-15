@@ -19,7 +19,7 @@ Built from the art pack in `art-source/field-guide/`. Content format: [FIELD_GUI
 | 8 | Tests: 8 new unit tests plus 2 new UI tests; full suite on iPhone 17 (iOS 27) | ✅ 52/52 (rooms test fixed to scroll on taller layouts) |
 | 9 | Docs: content guide, glossary, spec §7 | ✅ |
 | 11 | Anatomy labels on all 24 species (115 draft labels), parts list, observation tips, debug grid | ✅ |
-| 10 | Commit and push, when asked | ⏸ |
+| 10 | Commit and push | ✅ c70a95e |
 
 **Waiting on you:**
 - The lesson text (content package). Fill `FieldGuideLessons.json`.
