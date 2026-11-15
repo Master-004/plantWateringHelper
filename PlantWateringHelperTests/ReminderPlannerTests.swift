@@ -20,14 +20,14 @@ struct ReminderPlannerTests {
         #expect(result.count == 1)
         #expect(result[0].id == "reminder-2026-11-14")
         #expect(result[0].fireDate == day(14, hour: 8, minute: 30))
-        #expect(result[0].body == "Fern needs water")
+        #expect(result[0].body == "Check soil for Fern")
     }
 
     @Test func plantsDueTheSameDayShareOneNotification() {
         let result = plan([("Pothos", day(14)), ("Fern", day(14)), ("Monstera", day(15))], days: days())
         #expect(result.map(\.id) == ["reminder-2026-11-14", "reminder-2026-11-15"])
         #expect(result[0].plantNames == ["Fern", "Pothos"])   // alphabetical
-        #expect(result[0].body == "Fern and Pothos need water")
+        #expect(result[0].body == "Check soil for Fern and Pothos")
     }
 
     @Test func offDayRollsToTheNextDayThatIsOn() {
@@ -46,7 +46,7 @@ struct ReminderPlannerTests {
         // Fern due Wed (off) rolls to Thu, where Pothos is already due → one notification.
         let result = plan([("Fern", day(18)), ("Pothos", day(19))], days: days(off: [4]))
         #expect(result.count == 1)
-        #expect(result[0].body == "Fern and Pothos need water")
+        #expect(result[0].body == "Check soil for Fern and Pothos")
     }
 
     @Test func everyDayOffSchedulesNothing() {
@@ -65,9 +65,9 @@ struct ReminderPlannerTests {
     }
 
     @Test func bodyWording() {
-        #expect(ReminderPlanner.body(for: ["Fern"]) == "Fern needs water")
-        #expect(ReminderPlanner.body(for: ["Fern", "Pothos"]) == "Fern and Pothos need water")
-        #expect(ReminderPlanner.body(for: ["Fern", "Pothos", "Monstera", "ZZ plant"]) == "Fern and 3 others need water")
+        #expect(ReminderPlanner.body(for: ["Fern"]) == "Check soil for Fern")
+        #expect(ReminderPlanner.body(for: ["Fern", "Pothos"]) == "Check soil for Fern and Pothos")
+        #expect(ReminderPlanner.body(for: ["Fern", "Pothos", "Monstera", "ZZ plant"]) == "Check soil for Fern and 3 others")
     }
 
     @Test func remindersAreInTimeOrder() {

@@ -5,6 +5,8 @@ struct HouseView: View {
     @Environment(PlantStore.self) private var store
     @Environment(WateringAnimator.self) private var animator
     @State private var showingAddPlant = false
+    @State private var showingAddRoom = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var postponing: Plant?
     @State private var path = NavigationPath()
     /// Demo shortcuts (-openPlant etc.) run on first appearance only; `.task` runs every time
@@ -18,9 +20,8 @@ struct HouseView: View {
                 needsWaterSection
                 if store.plants.isEmpty {
                     emptyState
-                } else {
-                    roomsSection
                 }
+                roomsSection
             }
             .navigationTitle("House")
             .navigationDestination(for: RoomFilter.self) { RoomView(filter: $0) }
@@ -38,6 +39,7 @@ struct HouseView: View {
                 .padding(20)
                 .accessibilityLabel("Add plant")
             }
+            .sheet(isPresented: $showingAddRoom) { RoomEditorView() }
             .sheet(isPresented: $showingAddPlant) { PlantFormView(mode: .add) }
             .sheet(item: $postponing) { PostponeSheet(plant: $0) }
             .task { applyDemoLaunch() }
@@ -76,7 +78,7 @@ struct HouseView: View {
                         .frame(width: 64, height: 64)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("All caught up").font(.body.weight(.semibold))
-                        Text("Nothing needs water today.")
+                        Text("No soil checks due today.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -99,7 +101,7 @@ struct HouseView: View {
                 }
             }
         } header: {
-            Text("Needs water · \(store.needsWater.count)")
+            Text("Check soil · \(store.needsWater.count)")
         } footer: {
             if !store.needsWater.isEmpty {
                 Label("Soil still damp? Swipe left on a plant to postpone it.", systemImage: "hand.draw")
@@ -116,24 +118,27 @@ struct HouseView: View {
 
     private var roomsSection: some View {
         let tiles = roomTiles
-        return Section("Rooms") {
-            // A plain (non-lazy) Grid: a LazyVGrid inside a List row can crash UIKit
-            // when the list updates (e.g. right after adding the first plant).
-            Grid(horizontalSpacing: 10, verticalSpacing: 10) {
-                ForEach(0..<(tiles.count + 1) / 2, id: \.self) { row in
+        let columns = dynamicTypeSize >= .xxxLarge ? 1 : 2
+        return Section {
+            Grid(horizontalSpacing: 12, verticalSpacing: 12) {
+                ForEach(0..<(tiles.count + columns - 1) / columns, id: \.self) { row in
                     GridRow {
-                        roomTile(tiles[row * 2])
-                        if row * 2 + 1 < tiles.count {
-                            roomTile(tiles[row * 2 + 1])
-                        } else {
-                            Color.clear.gridCellUnsizedAxes(.vertical)
+                        ForEach(0..<columns, id: \.self) { column in
+                            let index = row * columns + column
+                            if index < tiles.count { roomTile(tiles[index]) }
+                            else { Color.clear.gridCellUnsizedAxes(.vertical) }
                         }
                     }
                 }
             }
             .listRowInsets(EdgeInsets())
             .listRowBackground(Color.clear)
-        }
+            Button { showingAddRoom = true } label: {
+                Label("Add room", systemImage: "plus.circle").frame(minHeight: 32)
+            }
+            .foregroundStyle(Palette.forest)
+            .accessibilityIdentifier("house-add-room")
+        } header: { Text("Your rooms") }
     }
 
     private func roomTile(_ filter: RoomFilter) -> some View {
@@ -141,10 +146,15 @@ struct HouseView: View {
             RoomTile(title: store.title(for: filter),
                      plantCount: store.plants(in: filter).count,
                      dueCount: store.dueCount(in: filter),
-                     isNoRoom: filter == .noRoom)
+                     isNoRoom: filter == .noRoom, symbol: roomSymbol(filter))
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("room-tile-\(store.title(for: filter))")
+    }
+
+    private func roomSymbol(_ filter: RoomFilter) -> String {
+        if case .room(let id) = filter { return store.rooms.first { $0.id == id }?.symbol ?? "door.left.hand.open" }
+        return "tray"
     }
 
     private var emptyState: some View {
@@ -218,59 +228,33 @@ struct RoomTile: View {
     let plantCount: Int
     let dueCount: Int
     var isNoRoom = false
+    var symbol = "door.left.hand.open"
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .top) {
-                Text(title)
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(isNoRoom ? .secondary : .primary)
-                    .lineLimit(1)
-                Spacer(minLength: 4)
-                if dueCount > 0 {
-                    Text("\(dueCount)")
-                        .font(.caption2.bold())
-                        .foregroundStyle(.white)
-                        .frame(minWidth: 20, minHeight: 20)
-                        .background(.orange, in: Capsule())
-                }
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Image(systemName: symbol)
+                    .font(.system(size: 26, weight: .light))
+                    .foregroundStyle(isNoRoom ? .secondary : Palette.forest)
+                    .frame(width: 54, height: 54)
+                    .background(Palette.oakWash, in: RoundedRectangle(cornerRadius: 16))
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
             }
-            Text(plantCount == 1 ? "1 plant" : "\(plantCount) plants")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, minHeight: 70, alignment: .topLeading)
-        .background {
-            if isNoRoom {
-                RoundedRectangle(cornerRadius: 14).strokeBorder(.secondary.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [5]))
-            } else {
-                RoundedRectangle(cornerRadius: 14).fill(Color(.secondarySystemGroupedBackground))
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(.headline).foregroundStyle(.primary).fixedSize(horizontal: false, vertical: true)
+                Text(plantCount == 1 ? "1 plant" : "\(plantCount) plants").font(.subheadline).foregroundStyle(.secondary)
             }
+            Text(dueCount > 0 ? "\(dueCount) soil check\(dueCount == 1 ? "" : "s") due" : (plantCount == 0 ? "Room to grow" : "All caught up"))
+                .font(.caption.weight(.medium))
+                .foregroundStyle(dueCount > 0 ? Palette.forest : .secondary)
         }
-        .contentShape(Rectangle())
-    }
-}
-
-/// Plants in one Room (or No Room), soonest due first.
-struct RoomView: View {
-    @Environment(PlantStore.self) private var store
-    let filter: RoomFilter
-
-    var body: some View {
-        let plants = store.plants(in: filter)
-        List {
-            if plants.isEmpty {
-                ContentUnavailableView("No plants here", systemImage: "leaf")
-            } else {
-                Section("\(plants.count == 1 ? "1 plant" : "\(plants.count) plants") · by due date") {
-                    ForEach(plants) { plant in
-                        NavigationLink(value: PlantRoute(id: plant.id)) { PlantRow(plant: plant) }
-                    }
-                }
-            }
-        }
-        .navigationTitle(store.title(for: filter))
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
+        .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(Palette.oak.opacity(0.14)))
+        .contentShape(RoundedRectangle(cornerRadius: 20))
+        .accessibilityElement(children: .combine)
     }
 }
 

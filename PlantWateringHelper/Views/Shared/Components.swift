@@ -1,6 +1,19 @@
 import SwiftUI
 
 enum Palette {
+    static let forest = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.56, green: 0.72, blue: 0.58, alpha: 1)
+            : UIColor(red: 0.24, green: 0.40, blue: 0.29, alpha: 1)
+    })
+    /// Warm oak accents complement the green used for actions and care status.
+    static let oak = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.84, green: 0.65, blue: 0.44, alpha: 1)
+            : UIColor(red: 0.55, green: 0.34, blue: 0.17, alpha: 1)
+    })
+    static let oakWash = oak.opacity(0.10)
+
     static let tints: [Color] = [
         Color(red: 0.81, green: 0.91, blue: 0.84),
         Color(red: 0.90, green: 0.88, blue: 0.78),

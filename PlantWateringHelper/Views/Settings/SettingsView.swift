@@ -17,7 +17,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Reminders")
                 } footer: {
-                    Text("One reminder a day at that day's time. Turn off days you can't water: plants due then become due the day before.")
+                    Text("A gentle nudge to check the soil at your chosen time. Off days adjust your care schedule. Water only when your plant needs it.")
                 }
 
                 if reminders.authorization == .denied {
@@ -73,6 +73,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .tint(Palette.forest)
             .task {
                 await reminders.refreshAuthorization()
                 await reminders.refreshPending()
@@ -82,95 +83,109 @@ struct SettingsView: View {
 }
 
 struct ReminderDayRow: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Binding var day: ReminderDay
+    @State private var editingTime = false
+    @State private var draftTime = Date.now
 
-    private var time: Binding<Date> {
-        Binding {
-            Calendar.current.date(bySettingHour: day.hour, minute: day.minute, second: 0, of: .now) ?? .now
-        } set: { newValue in
-            let parts = Calendar.current.dateComponents([.hour, .minute], from: newValue)
-            day.hour = parts.hour ?? 9
-            day.minute = parts.minute ?? 0
-        }
+    private var time: Date {
+        Calendar.current.date(bySettingHour: day.hour, minute: day.minute, second: 0, of: .now) ?? .now
     }
-
     var body: some View {
-        // Same views in every state (only opacity changes), so List never has to
-        // rebuild the row while it's updating — swapping views here crashed UIKit.
-        HStack {
-            Text(day.name).foregroundStyle(day.enabled ? .primary : .secondary)
-            Spacer()
-            DatePicker("", selection: time, displayedComponents: .hourAndMinute)
-                .labelsHidden()
-                .opacity(day.enabled ? 1 : 0)
-                .disabled(!day.enabled)
-                .accessibilityHidden(!day.enabled)
-                .overlay(alignment: .trailing) {
-                    Text("Off")
-                        .foregroundStyle(.secondary)
-                        .opacity(day.enabled ? 0 : 1)
-                        .accessibilityHidden(day.enabled)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(day.name).foregroundStyle(day.enabled ? .primary : .secondary)
+                    HStack { timeButton; Spacer(); enabledToggle }
                 }
-            Toggle(day.name, isOn: $day.enabled)
-                .labelsHidden()
-                .padding(.leading, 6)
+            } else {
+                HStack(spacing: 12) {
+                    Text(day.name).foregroundStyle(day.enabled ? .primary : .secondary)
+                    Spacer(minLength: 4)
+                    timeButton
+                    enabledToggle
+                }
+            }
+        }
+        .sheet(isPresented: $editingTime) {
+            NavigationStack {
+                Form {
+                    DatePicker("Reminder time", selection: $draftTime, displayedComponents: .hourAndMinute)
+                        .datePickerStyle(.wheel)
+                }
+                .navigationTitle(day.name)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { editingTime = false } }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Save") {
+                            let parts = Calendar.current.dateComponents([.hour, .minute], from: draftTime)
+                            var updated = day
+                            updated.hour = parts.hour ?? 9
+                            updated.minute = parts.minute ?? 0
+                            day = updated
+                            editingTime = false
+                        }
+                    }
+                }
+            }
+            .tint(Palette.forest)
         }
     }
+    private var timeButton: some View {
+        Button {
+                draftTime = time
+                editingTime = true
+            } label: {
+                Text(day.enabled ? time.formatted(date: .omitted, time: .shortened) : "Off")
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(day.enabled ? Palette.forest : .secondary)
+                    .frame(minHeight: 44)
+                    .padding(.horizontal, 4)
+            }
+            .buttonStyle(.plain)
+            .disabled(!day.enabled)
+            .accessibilityLabel("\(day.name) reminder time")
+            .accessibilityValue(day.enabled ? time.formatted(date: .omitted, time: .shortened) : "Off")
+    }
+    private var enabledToggle: some View {
+        Toggle(day.name, isOn: $day.enabled).labelsHidden().tint(Palette.forest)
+            .accessibilityLabel("\(day.name) reminders")
+    }
+
 }
 
-/// Room CRUD (SPEC §8): add, rename, delete. Deleting moves plants to No Room.
 struct RoomsView: View {
     @Environment(PlantStore.self) private var store
     @State private var adding = false
-    @State private var renaming: Room?
+    @State private var editing: Room?
     @State private var deleting: Room?
-    @State private var name = ""
 
     var body: some View {
         List {
             ForEach(store.sortedRooms) { room in
-                let count = store.plants(in: .room(room.id)).count
-                Button {
-                    name = room.name
-                    renaming = room
-                } label: {
-                    LabeledContent(room.name, value: count == 1 ? "1 plant" : "\(count) plants")
+                Button { editing = room } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: room.symbol).foregroundStyle(Palette.forest).frame(width: 28)
+                        LabeledContent(room.name, value: "\(store.plants(in: .room(room.id)).count) plants")
+                    }
                 }
                 .foregroundStyle(.primary)
-                .swipeActions {
-                    Button("Delete") { deleting = room }.tint(.red)
-                }
+                .swipeActions { Button("Delete", role: .destructive) { deleting = room } }
             }
         }
         .overlay {
             if store.rooms.isEmpty {
                 ContentUnavailableView("No rooms", systemImage: "door.left.hand.open",
-                                       description: Text("Rooms are optional. Add one to group your plants."))
+                                       description: Text("Add a space and give it a name of your own."))
             }
         }
         .navigationTitle("Rooms")
-        .toolbar {
-            Button { name = ""; adding = true } label: { Image(systemName: "plus") }
-        }
-        .alert("New room", isPresented: $adding) {
-            TextField("Room name", text: $name)
-            Button("Add") { store.addRoom(named: name) }
-            Button("Cancel", role: .cancel) {}
-        }
-        .alert("Rename room", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
-            TextField("Room name", text: $name)
-            Button("Save") { if let room = renaming { store.renameRoom(id: room.id, to: name) } }
-            Button("Cancel", role: .cancel) {}
-        }
-        .confirmationDialog("Delete \u{201C}\(deleting?.name ?? "")\u{201D}?",
-                            isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
-                            titleVisibility: .visible) {
-            Button("Delete Room", role: .destructive) {
-                if let room = deleting { store.deleteRoom(id: room.id) }
-            }
-        } message: {
-            let count = deleting.map { store.plants(in: .room($0.id)).count } ?? 0
-            Text(count == 1 ? "1 plant will move to No Room." : "\(count) plants will move to No Room.")
-        }
+        .toolbar { Button("Add room", systemImage: "plus") { adding = true } }
+        .sheet(isPresented: $adding) { RoomEditorView() }
+        .sheet(item: $editing) { RoomEditorView(room: $0) }
+        .confirmationDialog("Delete room?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible) {
+            Button("Delete Room", role: .destructive) { if let room = deleting { store.deleteRoom(id: room.id) } }
+        } message: { Text("Plants in this room will move to No Room.") }
     }
 }

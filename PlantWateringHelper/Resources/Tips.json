@@ -1,12 +1,72 @@
 [
-  {"id": 1, "title": "How to check if soil is dry", "summary": "The finger test, and when to trust it", "body": "Push a finger about two knuckles into the soil. If it feels dry at that depth, most houseplants are ready for water. If it's cool or damp, wait a day or two and check again — that's exactly what Postpone is for. Small pots dry faster than big ones, and terracotta dries faster than plastic.", "link": "https://extension.illinois.edu/houseplants/watering"},
-  {"id": 2, "title": "Signs of overwatering", "summary": "Yellow leaves, soggy soil, fungus gnats", "body": "Overwatering is the most common way houseplants die. Look for yellowing lower leaves, soil that stays wet for days, a sour smell, or tiny gnats around the pot. If you see these, lengthen the plant's watering interval and make sure the pot drains.", "link": "https://hort.extension.wisc.edu/articles/houseplant-care/"},
-  {"id": 3, "title": "Signs of underwatering", "summary": "Crispy edges, drooping, soil pulling away", "body": "Underwatered plants droop, get crispy brown leaf edges, and their soil can shrink away from the side of the pot. Water slowly until it runs out the bottom, and consider shortening the interval by a day or two.", "link": "https://extension.illinois.edu/blogs/ilriverhort/2018-01-28-how-water-houseplants"},
-  {"id": 4, "title": "What each Light Need means", "summary": "Low → Direct sun, and “Adaptable”", "body": "Low: a few feet from a window or in a north-facing room. Medium: near a bright window but out of direct rays. Bright indirect: right by a bright window with sheer or filtered light. Direct sun: several hours of sun hitting the leaves. Adaptable: no strong preference — just keep it somewhere consistent.", "link": "https://extension.illinois.edu/houseplants/lighting"},
-  {"id": 5, "title": "Adjusting your interval by season", "summary": "Plants drink less in winter", "body": "Most houseplants grow slowly in winter and need water less often. If you find yourself postponing the same plant again and again, that's a sign to raise its interval. In spring and summer you may need to shorten it again.", "link": "https://extension.umn.edu/news/winter-houseplant-tips"},
-  {"id": 6, "title": "Why drainage holes matter", "summary": "Root rot starts at the bottom", "body": "Without a drainage hole, extra water collects at the bottom of the pot and roots sit in it. Use pots with holes, or keep the plant in a plastic nursery pot inside a decorative one and empty any water that collects.", "link": "https://extension.missouri.edu/publications/g6510"},
-  {"id": 7, "title": "Top watering vs. bottom watering", "summary": "Two ways to soak the roots", "body": "Top watering: pour slowly over the soil until water drains out. Bottom watering: set the pot in a dish of water for 15–30 minutes and let the soil soak it up. Bottom watering keeps leaves dry and is handy for plants that dislike wet foliage.", "link": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide"},
-  {"id": 8, "title": "Repotting basics", "summary": "When roots run out of room", "body": "Roots circling the bottom or growing out of the drainage hole mean it's time to repot. Go up only one pot size (about 2 inches wider), use fresh potting mix, and expect the plant to need water a little less often for a few weeks.", "link": "https://extension.illinois.edu/blogs/good-growing/2018-03-19-tips-repotting-houseplants"},
-  {"id": 9, "title": "Humidity for tropical plants", "summary": "Ferns and calatheas like it humid", "body": "Many tropical plants prefer more humidity than a typical home has, especially in winter. Grouping plants together, using a pebble tray, or keeping them in a bathroom with a window can help. Misting helps only briefly.", "link": "https://extension.psu.edu/humidity-and-houseplants"},
-  {"id": 10, "title": "Picking a beginner-friendly plant", "summary": "Forgiving plants to start with", "body": "Pothos, snake plants, ZZ plants, and spider plants tolerate missed waterings and a range of light. They're a great way to build the habit before taking on fussier plants.", "link": "https://www.rhs.org.uk/plants/types/houseplants/houseplants-for-students"}
+  {
+    "id": 1,
+    "title": "Check the mix before watering",
+    "summary": "Different plants need different drying depths",
+    "body": "Use the Field Guide for your plant’s drying preference. Check below the surface and compare the pot’s weight with its weight after watering. A dry surface alone can hide wet mix below. Cacti and many succulents need much more drying than moisture-loving tropical plants. If it is still too moist, postpone the check.",
+    "link": "https://www.extension.umd.edu/resource/overwatered-indoor-plants"
+  },
+  {
+    "id": 2,
+    "title": "When the mix stays too wet",
+    "summary": "Look for a pattern, not one symptom",
+    "body": "Yellowing and wilting can occur with either dry or damaged, waterlogged roots. Check moisture, drainage and recent changes before adding water. If the mix stays wet unusually long, empty the outer pot, check drainage and inspect accessible roots if symptoms continue. Do not add fertilizer as a first response.",
+    "link": "https://www.extension.umd.edu/resource/overwatered-indoor-plants"
+  },
+  {
+    "id": 3,
+    "title": "When the plant is too dry",
+    "summary": "Confirm dryness before watering",
+    "body": "A light pot and dry mix can support a suspicion of drought; drooping alone cannot. When water is needed, wet the root zone thoroughly and allow excess to drain. If water runs past shrunken mix, rewet slowly and check that the root ball absorbed it. Record what you observed.",
+    "link": "https://extension.missouri.edu/publications/g6510"
+  },
+  {
+    "id": 4,
+    "title": "What each Light Need means",
+    "summary": "Use the plant’s response and the actual window",
+    "body": "Low light means reduced light, not a windowless room. Medium is a useful middle range. Bright indirect light is strong light without prolonged intense rays on the leaves; direct sun reaches the leaves. Adaptable means a tolerated range, not no light requirement. Window direction, season and obstructions all matter.",
+    "link": "https://extension.illinois.edu/houseplants/lighting"
+  },
+  {
+    "id": 5,
+    "title": "Adjusting checks by season",
+    "summary": "Watch drying speed as conditions change",
+    "body": "Lower light and slower growth often mean longer between waterings. Warm rooms or grow lights can change that pattern. If checks repeatedly find damp mix, lengthen the check interval. If the plant dries too far before the next reminder, shorten it. Use the plant and mix rather than a fixed seasonal rule.",
+    "link": "https://www.extension.umd.edu/resource/overwatered-indoor-plants"
+  },
+  {
+    "id": 6,
+    "title": "Why drainage matters",
+    "summary": "Keep roots out of standing water",
+    "body": "Use a pot with drainage holes. A nursery pot can sit inside a decorative cover, but remove collected water after watering. Check for blocked holes and do not let the base stand in water. Fast-draining mix and suitable light also affect how long roots remain wet.",
+    "link": "https://extension.missouri.edu/publications/g6510"
+  },
+  {
+    "id": 7,
+    "title": "Top or bottom watering",
+    "summary": "Thoroughly moisten, then drain",
+    "body": "Top-water slowly over the mix until excess drains. For bottom watering, stand a draining pot in water and remove it once the mix has taken up moisture, then let it drain. Absorption time varies; avoid leaving the pot soaking indefinitely. Occasional top watering can help flush accumulated salts.",
+    "link": "https://extension.missouri.edu/publications/g6510"
+  },
+  {
+    "id": 8,
+    "title": "Repotting basics",
+    "summary": "Assess roots, drainage and growth together",
+    "body": "A root at a drainage hole alone does not require a bigger pot. Consider a crowded root ball, poor growth or mix that has broken down. Use suitable fresh mix and, when upsizing is needed, a pot only a little larger. Recheck moisture after repotting rather than assuming the old interval still fits.",
+    "link": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide"
+  },
+  {
+    "id": 9,
+    "title": "Humidity for tropical plants",
+    "summary": "Measure first; misting gives only a brief change",
+    "body": "A humidity gauge helps you understand the room. A humidifier can provide a steadier increase for moisture-loving plants; keep equipment clean. Grouping plants may help locally. Misting raises humidity only briefly. Keep drainage and airflow suitable, and remember that humid air does not replace watering the roots.",
+    "link": "https://yardandgarden.extension.iastate.edu/faq/how-can-i-raise-relative-humidity-indoors-my-houseplants"
+  },
+  {
+    "id": 10,
+    "title": "Pick a plant for your space",
+    "summary": "Match light and care habits first",
+    "body": "Check the Field Guide before choosing. Pothos, snake plants and ZZ plants can be forgiving options, but each still needs suitable light and drainage. Snake plants and ZZ plants need more drying between waterings than many leafy tropical plants. Choose a plant whose needs fit your room and checking routine.",
+    "link": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide"
+  }
 ]

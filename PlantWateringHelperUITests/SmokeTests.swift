@@ -9,7 +9,7 @@ final class SmokeTests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-skipSignIn"]
+        app.launchArguments = ["-skipSignIn", "-resetShelfPreferences", "-resetLearningPreferences"]
         app.launch()
     }
 
@@ -161,8 +161,8 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(name.waitForExistence(timeout: 3))
         name.tap()
         name.typeText("Peace lily")
-        app.textFields["Species (optional)"].tap()
-        app.textFields["Species (optional)"].typeText("Spathiphyllum")
+        app.textFields["Plant type (optional)"].tap()
+        app.textFields["Plant type (optional)"].typeText("Spathiphyllum")
         app.buttons["Save"].tap()
         XCTAssertTrue(app.buttons["Add plant"].waitForExistence(timeout: 3))
         assertStillRunning("adding a plant")
@@ -174,11 +174,16 @@ final class SmokeTests: XCTestCase {
         let rooms = element("settings-rooms")   // below the fold on taller layouts
         for _ in 0..<5 where !(rooms.exists && rooms.isHittable) { app.swipeUp() }
         rooms.tap()
-        app.navigationBars.buttons.element(boundBy: 1).tap()   // +
-        let field = app.textFields["Room name"]
+        app.buttons["Add room"].tap()
+        let preset = element("room-kind-other")
+        for _ in 0..<4 where !preset.isHittable { app.swipeUp() }
+        preset.tap()
+        let field = app.textFields["room-nickname"]
         XCTAssertTrue(field.waitForExistence(timeout: 3))
+        field.tap()
         field.typeText("Garage")
-        app.alerts.buttons["Add"].tap()
+        element("save-room").tap()
+        XCTAssertTrue(app.staticTexts["Garage"].waitForExistence(timeout: 3))
 
         let office = app.staticTexts["Office"].firstMatch
         XCTAssertTrue(office.waitForExistence(timeout: 3))
@@ -232,13 +237,14 @@ final class SmokeTests: XCTestCase {
         let done = app.buttons["Done"]
         XCTAssertTrue(done.waitForExistence(timeout: 3))
         app.images.firstMatch.pinch(withScale: 2.5, velocity: 2)
+        element("guide-fit-image").tap()
         app.images.firstMatch.doubleTap()
         done.tap()
 
-        // A lesson without text yet shows "coming soon"
+        // The Watering lesson has readable content.
         app.swipeUp()
         button(containing: "Watering").tap()
-        XCTAssertTrue(element("lesson-coming-soon").waitForExistence(timeout: 3))
+        XCTAssertTrue(element("guide-lesson-body").waitForExistence(timeout: 3))
         assertStillRunning("field guide")
     }
 
@@ -291,6 +297,150 @@ final class SmokeTests: XCTestCase {
         link.tap()
         XCTAssertTrue(element("anatomy-marker-fenestrations").waitForExistence(timeout: 3))
         assertStillRunning("plant detail → field guide")
+    }
+
+    func testDecorativeIconDoesNotOpenAnUnrelatedGuide() {
+        tab("House")
+        element("room-tile-Living Room").tap()
+        app.staticTexts["Fern"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Fern"].waitForExistence(timeout: 3))
+        let guide = element("plant-field-guide-link")
+        XCTAssertTrue(guide.exists, "Every plant should retain access to the Field Guide")
+        guide.tap()
+        XCTAssertTrue(element("guide-needs-plant-type").waitForExistence(timeout: 3),
+                      "An unmatched Fern should ask for its type, not choose an icon’s guide")
+        app.buttons["Set plant type"].tap()
+        XCTAssertTrue(app.navigationBars["Edit Plant"].waitForExistence(timeout: 3))
+    }
+
+    func testDailyLessonCanBeMarkedReadAndRevisited() {
+        tab("Learn")
+        let read = element("learn-mark-read")
+        for _ in 0..<6 where !read.isHittable { app.swipeUp() }
+        XCTAssertTrue(read.exists)
+        read.tap()
+        XCTAssertTrue(app.staticTexts["Read for today"].waitForExistence(timeout: 3))
+        tab("House")
+        tab("Learn")
+        XCTAssertTrue(app.staticTexts["Read for today"].exists)
+    }
+
+    func testPestStudiesAreReachableFromLearn() {
+        tab("Learn")
+        let entry = element("pest-guide-entry")
+        for _ in 0..<7 where !entry.isHittable { app.swipeUp() }
+        entry.tap()
+        let study = element("pest-study-mealybugs")
+        XCTAssertTrue(study.waitForExistence(timeout: 3))
+        study.tap()
+        XCTAssertTrue(app.staticTexts["What to check"].waitForExistence(timeout: 3))
+    }
+
+    func testPlantNameLimitKeepsFormOpenWithoutTruncation() {
+        tab("House")
+        app.buttons["Add plant"].tap()
+        let name = app.textFields["Name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 3))
+        name.tap()
+        let longName = String(repeating: "a", count: 41)
+        name.typeText(longName)
+        XCTAssertEqual(name.value as? String, longName)
+        XCTAssertFalse(app.buttons["Save"].isEnabled)
+        XCTAssertTrue(app.staticTexts["Name must be 40 characters or fewer."].exists)
+        app.buttons["Cancel"].tap()
+    }
+
+    func testRoomShelvesOpenPlantsAndOfferAList() {
+        tab("House")
+        element("room-tile-Living Room").tap()
+        XCTAssertTrue(element("room-shelves").waitForExistence(timeout: 3))
+        app.staticTexts["Monstera"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Monstera"].waitForExistence(timeout: 3))
+        app.navigationBars.buttons.firstMatch.tap()
+        app.segmentedControls.buttons["List"].tap()
+        XCTAssertTrue(element("room-plant-list").waitForExistence(timeout: 3))
+        app.segmentedControls.buttons["Shelves"].tap()
+        XCTAssertTrue(element("room-shelves").waitForExistence(timeout: 3))
+        element("arrange-shelves").tap()
+        XCTAssertTrue(app.navigationBars["Arrange shelves"].waitForExistence(timeout: 3))
+        app.buttons["Done"].tap()
+        assertStillRunning("room shelves and arrange")
+    }
+
+    func testAddingFromRoomPreselectsThatRoom() {
+        tab("House")
+        element("room-tile-Living Room").tap()
+        element("room-add-plant").tap()
+        let name = app.textFields["Name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 3))
+        name.tap()
+        name.typeText("Shelf seedling")
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.navigationBars["Living Room"].waitForExistence(timeout: 3))
+        app.segmentedControls.buttons["List"].tap()
+        let plant = app.staticTexts["Shelf seedling"].firstMatch
+        for _ in 0..<4 where !plant.isHittable { app.swipeUp() }
+        XCTAssertTrue(plant.exists, "New plant should belong to the room it was added from")
+    }
+
+    func testSpeciesPickerCanKeepADecorativeIcon() {
+        tab("House")
+        app.buttons["Add plant"].tap()
+        let name = app.textFields["Name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 3))
+        name.tap()
+        name.typeText("Snake plant")
+        let choose = element("choose-plant-species")
+        for _ in 0..<4 where !choose.isHittable { app.swipeUp() }
+        choose.tap()
+        let matchIcon = app.switches["match-species-icon"]
+        XCTAssertTrue(matchIcon.waitForExistence(timeout: 3))
+        if matchIcon.value as? String == "1" { matchIcon.tap() }
+        let search = app.searchFields.firstMatch
+        search.tap()
+        search.typeText("Monstera")
+        element("select-species-monstera").tap()
+        XCTAssertEqual(app.textFields["Plant type (optional)"].value as? String, "Monstera")
+        let preview = element("plant-icon-preview")
+        for _ in 0..<4 where !preview.isHittable { app.swipeDown() }
+        XCTAssertEqual(preview.label, "Icon: Snake plant", "Turning matching off should preserve decorative artwork")
+        app.buttons["Cancel"].tap()
+    }
+
+    func testIconPickerCanExplicitlySetSpecies() {
+        tab("House")
+        app.buttons["Add plant"].tap()
+        let seeAll = button(containing: "See all")
+        XCTAssertTrue(seeAll.waitForExistence(timeout: 3))
+        seeAll.tap()
+        let monstera = app.buttons["Monstera"].firstMatch
+        for _ in 0..<4 where !monstera.isHittable { app.swipeUp() }
+        monstera.tap()
+        let species = app.textFields["Plant type (optional)"]
+        for _ in 0..<4 where !species.isHittable { app.swipeUp() }
+        XCTAssertEqual(species.value as? String, "Monstera")
+        app.buttons["Cancel"].tap()
+    }
+
+    func testArrangeShowsShelfGroupsAndSavesMovesAcrossShelves() {
+        tab("House")
+        element("room-tile-Living Room").tap()
+        element("arrange-shelves").tap()
+        XCTAssertTrue(element("arrange-shelf-preview").waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["Shelf 1"].exists)
+        let later = app.buttons["Move Fern later"]
+        XCTAssertTrue(later.waitForExistence(timeout: 3))
+        for _ in 0..<3 {
+            for _ in 0..<3 where !later.isHittable { app.swipeUp() }
+            later.tap()
+        }
+        app.buttons["Done"].tap()
+        element("arrange-shelves").tap()
+        XCTAssertTrue(app.staticTexts["Shelf 2"].waitForExistence(timeout: 3))
+        let fern = app.staticTexts["Fern"].firstMatch
+        for _ in 0..<3 where !fern.isHittable { app.swipeUp() }
+        XCTAssertGreaterThan(fern.frame.minY, app.staticTexts["Shelf 2"].frame.minY)
+        app.buttons["Cancel"].tap()
     }
 
     /// Seeded random tapping across House, Calendar and Settings (Learn is skipped because

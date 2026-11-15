@@ -179,7 +179,7 @@ struct HealthChips: View {
 
     var body: some View {
         PartChips(parts: health.conditions.map(\.marker), selectedPartID: $selectedID,
-                  title: "Signs on this plate", hint: "Shows what this sign looks like and what to check",
+                  title: "Signs to explore", hint: "Shows what this sign looks like and what to check",
                   identifierPrefix: "health-chip-")
     }
 }

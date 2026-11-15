@@ -8,6 +8,28 @@ struct Tip: Identifiable, Decodable, Hashable {
     let body: String
     let link: URL?
 
+    var illustrationName: String? {
+        switch id {
+        case 1, 2, 3, 5: "care_water"
+        case 4, 10: "care_light"
+        case 6, 7: "care_drainage"
+        case 8: "care_repotting"
+        default: nil
+        }
+    }
+
+    var practice: String {
+        switch id {
+        case 1, 2, 3: "Compare the mix below the surface with the pot’s weight. Note what you find before deciding to water."
+        case 4: "Watch the light at your plant’s leaves at two different times today. Does direct sunlight reach them?"
+        case 5: "Look at your last few soil checks. Is this pot drying sooner or later than the reminder?"
+        case 6, 7: "Check the decorative cover after watering. Is collected water touching the nursery pot?"
+        case 8: "Before choosing a larger pot, consider growth, root crowding and the condition of the mix together."
+        case 9: "Check the humidity near your plant, away from a direct humidifier stream, if you have a gauge."
+        default: "Choose a spot first, then compare its actual light with a plant’s Field Guide entry."
+        }
+    }
+
     static func loadBundled() -> [Tip] {
         guard let url = Bundle.main.url(forResource: "Tips", withExtension: "json"),
               let data = try? Data(contentsOf: url),

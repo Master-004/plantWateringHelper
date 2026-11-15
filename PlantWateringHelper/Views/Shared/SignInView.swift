@@ -30,7 +30,7 @@ struct SignInView: View {
                 Text("Plant Watering\nHelper")
                     .font(.largeTitle.bold())
                     .multilineTextAlignment(.center)
-                Text("Know when every plant needs water — on your schedule.")
+                Text("Build a plant care routine — check the soil before watering.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

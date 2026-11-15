@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Hotspots placed by visual inspection of each plate on 2026-11-14 (pilot 4) and 2026-11-14 (remaining 20). x/y are 0...1 of the full image (top-left origin). badgeX/badgeY (optional) place the numbered badge in nearby empty space with a leader line to x/y. Every part is reviewStatus 'draft' and every species verified=false pending botanical review and source references. Leader lines added 2026-11-14: every label on a small or narrow structure has its badge on clear background beside the part.",
+  "note": "Hotspots placed by visual inspection of each plate on 2026-11-14 (pilot 4) and 2026-11-14 (remaining 20). x/y are 0...1 of the full image (top-left origin). badgeX/badgeY (optional) place the numbered badge in nearby empty space with a leader line to x/y. Every part is reviewStatus 'draft' and every species verified=false pending botanical verification of artwork and label placement. Text source review recorded separately. Leader lines added 2026-11-14: every label on a small or narrow structure has its badge on clear background beside the part.",
   "anatomy": {
     "monstera": {
       "verified": false,
@@ -122,7 +122,7 @@
         {
           "id": "node",
           "label": "Node",
-          "explanation": "The point on the stem where a leaf and an aerial root grow. Cuttings root from nodes.",
+          "explanation": "The point on the stem where a leaf attaches and a bud can develop. Aerial roots may grow here, and cuttings need a node to produce a new vine.",
           "x": 0.51,
           "y": 0.785,
           "badgeX": 0.436,
@@ -213,7 +213,7 @@
         {
           "id": "petal",
           "label": "Petal",
-          "explanation": "One of the five soft, velvety petals that form the flower.",
+          "explanation": "A lobe of the flower’s corolla. Single flowers usually have five lobes; double cultivars have extra petals.",
           "x": 0.73,
           "y": 0.2,
           "reviewStatus": "draft"
@@ -573,7 +573,7 @@
           "explanation": "A thick, fleshy leaf that stores water, with a pale blue-green, powdery-looking surface.",
           "x": 0.2,
           "y": 0.75,
-          "observationTip": "Handle leaves gently: the powdery coating rubs off and doesn't grow back on that leaf.",
+          "observationTip": "Avoid rubbing the powdery coating: handling can leave lasting marks on the leaf.",
           "reviewStatus": "draft"
         },
         {
@@ -789,7 +789,7 @@
           "explanation": "A thick, glossy, oval leaf that stores water.",
           "x": 0.84,
           "y": 0.8,
-          "observationTip": "Plump, firm leaves are well hydrated. Wrinkling can mean the plant is dry.",
+          "observationTip": "Shriveling can occur when the plant is too dry, or when damaged roots cannot take up water. Check the potting mix before adding water.",
           "reviewStatus": "draft"
         },
         {
@@ -805,7 +805,7 @@
         {
           "id": "node",
           "label": "Node",
-          "explanation": "A ring on the stem where leaves are attached.",
+          "explanation": "The place on the stem where a pair of leaves attaches and buds can develop into branches.",
           "x": 0.8,
           "y": 0.51,
           "badgeX": 0.695,
@@ -916,7 +916,7 @@
           "y": 0.385,
           "badgeX": 0.678,
           "badgeY": 0.346,
-          "observationTip": "Don't confuse the spike with a root: spikes grow upward and end in buds; roots are silvery-green.",
+          "observationTip": "Look for nodes and developing buds on a spike. New roots usually have smooth, rounded growing tips; direction alone is not a reliable distinction.",
           "reviewStatus": "draft"
         },
         {
@@ -935,7 +935,7 @@
           "y": 0.88,
           "badgeX": 0.55,
           "badgeY": 0.88,
-          "observationTip": "Silvery roots usually mean the plant is ready for water; green roots mean it was watered recently.",
+          "observationTip": "Silvery aerial roots can be healthy and dry even while the potting mix is still moist. Check the bark or moss and roots inside the pot before watering.",
           "reviewStatus": "draft"
         }
       ]
@@ -964,7 +964,7 @@
         {
           "id": "stem",
           "label": "Stem",
-          "explanation": "One of the slender green stems; parlor palms often grow as a cluster of stems.",
+          "explanation": "Each parlor palm has a single slender trunk. Several seedlings are often planted together to make a fuller pot.",
           "x": 0.68,
           "y": 0.75,
           "badgeX": 0.581,
@@ -1142,7 +1142,7 @@
           "explanation": "Each 'pearl' is a round, water-storing leaf, not a berry or a bead.",
           "x": 0.69,
           "y": 0.44,
-          "observationTip": "Plump, round pearls are well hydrated; shriveled or flat pearls can mean the plant is dry.",
+          "observationTip": "Shriveling can occur when the plant is too dry, or when damaged roots cannot take up water. Check the potting mix before adding water.",
           "reviewStatus": "draft"
         },
         {
@@ -1168,7 +1168,7 @@
         {
           "id": "flower-head",
           "label": "Flower head",
-          "explanation": "A small cluster of white flowers with colorful stamens.",
+          "explanation": "A flower head made up of many small white flowers.",
           "x": 0.72,
           "y": 0.7,
           "badgeX": 0.668,
@@ -1229,5 +1229,9 @@
         }
       ]
     }
+  },
+  "textReview": {
+    "date": "2026-11-14",
+    "scope": "Editorial source check of label text. Illustration identity and hotspot placement still require botanical verification."
   }
 }

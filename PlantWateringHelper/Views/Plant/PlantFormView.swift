@@ -24,10 +24,12 @@ struct PlantFormView: View {
     @State private var iconChosen: Bool
     @State private var tint: Int
     @State private var showingAllIcons = DemoLaunch.has("-showIcons")
+    @State private var showingSpeciesPicker = false
+    @State private var matchTypeToIcon = true
+    @State private var pickerMatchesIcon = false
     @State private var hasLastWatered = true
     @State private var lastWatered = Date.now
     @State private var showingNewRoom = false
-    @State private var newRoomName = ""
     /// The photo shown in the form; `photoChange` is what Save will do with it.
     @State private var photo: UIImage?
     @State private var photoChange: PlantStore.PhotoChange = .keep
@@ -35,7 +37,7 @@ struct PlantFormView: View {
     @State private var showingLibrary = false
     @State private var showingCamera = false
 
-    init(mode: Mode) {
+    init(mode: Mode, initialRoomID: UUID? = nil) {
         self.mode = mode
         if case .edit(let p) = mode {
             _name = State(initialValue: p.name)
@@ -47,10 +49,14 @@ struct PlantFormView: View {
             _icon = State(initialValue: p.icon)
             _iconChosen = State(initialValue: p.icon != nil)
             _tint = State(initialValue: p.tint)
+            let existingType = FieldGuide.shared.species(matchingName: p.species ?? "")
+            let iconType = FieldGuide.shared.species(for: p.icon)
+            let isUnspecified = FormValidation.trimmed(p.species ?? "").isEmpty
+            _matchTypeToIcon = State(initialValue: isUnspecified || (existingType != nil && existingType?.id == iconType?.id))
         } else {
             _name = State(initialValue: "")
             _species = State(initialValue: "")
-            _roomID = State(initialValue: nil)
+            _roomID = State(initialValue: initialRoomID)
             _lightNeed = State(initialValue: nil)
             _interval = State(initialValue: 7)
             _notes = State(initialValue: "")
@@ -61,136 +67,252 @@ struct PlantFormView: View {
     }
 
     private var isAdd: Bool { if case .add = mode { true } else { false } }
-    private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var trimmedName: String { FormValidation.trimmed(name) }
+    private var validationError: String? { FormValidation.plant(name: name, species: species, notes: notes) }
+    private var matchedSpecies: GuideSpecies? { FieldGuide.shared.species(matchingName: species) }
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    VStack(spacing: 10) {
-                        // Both stay in the view tree (only opacity changes) so the Form row never
-                        // swaps view types mid-update — see the List crash notes in CareCalendarView.
-                        ZStack {
-                            Button { showingAllIcons = true } label: {
-                                PlantIconView(icon: icon, tint: tint, size: 96)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(icon.map { "Icon: \($0.label)" } ?? "Pick an icon")
-                            .accessibilityHint("Shows all icons")
-                            .opacity(photo == nil ? 1 : 0)
-                            .allowsHitTesting(photo == nil)
-                            .accessibilityHidden(photo != nil)
+            presentedEditor
+        }
+    }
 
-                            PlantPhotoView(image: photo ?? UIImage(), size: 96)
-                                .opacity(photo == nil ? 0 : 1)
-                                .accessibilityHidden(photo == nil)
-                        }
-                        .frame(width: 96, height: 96)
-                        photoButtons
-                    }
-                    .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
-                }
+    // Keep section bodies and presentation modifiers in separate expressions. This gives
+    // SwiftUI's type checker a small, concrete result at each boundary.
+    private var formContent: some View {
+        Form {
+            photoSection
+            nameSection
+            iconSection
+            speciesSection
+            careSection
+            notesSection
+        }
+    }
 
-                Section {
-                    iconStrip
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                } header: {
-                    HStack {
-                        Text("Icon")
-                        Spacer()
-                        Button { showingAllIcons = true } label: {
-                            HStack(spacing: 2) {
-                                Text("See all \(PlantIcon.allCases.count)")
-                                Image(systemName: "chevron.right").imageScale(.small)
-                            }
-                            .font(.subheadline.weight(.semibold))
-                            .textCase(nil)
-                        }
-                    }
-                } footer: {
-                    Text(photo == nil
-                         ? "Swipe for more, or tap See all."
-                         : "Your photo is shown instead of the icon. The icon is used if you remove the photo.")
-                }
-
-                Section {
-                    TextField("Name", text: $name)
-                        .onChange(of: name) { guessIcon() }
-                    TextField("Species (optional)", text: $species)
-                        .onChange(of: species) { guessIcon() }
-                }
-
-                Section("Care") {
-                    Picker("Room", selection: $roomID) {
-                        Text("No room").tag(UUID?.none)
-                        ForEach(store.sortedRooms) { room in
-                            Text(room.name).tag(Optional(room.id))
-                        }
-                    }
-                    Button("New room…") { showingNewRoom = true }
-                    Picker("Light need", selection: $lightNeed) {
-                        Text("Not set").tag(LightNeed?.none)
-                        ForEach(LightNeed.allCases) { need in
-                            Text(need.label).tag(Optional(need))
-                        }
-                    }
-                    Stepper("Water every \(interval) day\(interval == 1 ? "" : "s")", value: $interval, in: 1...60)
-                    if isAdd {
-                        Toggle("I've watered it before", isOn: $hasLastWatered)
-                        if hasLastWatered {
-                            DatePicker("Last watered", selection: $lastWatered, in: ...Date.now, displayedComponents: .date)
-                        }
-                    }
-                }
-
-                Section("Notes") {
-                    TextField("Notes (optional)", text: $notes, axis: .vertical)
-                        .lineLimit(3...6)
-                }
-            }
+    private var editor: some View {
+        formContent
+            .safeAreaInset(edge: .bottom) { validationBanner }
             .navigationTitle(isAdd ? "New Plant" : "Edit Plant")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save)
-                        .fontWeight(.bold)
-                        .disabled(trimmedName.isEmpty)
-                }
-            }
+            .toolbar { formToolbar }
+    }
+
+    private var photoEditor: some View {
+        editor
             .photosPicker(isPresented: $showingLibrary, selection: $libraryItem, matching: .images)
-            .onChange(of: libraryItem) { _, item in
-                guard let item else { return }
-                Task {
-                    if let data = try? await item.loadTransferable(type: Data.self),
-                       let image = UIImage(data: data) {
-                        setPhoto(image)
-                    }
-                    libraryItem = nil
-                }
-            }
+            .onChange(of: libraryItem) { _, item in loadLibraryPhoto(item) }
             .fullScreenCover(isPresented: $showingCamera) {
                 CameraPicker { image in setPhoto(image) }
                     .ignoresSafeArea()
             }
-            .onAppear {
-                if case .edit(let plant) = mode, case .keep = photoChange {
-                    photo = store.photos[plant.id]
+            .onAppear(perform: loadExistingPhoto)
+    }
+
+    private var presentedEditor: some View {
+        photoEditor
+            .sheet(isPresented: $showingAllIcons) { iconPicker }
+            .sheet(isPresented: $showingSpeciesPicker) { speciesPicker }
+            .sheet(isPresented: $showingNewRoom) {
+                RoomEditorView { room in roomID = room.id }
+            }
+    }
+
+    private var photoSection: some View {
+        Section {
+            VStack(spacing: 10) {
+                photoPreview
+                photoButtons
+            }
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
+        }
+    }
+
+    private var photoPreview: some View {
+        // Keep both views present for stable Form row identity while photos change.
+        ZStack {
+            Button { showingAllIcons = true } label: {
+                PlantIconView(icon: icon, tint: tint, size: 96)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(iconAccessibilityLabel))
+            .accessibilityHint("Shows all icons")
+            .accessibilityIdentifier("plant-icon-preview")
+            .opacity(photo == nil ? 1 : 0)
+            .allowsHitTesting(photo == nil)
+            .accessibilityHidden(photo != nil)
+
+            PlantPhotoView(image: photo ?? UIImage(), size: 96)
+                .opacity(photo == nil ? 0 : 1)
+                .accessibilityHidden(photo == nil)
+        }
+        .frame(width: 96, height: 96)
+    }
+
+    private var iconAccessibilityLabel: String {
+        icon.map { "Icon: \($0.label)" } ?? "Pick an icon"
+    }
+
+    private var iconSection: some View {
+        Section {
+            iconStrip
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+        } header: {
+            HStack {
+                Text("Plant type & icon")
+                Spacer()
+                Button { showingAllIcons = true } label: {
+                    HStack(spacing: 2) {
+                        Text("See all \(PlantIcon.allCases.count)")
+                        Image(systemName: "chevron.right").imageScale(.small)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .textCase(nil)
                 }
             }
-            .sheet(isPresented: $showingAllIcons) {
-                IconGridSheet(selection: $icon, tint: tint) { iconChosen = true }
-            }
-            .alert("New room", isPresented: $showingNewRoom) {
-                TextField("Room name", text: $newRoomName)
-                Button("Add") {
-                    if let room = store.addRoom(named: newRoomName) { roomID = room.id }
-                    newRoomName = ""
+        } footer: {
+            Text(photo == nil
+                 ? "Choose an icon to set its plant type. Use a different type below for decorative artwork."
+                 : "Your photo appears in lists and plant details. Shelves always use the icon.")
+        }
+    }
+
+    private var nameSection: some View {
+        Section {
+            TextField("Name", text: $name)
+                .onChange(of: name) { guessIcon() }
+        }
+    }
+
+    private var speciesSection: some View {
+        Section {
+            Button {
+                pickerMatchesIcon = icon == nil && matchTypeToIcon
+                showingSpeciesPicker = true
+            } label: {
+                HStack {
+                    Label(matchTypeToIcon && icon != nil ? "Use a different type" : "Choose plant type", systemImage: "magnifyingglass")
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.caption.weight(.semibold))
                 }
-                Button("Cancel", role: .cancel) { newRoomName = "" }
             }
+            .accessibilityIdentifier("choose-plant-species")
+            TextField("Plant type (optional)", text: plantTypeText)
+                .autocorrectionDisabled()
+            Toggle("Match icon and plant type", isOn: $matchTypeToIcon)
+                .onChange(of: matchTypeToIcon) { _, linked in
+                    if linked, let icon { selectIcon(icon) }
+                }
+                .accessibilityIdentifier("match-plant-type-icon")
+        } header: {
+            Text("Plant type")
+        } footer: {
+            Label(speciesGuideMessage, systemImage: speciesGuideSymbol)
+        }
+    }
+
+    private var plantTypeText: Binding<String> {
+        Binding(get: { matchedSpecies?.displayName ?? species }, set: { value in
+            species = value
+            iconChosen = true
+            if matchTypeToIcon, let chosen = FieldGuide.shared.species(matchingName: value) {
+                selectSpecies(chosen, matchingIcon: true)
+            } else {
+                matchTypeToIcon = false
+            }
+        })
+    }
+
+    private var speciesGuideMessage: String {
+        matchedSpecies.map { "Guide matched: \($0.displayName)" }
+            ?? "Choose a plant type by its everyday name, or enter your own."
+    }
+
+    private var speciesGuideSymbol: String {
+        matchedSpecies == nil ? "info.circle" : "checkmark.circle"
+    }
+
+    private var careSection: some View {
+        Section("Care") {
+            Picker("Room", selection: $roomID) {
+                Text("No room").tag(UUID?.none)
+                ForEach(store.sortedRooms) { room in
+                    Text(room.name).tag(Optional(room.id))
+                }
+            }
+            Button("New room…") { showingNewRoom = true }
+            Picker("Light need", selection: $lightNeed) {
+                Text("Not set").tag(LightNeed?.none)
+                ForEach(LightNeed.allCases) { need in
+                    Text(need.label).tag(Optional(need))
+                }
+            }
+            Stepper("Check soil every \(interval) day\(interval == 1 ? "" : "s")", value: $interval, in: 1...60)
+            Text("A reminder to check, not an instruction to water. If the mix is still moist for this plant, postpone the check.")
+                .font(.caption).foregroundStyle(.secondary)
+            if isAdd {
+                Toggle("I've watered it before", isOn: $hasLastWatered)
+                if hasLastWatered {
+                    DatePicker("Last watered", selection: $lastWatered, in: ...Date.now, displayedComponents: .date)
+                }
+            }
+        }
+    }
+
+    private var notesSection: some View {
+        Section("Notes") {
+            TextField("Notes (optional)", text: $notes, axis: .vertical)
+                .lineLimit(3...6)
+        }
+    }
+
+    @ViewBuilder
+    private var validationBanner: some View {
+        if let validationError, !trimmedName.isEmpty {
+            Text(validationError).font(.footnote).foregroundStyle(.red)
+                .padding().frame(maxWidth: .infinity).background(.regularMaterial)
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var formToolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+        ToolbarItem(placement: .confirmationAction) {
+            Button("Save", action: save)
+                .fontWeight(.bold)
+                .disabled(validationError != nil)
+        }
+    }
+
+    private var iconPicker: some View {
+        IconGridSheet(selection: $icon, tint: tint, matchesType: matchTypeToIcon) { selectedIcon in
+            selectIcon(selectedIcon)
+        }
+    }
+
+    private var speciesPicker: some View {
+        SpeciesPickerSheet(selectedID: matchedSpecies?.id, matchIcon: $pickerMatchesIcon) { chosen in
+            matchTypeToIcon = pickerMatchesIcon
+            selectSpecies(chosen, matchingIcon: pickerMatchesIcon)
+        }
+    }
+
+    private func loadLibraryPhoto(_ item: PhotosPickerItem?) {
+        guard let item else { return }
+        Task {
+            if let data = try? await item.loadTransferable(type: Data.self),
+               let image = UIImage(data: data) {
+                setPhoto(image)
+            }
+            libraryItem = nil
+        }
+    }
+
+    private func loadExistingPhoto() {
+        if case .edit(let plant) = mode, case .keep = photoChange {
+            photo = store.photos[plant.id]
         }
     }
 
@@ -243,7 +365,7 @@ struct PlantFormView: View {
                 HStack(spacing: 10) {   // not lazy: 24 small items, and stable inside a Form row
                     ForEach(PlantIcon.allCases) { option in
                         Button {
-                            withAnimation(.snappy) { icon = option; iconChosen = true }
+                            withAnimation(.snappy) { selectIcon(option) }
                         } label: {
                             PlantIconView(icon: option, tint: tint, size: 56)
                                 .overlay {
@@ -276,19 +398,37 @@ struct PlantFormView: View {
         }
     }
 
-    /// Pre-select an icon from the name/species until the user picks one themselves.
+    /// Name guesses apply only until the user makes an explicit type/artwork choice.
     private func guessIcon() {
-        guard !iconChosen else { return }
-        let guess = PlantIcon.guess(from: name) ?? PlantIcon.guess(from: species)
-        if guess != icon { withAnimation(.snappy) { icon = guess } }
+        guard !iconChosen, let guess = PlantIcon.guess(from: name) else { return }
+        icon = guess
+        if matchTypeToIcon, let chosen = FieldGuide.shared.species(for: guess) {
+            species = chosen.scientificName
+        }
+    }
+
+    private func selectIcon(_ selected: PlantIcon) {
+        icon = selected
+        iconChosen = true
+        if matchTypeToIcon, let chosen = FieldGuide.shared.species(for: selected) {
+            species = chosen.scientificName
+        }
+    }
+
+    private func selectSpecies(_ chosen: GuideSpecies, matchingIcon: Bool) {
+        species = chosen.scientificName
+        if matchingIcon { icon = chosen.plantIcon }
+        // Either choice is intentional: don't let the name guess override it afterward.
+        iconChosen = true
     }
 
     private func save() {
-        let speciesValue = species.trimmingCharacters(in: .whitespaces)
+        guard validationError == nil else { return }
+        let speciesValue = FormValidation.trimmed(species)
         let notesValue = notes.trimmingCharacters(in: .whitespacesAndNewlines)
         switch mode {
         case .add:
-            let plant = Plant(id: UUID(), roomID: roomID, name: String(trimmedName.prefix(40)),
+            let plant = Plant(id: UUID(), roomID: roomID, name: trimmedName,
                               species: speciesValue.isEmpty ? nil : speciesValue,
                               lightNeed: lightNeed, wateringIntervalDays: interval,
                               notes: notesValue.isEmpty ? nil : notesValue,
@@ -296,7 +436,7 @@ struct PlantFormView: View {
             let newPhoto: UIImage? = if case .set(let image) = photoChange { image } else { nil }
             store.addPlant(plant, lastWatered: hasLastWatered ? lastWatered : nil, photo: newPhoto)
         case .edit(var plant):
-            plant.name = String(trimmedName.prefix(40))
+            plant.name = trimmedName
             plant.species = speciesValue.isEmpty ? nil : speciesValue
             plant.roomID = roomID
             plant.lightNeed = lightNeed
@@ -314,46 +454,58 @@ struct IconGridSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Binding var selection: PlantIcon?
     let tint: Int
-    var onPick: () -> Void = {}
+    let matchesType: Bool
+    var onPick: (PlantIcon) -> Void = { _ in }
 
     private let columns = [GridItem(.adaptive(minimum: 84), spacing: 12)]
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                LazyVGrid(columns: columns, spacing: 16) {
-                    ForEach(PlantIcon.allCases) { option in
-                        Button {
-                            selection = option
-                            onPick()
-                            dismiss()
-                        } label: {
-                            VStack(spacing: 6) {
-                                PlantIconView(icon: option, tint: tint, size: 72)
-                                    .overlay {
-                                        Circle().strokeBorder(Color.accentColor, lineWidth: selection == option ? 3 : 0)
-                                    }
-                                    .overlay(alignment: .bottomTrailing) {
-                                        if selection == option {
-                                            Image(systemName: "checkmark.circle.fill")
-                                                .font(.title3)
-                                                .foregroundStyle(.white, Color.accentColor)
-                                        }
-                                    }
-                                Text(option.label)
-                                    .font(.caption)
-                                    .foregroundStyle(.primary)
-                                    .lineLimit(2)
-                                    .multilineTextAlignment(.center)
-                            }
-                            .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(option.label)
-                        .accessibilityAddTraits(selection == option ? .isSelected : [])
-                    }
+            VStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(matchesType ? "Choose your plant type" : "Choose decorative artwork")
+                        .font(.headline)
+                    Text(matchesType
+                         ? "Choosing an icon also sets its plant type and guide."
+                         : "Your plant type stays the same. This changes only the icon.")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
                 .padding()
+                ScrollView {
+                    LazyVGrid(columns: columns, spacing: 16) {
+                        ForEach(PlantIcon.allCases) { option in
+                            Button {
+                                selection = option
+                                onPick(option)
+                                dismiss()
+                            } label: {
+                                VStack(spacing: 6) {
+                                    PlantIconView(icon: option, tint: tint, size: 72)
+                                        .overlay {
+                                            Circle().strokeBorder(Color.accentColor, lineWidth: selection == option ? 3 : 0)
+                                        }
+                                        .overlay(alignment: .bottomTrailing) {
+                                            if selection == option {
+                                                Image(systemName: "checkmark.circle.fill")
+                                                    .font(.title3)
+                                                    .foregroundStyle(.white, Color.accentColor)
+                                            }
+                                        }
+                                    Text(option.label)
+                                        .font(.caption)
+                                        .foregroundStyle(.primary)
+                                        .lineLimit(2)
+                                        .multilineTextAlignment(.center)
+                                }
+                                .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(option.label)
+                            .accessibilityAddTraits(selection == option ? .isSelected : [])
+                        }
+                    }
+                    .padding()
+                }
             }
             .navigationTitle("Choose an icon")
             .navigationBarTitleDisplayMode(.inline)
@@ -361,6 +513,6 @@ struct IconGridSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
     }
 }

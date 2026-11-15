@@ -101,6 +101,8 @@ enum PlantIcon: String, CaseIterable, Identifiable, Codable {
 struct Room: Identifiable, Hashable, Codable {
     let id: UUID
     var name: String
+    /// Stable visual category, independent of the display name; tolerate future values.
+    var kind: String? = nil
 }
 
 struct Plant: Identifiable, Hashable, Codable {

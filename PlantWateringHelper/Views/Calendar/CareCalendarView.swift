@@ -42,12 +42,17 @@ struct CareCalendarView: View {
                 Section {
                     HStack {
                         Text(monthStart.formatted(.dateTime.month(.wide).year())).font(.headline)
+                        Button("Today") {
+                            monthOffset = 0
+                            selectedDay = cal.startOfDay(for: store.today)
+                        }
+                        .font(.caption.weight(.semibold))
+                        .frame(minWidth: 44, minHeight: 44)
                         Spacer()
-                        Button { monthOffset -= 1 } label: { Image(systemName: "chevron.left") }
+                        Button { monthOffset -= 1 } label: { Image(systemName: "chevron.left").frame(minWidth: 44, minHeight: 44) }
                             .accessibilityLabel("Previous month")
-                        Button { monthOffset += 1 } label: { Image(systemName: "chevron.right") }
+                        Button { monthOffset += 1 } label: { Image(systemName: "chevron.right").frame(minWidth: 44, minHeight: 44) }
                             .accessibilityLabel("Next month")
-                            .padding(.leading, 16)
                     }
                     .buttonStyle(.borderless)
 
@@ -76,59 +81,80 @@ struct CareCalendarView: View {
                     }
                 }
 
-                Section(selectedDay.shortDay) {
-                    let watered = store.plantsWatered(on: selectedDay)
-                    let projected = store.plantsProjected(on: selectedDay)
-                    if watered.isEmpty && projected.isEmpty {
-                        Text("Nothing on this day").foregroundStyle(.secondary)
+                Section {
+                    HStack(spacing: 16) {
+                        Label { Text("Watered") } icon: { Circle().fill(Palette.forest).frame(width: 6, height: 6) }
+                        Label { Text("Soil check") } icon: { Circle().strokeBorder(Palette.oak, lineWidth: 1.5).frame(width: 6, height: 6) }
                     }
-                    ForEach(watered) { plant in
-                        NavigationLink(value: PlantRoute(id: plant.id)) {
-                            Label { Text(plant.name) } icon: { Image(systemName: "drop.fill") }
-                        }
-                    }
-                    ForEach(projected) { plant in
-                        NavigationLink(value: PlantRoute(id: plant.id)) {
-                            Label { Text("\(plant.name) (projected)") } icon: { Image(systemName: "drop") }
-                        }
-                    }
+                    .font(.caption).foregroundStyle(.secondary)
                 }
+                .listRowBackground(Color.clear)
 
                 Section {
-                    Label("Watered", systemImage: "circle.fill")
-                    Label("Projected due date — changes when you water or postpone", systemImage: "circle")
-                    Label("Off Day — plants due then move to the day before", systemImage: "square.fill")
-                        .foregroundStyle(.secondary)
+                    let projected = store.plantsProjected(on: selectedDay)
+                    if projected.isEmpty {
+                        Text(cal.startOfDay(for: selectedDay) > cal.date(byAdding: .day, value: 30, to: store.today)! ? "Beyond the 30-day projection window" : "No projected soil checks")
+                            .foregroundStyle(.secondary)
+                    }
+                    ForEach(projected) { plant in agendaRow(plant, status: "Soil check") }
+                } header: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(selectedDay.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
+                        Text("Soil checks").font(.caption)
+                    }
+                } footer: {
+                    Text(store.isOffDay(selectedDay) ? "An off day in your routine. Checks and reminders adjust around your enabled days." : "Projected checks change when you water or postpone. Check the mix before watering.")
                 }
-                .font(.caption)
+                Section("Watered") {
+                    let watered = store.plantsWatered(on: selectedDay)
+                    if watered.isEmpty { Text("No watering logged").foregroundStyle(.secondary) }
+                    ForEach(watered) { plant in agendaRow(plant, status: "Logged") }
+                }
+
             }
             .navigationTitle("Calendar")
+            .tint(Palette.forest)
             .navigationDestination(for: PlantRoute.self) { PlantDetailView(plantID: $0.id) }
             .fieldGuideDestinations()
+        }
+    }
+
+    private func agendaRow(_ plant: Plant, status: String) -> some View {
+        NavigationLink(value: PlantRoute(id: plant.id)) {
+            HStack(spacing: 12) {
+                PlantThumb(plant: plant, size: 40)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(plant.name).font(.body.weight(.semibold))
+                    if let room = store.room(for: plant) { Text(room.name).font(.caption).foregroundStyle(.secondary) }
+                }
+                Spacer()
+                Text(status).font(.caption).foregroundStyle(.secondary)
+            }
+            .padding(.vertical, 4)
         }
     }
 
     private func dayCell(_ day: Date) -> some View {
         let isToday = cal.isDate(day, inSameDayAs: store.today)
         let isSelected = cal.isDate(day, inSameDayAs: selectedDay)
-        let wateredCount = min(store.plantsWatered(on: day).count, 3)
-        let projectedCount = min(store.plantsProjected(on: day).count, 3)
+        let wateredCount = store.plantsWatered(on: day).count
+        let projectedCount = store.plantsProjected(on: day).count
 
         return VStack(spacing: 3) {
             Text("\(cal.component(.day, from: day))")
                 .font(.callout.weight(isToday || isSelected ? .bold : .regular))
-                .foregroundStyle(isToday ? Color.white : (isSelected ? Color.accentColor : Color.primary))
+                .foregroundStyle(isSelected ? Color.white : Color.primary)
                 .frame(width: 28, height: 28)
                 .background {
-                    if isToday { Circle().fill(Color.accentColor) }
-                    else if isSelected { Circle().strokeBorder(Color.accentColor, lineWidth: 1.5) }
+                    if isSelected { Circle().fill(Palette.forest) }
+                    else if isToday { Circle().strokeBorder(Palette.forest, lineWidth: 1.5) }
                 }
             HStack(spacing: 2) {
-                ForEach(0..<wateredCount, id: \.self) { _ in
-                    Circle().fill(Color.accentColor).frame(width: 5, height: 5)
+                ForEach(0..<min(wateredCount, 3), id: \.self) { _ in
+                    Circle().fill(Palette.forest).frame(width: 5, height: 5)
                 }
-                ForEach(0..<projectedCount, id: \.self) { _ in
-                    Circle().strokeBorder(Color.accentColor, lineWidth: 1).frame(width: 5, height: 5)
+                ForEach(0..<min(projectedCount, 3), id: \.self) { _ in
+                    Circle().strokeBorder(Palette.oak, lineWidth: 1).frame(width: 5, height: 5)
                 }
             }
             .frame(height: 5)
@@ -144,7 +170,7 @@ struct CareCalendarView: View {
         .onTapGesture { selectedDay = day }
         // VoiceOver (and UI tests) can find and select each day.
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(day.formatted(.dateTime.weekday(.wide).month(.wide).day()))
+        .accessibilityLabel((isToday ? "Today, " : "") + day.formatted(.dateTime.weekday(.wide).month(.wide).day()))
         .accessibilityValue(dayAccessibilityValue(watered: wateredCount, projected: projectedCount, offDay: store.isOffDay(day)))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier("calendar-day-\(cal.component(.day, from: day))")
@@ -153,7 +179,7 @@ struct CareCalendarView: View {
     private func dayAccessibilityValue(watered: Int, projected: Int, offDay: Bool) -> String {
         var parts: [String] = []
         if watered > 0 { parts.append("\(watered) watered") }
-        if projected > 0 { parts.append("\(projected) due") }
+        if projected > 0 { parts.append("\(projected) soil checks") }
         if offDay { parts.append("Off Day") }
         return parts.joined(separator: ", ")
     }

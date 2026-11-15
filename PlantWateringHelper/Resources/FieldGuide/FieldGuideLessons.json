@@ -1,629 +1,1253 @@
 {
-  "version": 1,
-  "note": "Lesson copy is supplied separately (content package). Leave body null until vetted; the app shows 'coming soon'. See docs/FIELD_GUIDE_CONTENT.md.",
+  "version": 2,
+  "note": "Light and Water lessons source-checked 2026-11-14. The annotated study plate is the identification lesson; no separate Identify essay is required. Health is provided by the health cards. Advice is conditional on growing conditions, not a fixed watering schedule. Source review is editorial and does not certify artwork or hotspot placement.",
   "lessons": {
     "monstera": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Monstera",
+            "url": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Give Monstera a bright spot with filtered daylight. A sheer curtain can soften strong sun; a dark corner usually slows growth. Variegated forms often need more light than green ones.\n\nWatch new growth rather than expecting old leaves to change. Larger, divided leaves develop as the plant matures, with suitable light and support. Introduce a sunnier position gradually to avoid scorched foliage.",
+        "sources": [
+          {
+            "title": "NC State Extension: Monstera",
+            "url": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Let the upper part of the potting mix dry before watering again; the whole root ball need not become bone dry. Check below the surface and compare the pot's weight with how it felt after watering.\n\nWhen ready, wet the mix evenly and let excess water escape. A heavy, damp pot is a reason to postpone, even if the reminder is due. Wilting with wet soil calls for a root and drainage check, not another drink.",
+        "sources": [
+          {
+            "title": "NC State Extension: Monstera",
+            "url": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Monstera",
+            "url": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/"
+          }
+        ]
       }
     ],
     "snake-plant": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Snake Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Snake Plant tolerates a range of indoor light, but tolerance of a dim room does not mean it grows best there. Bright indirect light is a useful starting point. Some direct sun can work after gradual acclimation.\n\nIn low light, expect slower growth and slower drying. Keep the light and watering decisions connected rather than giving a shaded plant the same routine as one beside a sunny window.",
+        "sources": [
+          {
+            "title": "NC State Extension: Snake Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Allow the potting mix to dry throughout before watering. A dry surface alone can hide moisture lower in a deep pot, so check deeper or compare the pot's weight.\n\nWater the mix, let it drain, and empty the outer pot. Cooler conditions and slower growth usually lengthen the wait. A soft leaf base with damp mix needs investigation; yellow edges and horizontal bands can be normal markings.",
+        "sources": [
+          {
+            "title": "NC State Extension: Snake Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Snake Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/"
+          }
+        ]
       }
     ],
     "pothos": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Pothos",
+            "url": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Bright indirect daylight suits Pothos well. It can persist in lower light, but growth may slow and variegated leaves may become greener. Very strong direct sun can damage foliage that grew in shade.\n\nGive trailing growth access to light rather than leaving the whole vine in a dark recess. Change the position gradually, then watch the next leaves and spacing between nodes to judge the response.",
+        "sources": [
+          {
+            "title": "NC State Extension: Pothos",
+            "url": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Let the potting mix dry between thorough waterings. Check beneath the surface before deciding; a hanging pot can stay damp inside even when the top looks dry.\n\nWet the mix evenly, allow drainage, and tip out collected water. Limp leaves alone do not tell you whether the plant is thirsty: roots in wet mix can also fail to take up water. Use the reminder to check, then water or postpone.",
+        "sources": [
+          {
+            "title": "NC State Extension: Pothos",
+            "url": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Pothos",
+            "url": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/"
+          }
+        ]
       }
     ],
     "echeveria": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Echeveria",
+            "url": "https://plants.ces.ncsu.edu/plants/echeveria/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Echeverias need a bright, sunny position. A sunny windowsill can support a compact rosette; a dark shelf is likely to produce increasingly stretched growth. Introduce direct sun gradually when moving a plant from a shaded shop or room.\n\nSpecies and hybrids differ in leaf colour and form. Look at new growth for a more compact habit; a stretched stem will not shrink back when the lighting improves.",
+        "sources": [
+          {
+            "title": "NC State Extension: Echeveria",
+            "url": "https://plants.ces.ncsu.edu/plants/echeveria/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Let the mix dry thoroughly between waterings, using a pot with drainage and a gritty succulent mix. Water the soil rather than leaving water pooled in the rosette, then allow the pot to drain.\n\nDo not keep adding small sips to already damp soil. During slow growth, check less often and water only when the mix is ready. Dry old lower leaves can be normal; soft, translucent leaves warrant checking moisture and roots.",
+        "sources": [
+          {
+            "title": "NC State Extension: Echeveria",
+            "url": "https://plants.ces.ncsu.edu/plants/echeveria/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Echeveria",
+            "url": "https://plants.ces.ncsu.edu/plants/echeveria/"
+          }
+        ]
       }
     ],
     "spider-plant": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Spider Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "A Spider Plant does well in medium to bright indirect light. Strong direct sun can scorch its arching leaves. It can tolerate dimmer conditions, but tolerance is different from vigorous growth.\n\nKeep the main plant and its runners where they receive useful daylight. Leaf colour varies by cultivar; compare new growth with its normal green-and-cream pattern rather than treating the pale stripe as a light-related problem.",
+        "sources": [
+          {
+            "title": "NC State Extension: Spider Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Aim for lightly moist, freely draining mix, allowing the surface to begin drying before the next watering. Spider Plants can tolerate a dry spell, but repeated severe drying is not the goal.\n\nWater evenly and drain well. Brown tips can involve salts, fluoride, moisture stress or physical damage, so do not automatically water more. If water quality is a concern, consider rainwater or distilled water; ordinary filters do not remove every dissolved mineral.",
+        "sources": [
+          {
+            "title": "NC State Extension: Spider Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Spider Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/"
+          }
+        ]
       }
     ],
     "heartleaf-philodendron": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Heartleaf Philodendron",
+            "url": "https://plants.ces.ncsu.edu/plants/philodendron-hederaceum/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Medium to bright indirect light is a good home for Heartleaf Philodendron. It tolerates lower light, though growth can become sparse. Avoid suddenly moving shade-grown leaves into hot direct sun.\n\nA climbing or trailing habit is normal. Check the spacing and size of new leaves to assess the position, and give the vine access to light instead of assuming that every hanging stem is a sign of poor health.",
+        "sources": [
+          {
+            "title": "NC State Extension: Heartleaf Philodendron",
+            "url": "https://plants.ces.ncsu.edu/plants/philodendron-hederaceum/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Keep the root zone lightly moist, while letting the surface begin to dry between waterings. Use an airy mix and drainage holes so moisture does not become persistent saturation.\n\nCheck the mix before watering, especially in a dim room or during slow growth. Let excess water drain away. If leaves wilt while the pot is still wet, investigate the roots and drainage rather than treating the wilt as proof of thirst.",
+        "sources": [
+          {
+            "title": "NC State Extension: Heartleaf Philodendron",
+            "url": "https://plants.ces.ncsu.edu/plants/philodendron-hederaceum/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Heartleaf Philodendron",
+            "url": "https://plants.ces.ncsu.edu/plants/philodendron-hederaceum/"
+          }
+        ]
       }
     ],
     "peace-lily": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Peace Lily",
+            "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Peace Lilies suit indirect light, with protection from strong direct sun. A brighter filtered position can be helpful when a plant grows leaves but seldom produces its showy spathes. Deep shade is tolerated better than by many houseplants, but it is not darkness.\n\nKeep foliage away from cold glass and hot rays. The white spathe naturally changes colour as it ages; that change alone does not call for a brighter location.",
+        "sources": [
+          {
+            "title": "NC State Extension: Peace Lily",
+            "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Keep the mix lightly moist rather than soggy, allowing the surface to start drying between waterings. Avoid repeatedly waiting for a dramatic wilt. Check moisture first: wet-root problems can also make the leaves droop.\n\nWhen the mix is ready, water thoroughly and drain. If the plant remains wilted in a damp pot, check drainage and root condition. Salt buildup can contribute to brown tips; adding water more often is not a reliable cure.",
+        "sources": [
+          {
+            "title": "NC State Extension: Peace Lily",
+            "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Peace Lily",
+            "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/"
+          }
+        ]
       }
     ],
     "zz-plant": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: ZZ Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Bright indirect light supports ZZ Plant better than a very dark corner. It can tolerate low light and grow slowly there. Protect it from sudden exposure to strong direct sun, which can scorch the leaflets.\n\nJudge changes over time: ZZ is naturally slow-growing. Keeping an apparently unchanged plant on a frequent watering routine will not make up for limited light.",
+        "sources": [
+          {
+            "title": "NC State Extension: ZZ Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Let the potting mix dry throughout before watering again. ZZ stores water in its fleshy underground rhizomes and leaves, so damp soil is a reason to wait even when a reminder arrives.\n\nWater evenly, drain well, and avoid leaving the pot standing in water. Check deeper in the pot rather than relying on surface dryness. Firm old brown scars or papery sheaths can be normal; soft, wet damage at the base is more concerning.",
+        "sources": [
+          {
+            "title": "NC State Extension: ZZ Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: ZZ Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+          }
+        ]
       }
     ],
     "rubber-plant": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Rubber Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/ficus-elastica/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Rubber Plant generally does well in bright indirect light, protected from intense afternoon sun. Variegated forms need enough light to support their less-green leaves. A dim position may keep the plant alive without supporting much growth.\n\nChoose a stable spot away from cold drafts. When changing the light, make the transition gradually and assess new growth rather than moving the pot repeatedly in response to an old blemish.",
+        "sources": [
+          {
+            "title": "NC State Extension: Rubber Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/ficus-elastica/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Check the mix below the surface and allow the upper layer to start drying before watering again. Keep moisture available to the roots without leaving the pot saturated.\n\nWater evenly and let the pot drain completely. During slower growth or darker conditions, drying often takes longer. Leaf drop can follow several stresses, including excess water or cold; do not shorten the interval solely because one leaf falls.",
+        "sources": [
+          {
+            "title": "NC State Extension: Rubber Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/ficus-elastica/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Rubber Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/ficus-elastica/"
+          }
+        ]
       }
     ],
     "fiddle-leaf-fig": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Fiddle Leaf Fig",
+            "url": "https://plants.ces.ncsu.edu/plants/ficus-lyrata/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Give Fiddle Leaf Fig a bright position with indirect or filtered light. Protect shade-grown leaves from sudden exposure to intense afternoon sun. Its large leaves need useful daylight; a distant decorative corner may be too dim.\n\nKeep it away from heating or cooling vents. New leaf growth is a better guide to the position than an existing brown patch, which will remain damaged after conditions improve.",
+        "sources": [
+          {
+            "title": "NC State Extension: Fiddle Leaf Fig",
+            "url": "https://plants.ces.ncsu.edu/plants/ficus-lyrata/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Use a well-drained mix and check below the surface before watering. Let the upper mix begin drying without routinely leaving the entire root ball parched.\n\nWater evenly, allow drainage, and remove water from the outer pot. Both too much and too little water can lead to leaf drop. Brown spots also have several possible explanations, so inspect moisture, roots and recent environmental changes before altering the routine.",
+        "sources": [
+          {
+            "title": "NC State Extension: Fiddle Leaf Fig",
+            "url": "https://plants.ces.ncsu.edu/plants/ficus-lyrata/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Fiddle Leaf Fig",
+            "url": "https://plants.ces.ncsu.edu/plants/ficus-lyrata/"
+          }
+        ]
       }
     ],
     "dracaena": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Dracaena",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "The corn-plant Dracaena shown here prefers moderate to bright filtered light. Strong direct sun can burn foliage, while very low light can lead to thinner, weaker growth.\n\nThe yellow-green stripe on this cultivar is normal. Watch for new damage outside its established pattern, and keep leaves away from hot sun or cold window glass. This entry covers Dracaena fragrans types, not every plant sold under the name Dracaena.",
+        "sources": [
+          {
+            "title": "NC State Extension: Dracaena",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Keep the mix lightly moist during active growth, letting the upper layer start to dry before watering again. Drainage holes matter: constant wetness is different from useful moisture.\n\nCheck before each watering and reduce frequency when drying slows. Brown tips may involve water quality or accumulated salts as well as dry air. If fluoride is a concern, distilled or suitable rainwater is more dependable than assuming an ordinary household filter removes it.",
+        "sources": [
+          {
+            "title": "NC State Extension: Dracaena",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Dracaena",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/"
+          }
+        ]
       }
     ],
     "money-tree": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Money Tree",
+            "url": "https://plants.ces.ncsu.edu/plants/pachira-aquatica/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Money Tree prefers indirect daylight, with protection from harsh direct sun that can scorch leaves. A bright filtered position is a useful starting point for an indoor pot.\n\nIts braided trunks are a grower's arrangement, not a sign of light needs or health. Keep the foliage where it can receive daylight, and introduce a brighter position gradually rather than moving directly into hot sun.",
+        "sources": [
+          {
+            "title": "NC State Extension: Money Tree",
+            "url": "https://plants.ces.ncsu.edu/plants/pachira-aquatica/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "In a container, Money Tree needs a moist but well-drained root zone, not standing water. Its association with wet habitats does not make a waterlogged indoor pot suitable.\n\nLet the upper mix start drying, check deeper in the pot, then water evenly and drain. If the pot still feels heavy and damp, postpone. Yellowing or drooping leaflets have several possible causes, so use the moisture check before deciding to add water.",
+        "sources": [
+          {
+            "title": "NC State Extension: Money Tree",
+            "url": "https://plants.ces.ncsu.edu/plants/pachira-aquatica/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Money Tree",
+            "url": "https://plants.ces.ncsu.edu/plants/pachira-aquatica/"
+          }
+        ]
       }
     ],
     "parlor-palm": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Parlor Palm",
+            "url": "https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Parlor Palm prefers bright indirect light and can tolerate lower light. A filtered window position is more useful than a dark corner, while strong direct sun can damage the delicate leaflets.\n\nThis is an understory palm, not a desert plant. Watch new fronds over time rather than expecting existing brown tips to become green. Several slender stems in one pot often belong to several palms planted together.",
+        "sources": [
+          {
+            "title": "NC State Extension: Parlor Palm",
+            "url": "https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Let the surface of the mix dry slightly between waterings while avoiding repeated, prolonged drying of the whole root ball. The goal is a lightly moist, well-aerated root zone.\n\nWater evenly and allow the pot to drain. Brown tips do not automatically mean thirst; check moisture, salt buildup and nearby drafts or heaters. An old lower frond can gradually yellow and brown as part of normal ageing.",
+        "sources": [
+          {
+            "title": "NC State Extension: Parlor Palm",
+            "url": "https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Parlor Palm",
+            "url": "https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/"
+          }
+        ]
       }
     ],
     "chinese-evergreen": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Chinese Evergreen",
+            "url": "https://plants.ces.ncsu.edu/plants/aglaonema/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Chinese Evergreen suits indirect light. Green and silver forms often tolerate relatively low light, but a brighter filtered position is a good starting point. Species and cultivars differ, so do not assume every colourful form has identical needs.\n\nAvoid cold windows and sudden strong sun. Compare foliage with its normal pattern: cream, silver, pink or red patches may be healthy cultivar colouring rather than a symptom.",
+        "sources": [
+          {
+            "title": "NC State Extension: Chinese Evergreen",
+            "url": "https://plants.ces.ncsu.edu/plants/aglaonema/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Keep the root zone lightly moist during growth, letting the upper layer begin drying before watering again. Do not leave the pot sitting in collected water.\n\nCheck the mix and pot weight instead of repeating a fixed number of days. Drying usually slows when light and growth decrease. Newly yellow leaves can result from wet roots, cold or other stresses; moisture and drainage checks are more useful than watering in response to colour alone.",
+        "sources": [
+          {
+            "title": "NC State Extension: Chinese Evergreen",
+            "url": "https://plants.ces.ncsu.edu/plants/aglaonema/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Chinese Evergreen",
+            "url": "https://plants.ces.ncsu.edu/plants/aglaonema/"
+          }
+        ]
       }
     ],
     "aloe-vera": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Aloe Vera",
+            "url": "https://plants.ces.ncsu.edu/plants/aloe-vera/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Aloe needs a bright position and can take direct sun when accustomed to it. A plant coming from a dim shop or shelf should be introduced to stronger sunlight gradually.\n\nChoose a spot that gives the whole rosette useful light. Leaf colour and firmness should be considered with watering and temperature too; a single change in colour is not enough to identify the cause of stress.",
+        "sources": [
+          {
+            "title": "NC State Extension: Aloe Vera",
+            "url": "https://plants.ces.ncsu.edu/plants/aloe-vera/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Allow the potting mix to dry completely between waterings. Check deeper in the pot; the surface may dry well before the root zone. Use succulent mix and a container with drainage holes.\n\nWhen ready, water the mix evenly and let it drain. Avoid leaving water collected in the rosette. During slower growth the wait may be longer. Thin or wrinkled leaves can also occur when damaged roots cannot take up water, so inspect the mix before adding more.",
+        "sources": [
+          {
+            "title": "NC State Extension: Aloe Vera",
+            "url": "https://plants.ces.ncsu.edu/plants/aloe-vera/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Aloe Vera",
+            "url": "https://plants.ces.ncsu.edu/plants/aloe-vera/"
+          }
+        ]
       }
     ],
     "jade-plant": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Jade Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Jade Plant needs a bright position, often with some direct sun after acclimation. Protect it from a sudden move into harsh afternoon light. A permanently dim shelf is unlikely to support a compact, sturdy shape.\n\nRed leaf edges can be a normal feature of some cultivars or light conditions. Judge that colour alongside firmness, growth and any new damage rather than treating every red margin as a problem.",
+        "sources": [
+          {
+            "title": "NC State Extension: Jade Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Let the potting mix dry before watering, then wet it evenly and allow excess water to drain. A well-drained succulent mix and drainage holes help keep the roots aerated.\n\nSlow growth means a longer wait between waterings. Wrinkling can accompany a dry root ball, but wet, damaged roots can also leave leaves short of water. Compare leaf texture with the moisture in the pot before changing the interval.",
+        "sources": [
+          {
+            "title": "NC State Extension: Jade Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Jade Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/"
+          }
+        ]
       }
     ],
     "golden-barrel-cactus": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "RHS: Golden Barrel Cactus",
+            "url": "https://www.rhs.org.uk/plants/6253/echinocactus-grusonii/details"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Golden Barrel Cactus needs a sunny position with strong light. Acclimate a plant gradually if it has been growing in shade, especially before exposure to hot window sun.\n\nThe ribs, woolly crown and golden spines are normal structures. Pale or scarred areas need context: an old firm scar is different from a newly damaged surface. Do not handle the spines to judge the lighting.",
+        "sources": [
+          {
+            "title": "RHS: Golden Barrel Cactus",
+            "url": "https://www.rhs.org.uk/plants/6253/echinocactus-grusonii/details"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Use a gritty, fast-draining mix in a pot with drainage holes. In active growth, let the mix dry before another watering and allow all excess water to escape.\n\nA cool, dormant plant needs little or no water; do not water automatically just because the calendar says it is due. Check the mix without touching the spines. Dark, soft or collapsing tissue warrants investigation, whereas dry, firm corking can be normal ageing.",
+        "sources": [
+          {
+            "title": "RHS: Golden Barrel Cactus",
+            "url": "https://www.rhs.org.uk/plants/6253/echinocactus-grusonii/details"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "RHS: Golden Barrel Cactus",
+            "url": "https://www.rhs.org.uk/plants/6253/echinocactus-grusonii/details"
+          }
+        ]
       }
     ],
     "bunny-ear-cactus": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Bunny Ear Cactus",
+            "url": "https://plants.ces.ncsu.edu/plants/opuntia-microdasys/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Bunny Ear Cactus needs strong light and can take direct sun when acclimated. Move a shade-grown plant toward a sunny position gradually rather than exposing it suddenly to intense heat and light.\n\nIts pads are stems, and their fuzzy-looking dots contain barbed glochids. Inspect visually instead of touching them. Weak, stretched new pads can prompt a review of the light, but existing stretched growth will not become compact again.",
+        "sources": [
+          {
+            "title": "NC State Extension: Bunny Ear Cactus",
+            "url": "https://plants.ces.ncsu.edu/plants/opuntia-microdasys/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Let the mix dry completely between waterings, using a fast-draining cactus mix and a pot with drainage holes. Water the mix and allow it to drain; avoid leaving the pot in a filled saucer.\n\nDuring a cool resting period, water very sparingly. Use a skewer or check pot weight while avoiding glochids. Shrunken pads do not prove thirst: if the mix is wet, investigate roots and drainage with protected handling instead of adding more water.",
+        "sources": [
+          {
+            "title": "NC State Extension: Bunny Ear Cactus",
+            "url": "https://plants.ces.ncsu.edu/plants/opuntia-microdasys/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Bunny Ear Cactus",
+            "url": "https://plants.ces.ncsu.edu/plants/opuntia-microdasys/"
+          }
+        ]
       }
     ],
     "string-of-pearls": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: String of Pearls",
+            "url": "https://plants.ces.ncsu.edu/plants/curio-rowleyanus/"
+          },
+          {
+            "title": "RHS: Growing String of Pearls",
+            "url": "https://www.rhs.org.uk/plants/string-of-beads/how-to-grow-string-of-beads"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "String of Pearls likes bright indirect light and can tolerate some gentle sun. Introduce stronger light gradually and protect it from intense midday rays. A high shelf is useful only if light reaches the foliage; height alone does not make a good growing spot.\n\nGive the top of the pot as well as the trailing strands access to light. Permanent thin windows on the pearls are normal leaf structures.",
+        "sources": [
+          {
+            "title": "NC State Extension: String of Pearls",
+            "url": "https://plants.ces.ncsu.edu/plants/curio-rowleyanus/"
+          },
+          {
+            "title": "RHS: Growing String of Pearls",
+            "url": "https://www.rhs.org.uk/plants/string-of-beads/how-to-grow-string-of-beads"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Let the mix dry between waterings, but do not deliberately leave a dry plant shrinking for a long period. Use a gritty succulent mix, drainage holes and a pot that is not excessively large.\n\nWater the soil, let excess water escape, and wait for the mix to dry again. Shrivelled pearls can involve dry conditions or damaged roots; soft, translucent pearls in damp mix call for a drainage and root check, not another drink.",
+        "sources": [
+          {
+            "title": "NC State Extension: String of Pearls",
+            "url": "https://plants.ces.ncsu.edu/plants/curio-rowleyanus/"
+          },
+          {
+            "title": "RHS: Growing String of Pearls",
+            "url": "https://www.rhs.org.uk/plants/string-of-beads/how-to-grow-string-of-beads"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: String of Pearls",
+            "url": "https://plants.ces.ncsu.edu/plants/curio-rowleyanus/"
+          },
+          {
+            "title": "RHS: Growing String of Pearls",
+            "url": "https://www.rhs.org.uk/plants/string-of-beads/how-to-grow-string-of-beads"
+          }
+        ]
       }
     ],
     "african-violet": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: African Violet",
+            "url": "https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "African Violet prefers bright, filtered light. Strong direct sun can damage its soft leaves, while a dim position may limit flowering. A bright window with suitable filtering or an appropriate grow light can provide a steadier position.\n\nCultivars vary in leaf patterns, flower form and size. Look at new growth and flowering over time, rather than moving the plant repeatedly in response to one old leaf or faded bloom.",
+        "sources": [
+          {
+            "title": "NC State Extension: African Violet",
+            "url": "https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Let the surface begin drying while keeping the root zone lightly moist. Use an airy mix and drainage holes. Water at the soil surface or from below, then remove the pot from the water and let it drain.\n\nKeep water from sitting in the crown and avoid cold splashes on leaves. A finished bloom is not a reason to water more. Check the mix, and reserve changes in the routine for evidence that it is drying too far or staying too wet.",
+        "sources": [
+          {
+            "title": "NC State Extension: African Violet",
+            "url": "https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: African Violet",
+            "url": "https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/"
+          }
+        ]
       }
     ],
     "anthurium": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Anthurium",
+            "url": "https://plants.ces.ncsu.edu/plants/anthurium-andraeanum/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "The flowering Anthurium shown here prefers bright indirect light. Strong direct sun can scorch its leaves; very low light may reduce flowering. Make a gradual transition when changing its position.\n\nThe coloured heart-shaped spathe is a modified leaf, while the small flowers sit on the spadix. An older spathe fading or drooping can be normal and does not by itself mean that the plant needs a different light level.",
+        "sources": [
+          {
+            "title": "NC State Extension: Anthurium",
+            "url": "https://plants.ces.ncsu.edu/plants/anthurium-andraeanum/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Check the upper inch of the mix and water when it has dried, while keeping the deeper root zone lightly moist and aerated. Use a freely draining mix rather than a dense pot that stays saturated.\n\nWater evenly and empty collected water. A fading older spathe is not a watering signal. If leaves yellow or wilt, inspect moisture, drainage and roots before deciding that the plant needs more water.",
+        "sources": [
+          {
+            "title": "NC State Extension: Anthurium",
+            "url": "https://plants.ces.ncsu.edu/plants/anthurium-andraeanum/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Anthurium",
+            "url": "https://plants.ces.ncsu.edu/plants/anthurium-andraeanum/"
+          }
+        ]
       }
     ],
     "calathea": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Calathea",
+            "url": "https://plants.ces.ncsu.edu/plants/goeppertia/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "The Goeppertia plants commonly sold as Calathea suit indirect, moderate light. Protect their patterned leaves from strong direct sun and abrupt changes in position. This guide covers a group of plants, so individual types can differ.\n\nLeaves rising or folding toward evening can be normal movement rather than wilting. Compare their position at the same time of day, and judge new damage separately from the plant's permanent colour pattern.",
+        "sources": [
+          {
+            "title": "NC State Extension: Calathea",
+            "url": "https://plants.ces.ncsu.edu/plants/goeppertia/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Keep the mix evenly, lightly moist, without leaving the roots in soggy conditions. Check when the surface starts to dry rather than waiting for the entire pot to become bone dry.\n\nWater evenly and drain well. If water quality is contributing to leaf damage, distilled or suitable rainwater can help; an ordinary filter may leave dissolved salts behind. Brown edges have several possible causes, so review moisture, air conditions and water quality together.",
+        "sources": [
+          {
+            "title": "NC State Extension: Calathea",
+            "url": "https://plants.ces.ncsu.edu/plants/goeppertia/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Calathea",
+            "url": "https://plants.ces.ncsu.edu/plants/goeppertia/"
+          }
+        ]
       }
     ],
     "moth-orchid": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Moth Orchid",
+            "url": "https://plants.ces.ncsu.edu/plants/phalaenopsis/"
+          },
+          {
+            "title": "American Orchid Society: Phalaenopsis care",
+            "url": "https://www.aos.org/orchid-care/care-sheets/phalaenopsis-culture-sheet"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Moth Orchid needs bright, indirect light rather than the strong sun many desert succulents enjoy. Gentle morning light or a filtered bright window is a useful starting point. Protect leaves from hot direct rays.\n\nThese notes are for Phalaenopsis, not all orchids. Keep the plant where its leaves receive useful light, and change conditions gradually. An old flower fading is not, by itself, evidence of inadequate light.",
+        "sources": [
+          {
+            "title": "NC State Extension: Moth Orchid",
+            "url": "https://plants.ces.ncsu.edu/plants/phalaenopsis/"
+          },
+          {
+            "title": "American Orchid Society: Phalaenopsis care",
+            "url": "https://www.aos.org/orchid-care/care-sheets/phalaenopsis-culture-sheet"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Water a Phalaenopsis thoroughly when its bark or moss is nearly dry, before it remains completely dry for a prolonged period. Bark and moss dry at different rates, so check the medium and pot weight rather than using a fixed schedule.\n\nLet the pot drain and keep water from collecting in the crown. Silvery aerial roots can be healthy even while the pot stays moist. Firmness and the condition inside the pot matter more than root colour alone.",
+        "sources": [
+          {
+            "title": "NC State Extension: Moth Orchid",
+            "url": "https://plants.ces.ncsu.edu/plants/phalaenopsis/"
+          },
+          {
+            "title": "American Orchid Society: Phalaenopsis care",
+            "url": "https://www.aos.org/orchid-care/care-sheets/phalaenopsis-culture-sheet"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Moth Orchid",
+            "url": "https://plants.ces.ncsu.edu/plants/phalaenopsis/"
+          },
+          {
+            "title": "American Orchid Society: Phalaenopsis care",
+            "url": "https://www.aos.org/orchid-care/care-sheets/phalaenopsis-culture-sheet"
+          }
+        ]
       }
     ],
     "polka-dot-plant": [
       {
         "kind": "identify",
-        "title": null,
+        "title": "Identifying features",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Polka Dot Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/hypoestes-phyllostachya/"
+          },
+          {
+            "title": "Wisconsin Extension: Polka Dot Plant",
+            "url": "https://hort.extension.wisc.edu/articles/polka-dot-plant-hypoestes-phyllostachya/"
+          }
+        ]
       },
       {
         "kind": "light",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Light",
+        "body": "Polka Dot Plant develops good colour in bright, filtered light. Too little light can produce pale, widely spaced growth; too much direct sun can crinkle or damage leaves. Move gradually when changing the position.\n\nThe coloured spots are normal. Pinching growing tips can encourage a bushier shape, but pruning does not replace suitable light. Assess new growth rather than expecting an existing bare stretch of stem to fill itself in.",
+        "sources": [
+          {
+            "title": "NC State Extension: Polka Dot Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/hypoestes-phyllostachya/"
+          },
+          {
+            "title": "Wisconsin Extension: Polka Dot Plant",
+            "url": "https://hort.extension.wisc.edu/articles/polka-dot-plant-hypoestes-phyllostachya/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "water",
-        "title": null,
-        "body": null,
-        "sources": []
+        "title": "Watering",
+        "body": "Keep the mix lightly moist and freely draining. Check as the surface begins drying, rather than repeatedly letting the whole root ball dry out and the plant collapse.\n\nWater evenly and drain, using a pot with drainage holes. A wilted plant in damp mix needs a root and drainage check before more water. Adjust reminders to how this particular pot dries; small pots and active growth can need checking more often.",
+        "sources": [
+          {
+            "title": "NC State Extension: Polka Dot Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/hypoestes-phyllostachya/"
+          },
+          {
+            "title": "Wisconsin Extension: Polka Dot Plant",
+            "url": "https://hort.extension.wisc.edu/articles/polka-dot-plant-hypoestes-phyllostachya/"
+          }
+        ],
+        "reviewStatus": "sourceChecked",
+        "reviewedAt": "2026-11-14"
       },
       {
         "kind": "observe",
-        "title": null,
+        "title": "Plant health",
         "body": null,
-        "sources": []
+        "sources": [
+          {
+            "title": "NC State Extension: Polka Dot Plant",
+            "url": "https://plants.ces.ncsu.edu/plants/hypoestes-phyllostachya/"
+          },
+          {
+            "title": "Wisconsin Extension: Polka Dot Plant",
+            "url": "https://hort.extension.wisc.edu/articles/polka-dot-plant-hypoestes-phyllostachya/"
+          }
+        ]
       }
     ]
   }

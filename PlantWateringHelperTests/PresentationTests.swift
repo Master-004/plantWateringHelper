@@ -1,0 +1,106 @@
+import Foundation
+import CoreGraphics
+import Testing
+@testable import PlantWateringHelper
+
+@Suite("Guide containment")
+struct GuideZoomTests {
+    @Test func fittedImagePreservesAspectRatio() {
+        #expect(GuideZoom.fittedSize(viewport: CGSize(width: 300, height: 400), aspectRatio: 1.5) == CGSize(width: 300, height: 200))
+    }
+    @Test func fitCannotBePannedAway() {
+        for ratio in [CGFloat(0.5), 1, 1.5, 3] {
+            #expect(GuideZoom.clamped(CGSize(width: 9999, height: -9999), viewport: CGSize(width: 300, height: 400), aspectRatio: ratio, scale: 1) == .zero)
+        }
+    }
+    @Test func shortAxisStaysCenteredUntilItExceedsViewport() {
+        let result = GuideZoom.clamped(CGSize(width: -999, height: 999), viewport: CGSize(width: 300, height: 400), aspectRatio: 1.5, scale: 2)
+        #expect(result == CGSize(width: -150, height: 0))
+    }
+    @Test func zoomingOutReclampsAnOldPan() {
+        let viewport = CGSize(width: 300, height: 400)
+        let old = GuideZoom.clamped(CGSize(width: 999, height: 999), viewport: viewport, aspectRatio: 1.5, scale: 4)
+        #expect(old == CGSize(width: 450, height: 200))
+        #expect(GuideZoom.clamped(old, viewport: viewport, aspectRatio: 1.5, scale: 2) == CGSize(width: 150, height: 0))
+    }
+    @Test func resizingAndEmptyViewportAreSafe() {
+        #expect(GuideZoom.fittedSize(viewport: .zero, aspectRatio: 1.5) == .zero)
+        #expect(GuideZoom.clamped(CGSize(width: 200, height: -200), viewport: .zero, aspectRatio: 1.5, scale: 4) == .zero)
+        #expect(GuideZoom.clamped(CGSize(width: 100, height: -100), viewport: CGSize(width: 800, height: 300), aspectRatio: 1, scale: 2) == CGSize(width: 0, height: -100))
+    }
+}
+
+@Suite("Daily learning progression")
+struct LearningProgressTests {
+    private var calendar: Calendar {
+        var value = Calendar(identifier: .gregorian)
+        value.timeZone = TimeZone(secondsFromGMT: 0)!
+        return value
+    }
+    private var today: Date { Date(timeIntervalSince1970: 1_800_000_000) }
+    @Test func selectionIsStableAndMarkingReadDoesNotReplaceIt() {
+        var value = LearningProgress()
+        value.select(for: today, calendar: calendar, tipIDs: [3, 1, 2])
+        #expect(value.selectedID == 1)
+        value.markRead(1)
+        value.select(for: today, calendar: calendar, tipIDs: [1, 2, 3])
+        #expect(value.selectedID == 1)
+        value.select(for: today.addingTimeInterval(86400), calendar: calendar, tipIDs: [1, 2, 3])
+        #expect(value.selectedID == 2)
+    }
+    @Test func readStateSurvivesRelaunchAndAccountsRemainSeparate() throws {
+        var first = LearningProgress()
+        first.select(for: today, calendar: calendar, tipIDs: [1, 2])
+        first.markRead(1)
+        let restored = LearningProgress.decode(try JSONEncoder().encode(first))
+        #expect(restored == first)
+        #expect(LearningProgress.decode(nil).readIDs.isEmpty)
+        #expect(LearningProgress.decode(Data("bad data".utf8)).selectedID == nil)
+    }
+    @Test func allReadStopsRepeatingAndNewLessonsBecomeEligible() {
+        var value = LearningProgress()
+        value.markRead(1)
+        value.select(for: today, calendar: calendar, tipIDs: [1])
+        #expect(value.selectedID == nil)
+        value.select(for: today, calendar: calendar, tipIDs: [1, 7])
+        #expect(value.selectedID == 7)
+    }
+    @Test func nextUnreadAndRemovedContentAreHandled() {
+        var value = LearningProgress()
+        value.select(for: today, calendar: calendar, tipIDs: [1, 2, 3])
+        value.markRead(1)
+        value.next(tipIDs: [1, 2, 3])
+        #expect(value.selectedID == 2)
+        value.select(for: today, calendar: calendar, tipIDs: [1, 3])
+        #expect(value.selectedID == 3)
+        value.select(for: today, calendar: calendar, tipIDs: [])
+        #expect(value.selectedID == nil)
+        value.markUnread(1)
+        #expect(!value.readIDs.contains(1))
+    }
+}
+
+@Suite("Room categories and recovered content")
+struct PresentationContentTests {
+    @Test func legacyRoomsDecodeAndFutureKindsPreserveIdentity() throws {
+        let id = UUID()
+        let old = Data("{\"id\":\"\(id)\",\"name\":\"Sunny corner\"}".utf8)
+        let room = try JSONDecoder().decode(Room.self, from: old)
+        #expect(room.kind == nil)
+        #expect(room.name == "Sunny corner")
+        var future = room
+        future.kind = "greenhouse_future"
+        let decoded = try JSONDecoder().decode(Room.self, from: JSONEncoder().encode(future))
+        #expect(decoded.kind == "greenhouse_future")
+        #expect(decoded.roomKind == nil)
+        #expect(decoded.id == room.id)
+        #expect(!decoded.symbol.isEmpty)
+    }
+    @Test func recoveredPestsAndSharedCareHaveCompleteMappings() {
+        let pests = PestStudy.loadBundled()
+        #expect(pests.count == 6)
+        #expect(Set(pests.map(\.id)).count == 6)
+        #expect(pests.allSatisfy { !$0.whatToCheck.isEmpty && !$0.caution.isEmpty && !$0.plateDescription.isEmpty })
+        #expect(Set(Tip.loadBundled().compactMap(\.illustrationName)) == ["care_water", "care_light", "care_drainage", "care_repotting"])
+    }
+}

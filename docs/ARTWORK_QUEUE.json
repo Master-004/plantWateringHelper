@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "integrated": [
+    {
+      "id": "soil-moisture-check",
+      "assetName": "care_water",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e4507687986529190b19f627846f13bc13920121a753f453b99ad7dfbf1e50f9",
+      "status": "integrated",
+      "sourceArchive": "botanical_shared_care_4_handoff.zip"
+    },
+    {
+      "id": "bright-indirect-light",
+      "assetName": "care_light",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "87edd6e5f0c33679de9a0c3c154ceeb439dc070f857dab6950904e4d7acf2ad8",
+      "status": "integrated",
+      "sourceArchive": "botanical_shared_care_4_handoff.zip"
+    },
+    {
+      "id": "drainage",
+      "assetName": "care_drainage",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "191010b49668cb46760c1d55df2adbfd3a0e30512e7f11df7a19d154f1bab146",
+      "status": "integrated",
+      "sourceArchive": "botanical_shared_care_4_handoff.zip"
+    },
+    {
+      "id": "repotting",
+      "assetName": "care_repotting",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "af86c78703749e847207d9ec9fbd14206f78cd633bd1556297c8bdb111e823fb",
+      "status": "integrated",
+      "sourceArchive": "botanical_shared_care_4_handoff.zip"
+    },
+    {
+      "id": "mealybugs",
+      "assetName": "pest_mealybugs",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "07e49097027185071d94c21474e848c089a32327f9866a06834ea126e984380d",
+      "status": "integrated",
+      "sourceArchive": "botanical_pests_6_swiftui_handoff.zip"
+    },
+    {
+      "id": "spider_mites",
+      "assetName": "pest_spider_mites",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "441a83f6cf713031a3386a51749eb133ef8949b9c6aabcd2e02cc800833d2f22",
+      "status": "integrated",
+      "sourceArchive": "botanical_pests_6_swiftui_handoff.zip"
+    },
+    {
+      "id": "thrips",
+      "assetName": "pest_thrips",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "e31011e79a4d9e554822b9abb9e414925adf7ea0ee797b78b4af2ad05db06919",
+      "status": "integrated",
+      "sourceArchive": "botanical_pests_6_swiftui_handoff.zip"
+    },
+    {
+      "id": "scale_insects",
+      "assetName": "pest_scale_insects",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "20b26edc1af98d59b60ff7812b196e27ec78294cd2f7f9d39e1c8fdd62ed0e70",
+      "status": "integrated",
+      "sourceArchive": "botanical_pests_6_swiftui_handoff.zip"
+    },
+    {
+      "id": "fungus_gnats",
+      "assetName": "pest_fungus_gnats",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f6614aab6c6249efdc05b1702521853d7764ff2102517f9107aded978591acdb",
+      "status": "integrated",
+      "sourceArchive": "botanical_pests_6_swiftui_handoff.zip"
+    },
+    {
+      "id": "aphids",
+      "assetName": "pest_aphids",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4f8c2a7e9267ac2c63553ca42caf812315cdef32855d8dcfcb87c3bb60f3defe",
+      "status": "integrated",
+      "sourceArchive": "botanical_pests_6_swiftui_handoff.zip"
+    }
+  ],
+  "queue": [
+    {
+      "id": "botanical-and-health-verification",
+      "status": "review-needed",
+      "scope": "Existing 24 botanical and 24 health plates/hotspots; professional verification remains pending."
+    },
+    {
+      "id": "pest-reference-verification",
+      "status": "review-needed",
+      "scope": "All six imported reference plates; no diagnostic hotspots added."
+    },
+    {
+      "id": "room-art-direction",
+      "status": "optional",
+      "scope": "Room presets use native symbols. Custom room illustrations are optional future art, not missing required assets."
+    }
+  ],
+  "missingRequiredSourceFiles": []
+}

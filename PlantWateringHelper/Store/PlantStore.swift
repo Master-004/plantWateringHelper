@@ -6,8 +6,8 @@ import UIKit
 
 /// The app's data. Views read these arrays and call the action methods below.
 /// With a `backend`, every action updates the arrays right away (so the UI feels instant) and
-/// then saves to Supabase in the background; if a save fails, the change is rolled back by
-/// reloading from the server and `saveError` is shown. Without a backend (previews, `-skipSignIn`
+/// then saves to Supabase in the background. After a failed save, the queue drains before
+/// reloading server state, so later successful writes remain visible. `saveError` is shown. Without a backend (previews, `-skipSignIn`
 /// demo screenshots) it's purely in memory.
 @MainActor
 @Observable
@@ -32,6 +32,8 @@ final class PlantStore {
     /// Shown on the sign-in screen when sign-in fails.
     var signInError: String?
     var signedInEmail: String?
+    var accountID: UUID?
+    var learningAccountKey: String { accountID?.uuidString ?? (backend == nil ? "demo" : "signed-out") }
     /// True when Secrets.xcconfig is missing or unfilled.
     let isMisconfigured: Bool
     var rooms: [Room]
@@ -45,7 +47,10 @@ final class PlantStore {
     let calendar: Calendar
 
     private let backend: SupabaseBackend?
-    private var writeChain: Task<Void, Never>?
+    private let writes = WriteQueue()
+    private var sessionGeneration = UUID()
+    private var photoRevisions: [UUID: UUID] = [:]
+    private var committedPhotoPaths: [UUID: String] = [:]
     private var authTask: Task<Void, Never>?
 
     var isConnected: Bool { backend != nil }
@@ -84,6 +89,7 @@ final class PlantStore {
                 switch event {
                 case .initialSession, .signedIn:
                     if let session, !session.isExpired || event == .signedIn {
+                        self.accountID = session.user.id
                         self.signedInEmail = session.user.email
                         if self.phase == .checkingSession || self.phase == .signedOut {
                             await self.reload()
@@ -121,18 +127,27 @@ final class PlantStore {
             withAnimation { phase = .signedOut }
             return
         }
-        await writeChain?.value      // let pending saves finish first
+        await writes.waitUntilFinished()      // let pending saves finish first
         try? await backend.signOut() // the auth listener clears data
         clear()
         phase = .signedOut
     }
 
     /// Fetches everything for the signed-in user. Also used by Retry and after a failed save.
-    func reload() async {
-        guard let backend else { return }
+    @discardableResult
+    func reload() async -> Bool {
+        guard let backend else { return true }
+        let generation = sessionGeneration
+        let revision = writes.revision
         if phase != .ready { phase = .loading }
         do {
             let snapshot = try await backend.loadAll()
+            guard sessionGeneration == generation, writes.revision == revision, writes.pending == 0 else { return false }
+            let previousPaths = committedPhotoPaths
+            committedPhotoPaths = Dictionary(uniqueKeysWithValues: snapshot.plants.compactMap { p in p.photoPath.map { (p.id, $0) } })
+            photos = photos.filter { id, _ in
+                committedPhotoPaths[id] != nil && previousPaths[id] == committedPhotoPaths[id]
+            }
             rooms = snapshot.rooms
             plants = snapshot.plants
             waterings = snapshot.waterings
@@ -142,41 +157,55 @@ final class PlantStore {
             if !plants.isEmpty { await ReminderScheduler.shared.requestPermissionIfNeeded() }
             scheduleReminders()
             loadPhotos()
+            return true
         } catch {
+            guard sessionGeneration == generation else { return false }
             if phase != .ready { phase = .loadFailed(Self.message(for: error)) }
-            else { saveError = Self.message(for: error) }
+            else { saveError = "Couldn't refresh saved data. Your changes may not be saved. " + Self.message(for: error) }
+            return false
         }
     }
 
+    /// Wait for pending writes before an explicit retry, so the snapshot includes them.
+    func refreshSavedData() async {
+        await writes.waitUntilFinished()
+        await reload()
+    }
+
     private func clear() {
+        sessionGeneration = UUID()
+        reminderTask?.cancel()
+        photoRevisions = [:]
+        committedPhotoPaths = [:]
         Task { await ReminderScheduler.shared.apply([]) }   // signed out: no reminders
         rooms = []; plants = []; waterings = []; postponements = []; photos = [:]
         reminderDays = Self.defaultReminderDays
         signedInEmail = nil
+        accountID = nil
     }
 
-    /// Runs saves one at a time, in order (so a new room exists before a plant is put in it).
-    /// On failure: show the error and reload, which undoes the optimistic local change.
-    /// - Parameter onFailure: what to do if it fails. Default: show the error and reload (undo).
+    /// Reconcile failures after all queued writes finish, preserving later successful writes.
     private func save(_ operation: @escaping (SupabaseBackend) async throws -> Void,
                       onFailure: ((Error) async -> Void)? = nil) {
-        scheduleReminders()   // every change can move a Due Date
+        scheduleReminders()
         guard let backend else { return }
-        let previous = writeChain
-        writeChain = Task { [weak self] in
-            await previous?.value
-            do {
-                try await operation(backend)
-            } catch {
-                guard let self else { return }
-                if let onFailure {
-                    await onFailure(error)
-                } else {
-                    self.saveError = "Couldn't save your change, so it was undone. \(Self.message(for: error))"
-                    await self.reload()
-                }
+        let generation = sessionGeneration
+        writes.enqueue(operation: { [weak self] in
+            guard let self, self.sessionGeneration == generation else { return }
+            do { try await operation(backend) }
+            catch {
+                if self.sessionGeneration == generation, let onFailure { await onFailure(error) }
+                throw error
             }
-        }
+        }, onFailure: { [weak self] error in
+            guard let self, self.sessionGeneration == generation else { return }
+            if onFailure == nil {
+                self.saveError = "Couldn't save a change. Refreshing your saved data. " + Self.message(for: error)
+            }
+        }, reconcile: { [weak self] in
+            guard let self, self.sessionGeneration == generation else { return true }
+            return await self.reload()
+        })
     }
 
     // MARK: - Reminders (SPEC §6.3)
@@ -354,11 +383,12 @@ final class PlantStore {
         postponements.removeAll { $0.plantID == plant.id }
         photos[plant.id] = nil
         let id = plant.id
-        let photoPath = plant.photoPath
-        save { backend in
+        photoRevisions[id] = UUID()
+        save { [weak self] backend in
             try await backend.deletePlant(id: id)
-            // SPEC §8: the app deletes the photo object (the database can't).
-            if let photoPath { try? await backend.deletePhoto(path: photoPath) }
+            if let path = self?.committedPhotoPaths.removeValue(forKey: id) {
+                try? await backend.deletePhoto(path: path)
+            }
         }
     }
 
@@ -376,34 +406,46 @@ final class PlantStore {
             return
 
         case .set(let image):
-            photos[id] = image                     // shows right away
-            guard let backend else {               // demo mode: keep it in memory only
+            guard let backend else {
+                photos[id] = image
                 setPhotoPath("demo/\(id).jpg", forPlant: id)
                 return
             }
             guard let jpeg = PhotoProcessing.jpeg(from: image),
-                  let path = backend.photoPath(for: id) else { return }
+                  let path = backend.photoPath(for: id) else {
+                saveError = "Couldn't prepare this photo. Try another image."
+                return
+            }
+            let token = UUID()
+            let generation = sessionGeneration
+            photoRevisions[id] = token
+            photos[id] = image
             save({ [weak self] backend in
-                try await backend.uploadPhoto(jpeg, path: path)
-                guard let self, var plant = self.plant(id: id) else { return }
-                plant.photoPath = path
+                guard let self, self.sessionGeneration == generation, self.plant(id: id) != nil else { return }
+                let oldPath = self.committedPhotoPaths[id]
+                // A unique object keeps the old image intact until the new reference is saved.
+                try await PhotoReplacement.save(newPath: path, oldPath: oldPath,
+                    upload: { try await backend.uploadPhoto(jpeg, path: path) },
+                    setReference: { try await backend.updatePhotoPath(for: id, path: path) },
+                    remove: { try await backend.deletePhoto(path: $0) })
+                guard self.sessionGeneration == generation else { return }
+                self.committedPhotoPaths[id] = path
                 self.setPhotoPath(path, forPlant: id)
-                try await backend.update(plant)
+                if self.photoRevisions[id] == token { self.photos[id] = image }
             }, onFailure: { [weak self] _ in
-                // SPEC §9: keep the plant, explain, let them retry.
-                guard let self else { return }
-                self.photos[id] = nil
-                self.setPhotoPath(nil, forPlant: id)
-                self.saveError = "Photo couldn't upload. Try again from Edit."
+                guard let self, self.sessionGeneration == generation else { return }
+                if self.photoRevisions[id] == token { self.photos[id] = nil }
+                self.saveError = "Couldn't save the new photo. Refreshing the saved photo; try again from Edit."
             })
 
         case .remove:
-            let oldPath = plant(id: id)?.photoPath
+            photoRevisions[id] = UUID()
             photos[id] = nil
             setPhotoPath(nil, forPlant: id)
-            guard let plant = plant(id: id) else { return }
-            save { backend in
-                try await backend.update(plant)
+            save { [weak self] backend in
+                let oldPath = self?.committedPhotoPaths[id]
+                try await backend.updatePhotoPath(for: id, path: nil)
+                self?.committedPhotoPaths[id] = nil
                 if let oldPath { try? await backend.deletePhoto(path: oldPath) }
             }
         }
@@ -422,6 +464,9 @@ final class PlantStore {
             return (plant.id, path)
         }
         guard !missing.isEmpty else { return }
+        let generation = sessionGeneration
+        let revisions = photoRevisions
+        let paths = Dictionary(uniqueKeysWithValues: missing)
         Task { [weak self] in
             await withTaskGroup(of: (UUID, UIImage?).self) { group in
                 for (id, path) in missing {
@@ -431,7 +476,10 @@ final class PlantStore {
                     }
                 }
                 for await (id, image) in group {
-                    if let image { self?.photos[id] = image }
+                    guard let self, self.sessionGeneration == generation,
+                          self.photoRevisions[id] == revisions[id],
+                          self.plant(id: id)?.photoPath == paths[id] else { continue }
+                    if let image { self.photos[id] = image }
                 }
             }
         }
@@ -480,11 +528,10 @@ final class PlantStore {
     // MARK: - Rooms
 
     @discardableResult
-    func addRoom(named name: String) -> Room? {
+    func addRoom(named name: String, kind: RoomKind? = nil) -> Room? {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty,
-              !rooms.contains(where: { $0.name.caseInsensitiveCompare(trimmed) == .orderedSame }) else { return nil }
-        let room = Room(id: UUID(), name: String(trimmed.prefix(40)))
+        guard FormValidation.room(trimmed, rooms: rooms) == nil else { return nil }
+        let room = Room(id: UUID(), name: trimmed, kind: kind?.rawValue)
         rooms.append(room)
         save { try await $0.insert(room) }
         return room
@@ -492,8 +539,19 @@ final class PlantStore {
 
     func renameRoom(id: UUID, to name: String) {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, let index = rooms.firstIndex(where: { $0.id == id }) else { return }
-        rooms[index].name = String(trimmed.prefix(40))
+        guard FormValidation.room(trimmed, rooms: rooms, excluding: id) == nil,
+              let index = rooms.firstIndex(where: { $0.id == id }) else { return }
+        rooms[index].name = trimmed
+        let room = rooms[index]
+        save { try await $0.update(room) }
+    }
+
+    func updateRoom(id: UUID, name: String, kind: String?) {
+        let trimmed = FormValidation.trimmed(name)
+        guard FormValidation.room(trimmed, rooms: rooms, excluding: id) == nil,
+              let index = rooms.firstIndex(where: { $0.id == id }) else { return }
+        rooms[index].name = trimmed
+        rooms[index].kind = kind
         let room = rooms[index]
         save { try await $0.update(room) }
     }

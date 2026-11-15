@@ -133,11 +133,30 @@ struct SupabaseBackend {
     // MARK: Writes
 
     func insert(_ room: Room) async throws {
-        try await client.from("rooms").insert(RoomRecord(room)).execute()
+        do { try await client.from("rooms").insert(RoomRecord(room)).execute() }
+        catch {
+            guard Self.isMissingRoomKind(error) else { throw error }
+            try await client.from("rooms").insert(LegacyRoomRecord(id: room.id, name: room.name)).execute()
+        }
+        Self.cacheKind(room)
     }
     func update(_ room: Room) async throws {
-        try await client.from("rooms").update(RoomRecord(room)).eq("id", value: room.id).execute()
+        do { try await client.from("rooms").update(RoomRecord(room)).eq("id", value: room.id).execute() }
+        catch {
+            guard Self.isMissingRoomKind(error) else { throw error }
+            try await client.from("rooms").update(LegacyRoomRecord(id: room.id, name: room.name)).eq("id", value: room.id).execute()
+        }
+        Self.cacheKind(room)
     }
+    private static func isMissingRoomKind(_ error: Error) -> Bool {
+        guard let error = error as? PostgrestError else { return false }
+        return error.code == "PGRST204" && error.message.contains("'kind'") && error.message.contains("rooms")
+    }
+
+    private static func cacheKind(_ room: Room) {
+        UserDefaults.standard.set(room.kind, forKey: "roomKind.v1.\(room.id.uuidString)")
+    }
+
     func deleteRoom(id: UUID) async throws {
         try await client.from("rooms").delete().eq("id", value: id).execute()
     }
@@ -146,8 +165,20 @@ struct SupabaseBackend {
         try await client.from("plants").insert(PlantRecord(plant)).execute()
     }
     func update(_ plant: Plant) async throws {
-        try await client.from("plants").update(PlantRecord(plant)).eq("id", value: plant.id).execute()
+        try await client.from("plants").update(PlantRecord(plant, includePhotoPath: false)).eq("id", value: plant.id).execute()
     }
+    func updatePhotoPath(for id: UUID, path: String?) async throws {
+        struct PhotoReference: Encodable {
+            let photo_path: String?
+            func encode(to encoder: Encoder) throws {
+                var values = encoder.container(keyedBy: CodingKeys.self)
+                try values.encode(photo_path, forKey: .photo_path)
+            }
+            enum CodingKeys: String, CodingKey { case photo_path }
+        }
+        try await client.from("plants").update(PhotoReference(photo_path: path)).eq("id", value: id).execute()
+    }
+
     func deletePlant(id: UUID) async throws {
         try await client.from("plants").delete().eq("id", value: id).execute()
     }
@@ -169,19 +200,19 @@ struct SupabaseBackend {
         try await client.from("postponements").delete().eq("id", value: id).execute()
     }
 
-    // MARK: Photos (private bucket, path {owner_id}/{plant_id}.jpg — SPEC §5 Storage)
+    // MARK: Photos (private bucket, versioned objects under {owner_id}/)
 
     private var photos: StorageFileApi { client.storage.from("plant-photos") }
 
     /// Lowercased, because the Storage policy compares the folder to `auth.uid()::text`.
     func photoPath(for plantID: UUID) -> String? {
         guard let userID = client.auth.currentUser?.id else { return nil }
-        return "\(userID.uuidString.lowercased())/\(plantID.uuidString.lowercased()).jpg"
+        return "\(userID.uuidString.lowercased())/\(plantID.uuidString.lowercased())-\(UUID().uuidString.lowercased()).jpg"
     }
 
     func uploadPhoto(_ jpeg: Data, path: String) async throws {
         try await photos.upload(path, data: jpeg,
-                                options: FileOptions(cacheControl: "3600", contentType: "image/jpeg", upsert: true))
+                                options: FileOptions(cacheControl: "3600", contentType: "image/jpeg", upsert: false))
     }
 
     func downloadPhoto(path: String) async throws -> Data {
@@ -199,12 +230,17 @@ struct SupabaseBackend {
 
 // MARK: - Database records (snake_case columns ↔ app models)
 
+private struct LegacyRoomRecord: Encodable { let id: UUID; let name: String }
+
 private struct RoomRecord: Codable {
     let id: UUID
     let name: String
+    let kind: String?
 
-    init(_ r: Room) { id = r.id; name = r.name }
-    var model: Room { Room(id: id, name: name) }
+    init(_ r: Room) { id = r.id; name = r.name; kind = r.kind }
+    var model: Room {
+        Room(id: id, name: name, kind: kind ?? UserDefaults.standard.string(forKey: "roomKind.v1.\(id.uuidString)"))
+    }
 }
 
 private struct PlantRecord: Codable {
@@ -218,6 +254,7 @@ private struct PlantRecord: Codable {
     let photoPath: String?
     let icon: String?
     let createdAt: Date
+    var includePhotoPath = true
 
     enum CodingKeys: String, CodingKey {
         case id, name, species, notes, icon
@@ -238,12 +275,13 @@ private struct PlantRecord: Codable {
         try c.encode(lightNeed, forKey: .lightNeed)
         try c.encode(wateringIntervalDays, forKey: .wateringIntervalDays)
         try c.encode(notes, forKey: .notes)
-        try c.encode(photoPath, forKey: .photoPath)
+        if includePhotoPath { try c.encode(photoPath, forKey: .photoPath) }
         try c.encode(icon, forKey: .icon)
         try c.encode(createdAt, forKey: .createdAt)
     }
 
-    init(_ p: Plant) {
+    init(_ p: Plant, includePhotoPath: Bool = true) {
+        self.includePhotoPath = includePhotoPath
         id = p.id; roomID = p.roomID; name = p.name; species = p.species; lightNeed = p.lightNeed
         wateringIntervalDays = p.wateringIntervalDays; notes = p.notes; photoPath = p.photoPath
         icon = p.icon?.rawValue; createdAt = p.createdAt

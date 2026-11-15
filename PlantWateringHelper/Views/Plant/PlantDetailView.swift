@@ -34,27 +34,29 @@ struct PlantDetailView: View {
                             HStack(alignment: .top, spacing: 8) {
                                 Text(plant.name).font(.title2.bold())
                                 Spacer(minLength: 4)
-                                if let guideSpecies = FieldGuide.shared.species(for: plant.icon) {
-                                    Button { showingGuide = true } label: {
-                                        HStack(spacing: 4) {
-                                            Image(systemName: "info.circle")
-                                            Text("Plant guide")
-                                        }
-                                        .font(.footnote.weight(.semibold))
-                                        .foregroundStyle(Color.accentColor)
-                                        .lineLimit(1)
-                                        .fixedSize()
-                                        .padding(.horizontal, 10)
-                                        .padding(.vertical, 6)
-                                        .background(Color.accentColor.opacity(0.12), in: Capsule())
+                                Button { showingGuide = true } label: {
+                                    HStack(spacing: 4) {
+                                        Image(systemName: "info.circle")
+                                        Text("Plant guide")
                                     }
-                                    .buttonStyle(.borderless)   // own tap target inside the List row
-                                    .accessibilityLabel("Plant guide: \(guideSpecies.displayName)")
-                                    .accessibilityHint("Opens the botanical guide for this plant's species")
-                                    .accessibilityIdentifier("plant-field-guide-link")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(Color.accentColor)
+                                    .lineLimit(1)
+                                    .fixedSize()
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 6)
+                                    .frame(minHeight: 44)
+                                    .background(Color.accentColor.opacity(0.12), in: Capsule())
                                 }
+                                .buttonStyle(.borderless)   // own tap target inside the List row
+                                .accessibilityLabel(FieldGuide.shared.species(for: plant).map { "Plant guide: \($0.displayName)" } ?? "Set plant type for its guide")
+                                .accessibilityHint("Opens the saved plant type’s guide, or helps you set the plant type")
+                                .accessibilityIdentifier("plant-field-guide-link")
                             }
-                            if let species = plant.species { Text(species).foregroundStyle(.secondary) }
+                            if let species = plant.species {
+                                Text(FieldGuide.shared.species(matchingName: species)?.displayName ?? species)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
                     Text("\(status.text) · \(store.dueDate(for: plant).shortDay)")
@@ -96,7 +98,7 @@ struct PlantDetailView: View {
             Section("Details") {
                 LabeledContent("Room", value: store.room(for: plant)?.name ?? "No Room")
                 LabeledContent("Light need", value: plant.lightNeed?.label ?? "Not set")
-                LabeledContent("Water every", value: "\(plant.wateringIntervalDays) days")
+                LabeledContent("Check soil every", value: "\(plant.wateringIntervalDays) days")
                 if let notes = plant.notes, !notes.isEmpty {
                     Text(notes).foregroundStyle(.secondary)
                 }
@@ -155,8 +157,18 @@ struct PlantDetailView: View {
         .sheet(isPresented: $showingPostpone) { PostponeSheet(plant: plant) }
         .sheet(item: $wateringSheet) { mode in WateringSheet(plant: plant, mode: mode) }
         .navigationDestination(isPresented: $showingGuide) {
-            if let species = FieldGuide.shared.species(for: plant.icon) {
+            if let species = FieldGuide.shared.species(for: plant) {
                 SpeciesGuideView(speciesID: species.id)
+            } else {
+                ContentUnavailableView {
+                    Label("Set your plant type", systemImage: "leaf")
+                } description: {
+                    Text("Choose a supported plant type in Edit plant to open its guide directly. The icon is decorative and won’t choose a guide for you.")
+                } actions: {
+                    Button("Set plant type") { showingEdit = true }
+                        .buttonStyle(.borderedProminent)
+                }
+                .accessibilityIdentifier("guide-needs-plant-type")
             }
         }
     }
@@ -227,6 +239,7 @@ struct WateringSheet: View {
     let mode: Mode
     @State private var date: Date
     @State private var note: String
+    private var validationError: String? { FormValidation.field(note, label: "Note", maximum: 280) }
 
     init(plant: Plant, mode: Mode) {
         self.plant = plant
@@ -246,6 +259,7 @@ struct WateringSheet: View {
             Form {
                 DatePicker("Watered", selection: $date, in: ...Date.now)
                 TextField("Note (optional)", text: $note)
+                if let validationError { Text(validationError).foregroundStyle(.red).font(.footnote) }
             }
             .navigationTitle(isEdit ? "Edit Watering" : "Watered Earlier")
             .navigationBarTitleDisplayMode(.inline)
@@ -253,7 +267,8 @@ struct WateringSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        let trimmed = note.trimmingCharacters(in: .whitespaces)
+                        guard validationError == nil else { return }
+                        let trimmed = FormValidation.trimmed(note)
                         switch mode {
                         case .add:
                             store.water(plant, at: date, note: trimmed.isEmpty ? nil : trimmed)
@@ -264,6 +279,7 @@ struct WateringSheet: View {
                         }
                         dismiss()
                     }
+                    .disabled(validationError != nil)
                 }
             }
         }
@@ -280,6 +296,7 @@ struct PostponeSheet: View {
     let plant: Plant
     @State private var days = 3
     @State private var note = ""
+    private var validationError: String? { FormValidation.field(note, label: "Note", maximum: 280) }
 
     private var newDueDate: Date {
         store.dueDateIfPostponed(plant, days: days)
@@ -299,6 +316,7 @@ struct PostponeSheet: View {
                 }
                 Section {
                     TextField("Note (optional), e.g. soil still damp", text: $note)
+                    if let validationError { Text(validationError).foregroundStyle(.red).font(.footnote) }
                 }
             }
             .navigationTitle("Postpone \(plant.name)")
@@ -307,11 +325,13 @@ struct PostponeSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Postpone") {
-                        let trimmed = note.trimmingCharacters(in: .whitespaces)
+                        guard validationError == nil else { return }
+                        let trimmed = FormValidation.trimmed(note)
                         store.postpone(plant, days: days, note: trimmed.isEmpty ? nil : trimmed)
                         dismiss()
                     }
                     .fontWeight(.bold)
+                    .disabled(validationError != nil)
                 }
             }
         }

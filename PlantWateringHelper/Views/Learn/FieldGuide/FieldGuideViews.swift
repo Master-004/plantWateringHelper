@@ -72,7 +72,7 @@ struct SpeciesTile: View {
     }
 }
 
-/// One species: its plate (with anatomy labels if available) and the four lessons.
+/// One species: its plate (with anatomy labels if available) and three care lessons.
 struct SpeciesGuideView: View {
     let speciesID: String
     private let guide = FieldGuide.shared
@@ -98,7 +98,7 @@ struct SpeciesGuideView: View {
 
                 if let anatomy {
                     VStack(alignment: .leading, spacing: 8) {
-                        SectionHeader(title: "Anatomy", detail: "\(anatomy.parts.count) labels")
+                        SectionHeader(title: "Identifying features", detail: "\(anatomy.parts.count) labels")
                         AnatomyCard(species: species, anatomy: anatomy, selectedPartID: $selectedPartID) {
                             showingExplorer = true
                         }
@@ -116,10 +116,16 @@ struct SpeciesGuideView: View {
                     }
                 }
 
+                if let sources = guide.lesson(.identify, for: species.id).sources {
+                    ForEach(sources, id: \.url) { source in
+                        Link(source.title, destination: source.url).font(.caption)
+                    }
+                }
+
                 VStack(alignment: .leading, spacing: 8) {
-                    SectionHeader(title: "Lessons", detail: "4 short lessons")
+                    SectionHeader(title: "Care lessons", detail: "3 short lessons")
                     VStack(spacing: 0) {
-                        ForEach(Array(guide.lessons(for: species.id).enumerated()), id: \.element.kind) { index, lesson in
+                        ForEach(Array(guide.careLessons(for: species.id).enumerated()), id: \.element.kind) { index, lesson in
                             if index > 0 { Divider().padding(.leading, 52) }
                             NavigationLink(value: LessonRoute(speciesID: species.id, kind: lesson.kind)) {
                                 LessonRow(lesson: lesson, number: index + 1,
@@ -168,7 +174,7 @@ private struct LessonRow: View {
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Color.accentColor)
                 .frame(width: 30, height: 30)
-                .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+                .background(Palette.oakWash, in: RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(number). \(lesson.displayTitle)").font(.body.weight(.semibold))
                 Text(isReady ? "Ready to read" : "Coming soon")
@@ -191,6 +197,7 @@ struct LessonView: View {
     let route: LessonRoute
     private let guide = FieldGuide.shared
     @State private var showingExplorer = false
+    @State private var selectedPartID: String?
 
     var body: some View {
         if let species = guide.species(id: route.speciesID) {
@@ -199,7 +206,11 @@ struct LessonView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(species.displayName).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
 
-                    if lesson.kind == .observe, let health = guide.health(for: species.id) {
+                    if lesson.kind == .identify, let anatomy = guide.anatomy(for: species.id) {
+                        AnatomyCard(species: species, anatomy: anatomy, selectedPartID: $selectedPartID) {
+                            showingExplorer = true
+                        }
+                    } else if lesson.kind == .observe, let health = guide.health(for: species.id) {
                         if let body = lesson.body, !lesson.isPlaceholder { Text(body) }
                         HealthLessonContent(species: species, health: health,
                                             sources: (lesson.sources ?? []) + guide.healthSources)
@@ -215,7 +226,7 @@ struct LessonView: View {
             .navigationBarTitleDisplayMode(.inline)
             .fullScreenCover(isPresented: $showingExplorer) {
                 AnatomyExplorerView(species: species, anatomy: guide.anatomy(for: species.id),
-                                    selectedPartID: .constant(nil))
+                                    selectedPartID: $selectedPartID)
             }
         } else {
             ContentUnavailableView("Not in the field guide", systemImage: "book.closed")
@@ -235,6 +246,7 @@ struct LessonView: View {
             .accessibilityIdentifier("lesson-coming-soon")
         } else if let body = lesson.body {
             Text(body)
+                .accessibilityIdentifier("guide-lesson-body")
         }
 
         if let sources = lesson.sources, !sources.isEmpty {
@@ -257,11 +269,7 @@ struct LessonView: View {
             .buttonStyle(.plain)
             .accessibilityHint("Opens the plate full screen")
         } else if let name = lesson.kind.sharedIllustrationName, UIImage(named: name) != nil {
-            Image(name)
-                .resizable()
-                .scaledToFit()
-                .frame(maxWidth: .infinity)
-                .accessibilityHidden(true)
+            SharedCareIllustration(name: name)
         }
     }
 }

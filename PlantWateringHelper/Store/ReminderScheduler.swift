@@ -45,7 +45,7 @@ final class ReminderScheduler: NSObject, UNUserNotificationCenterDelegate {
         if authorization == .authorized || authorization == .provisional {
             for reminder in plan {
                 let content = UNMutableNotificationContent()
-                content.title = "Time to water"
+                content.title = "Time to check your plants"
                 content.body = reminder.body
                 content.sound = .default
                 content.threadIdentifier = "watering"

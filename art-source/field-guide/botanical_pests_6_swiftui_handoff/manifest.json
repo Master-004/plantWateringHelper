@@ -1,0 +1,148 @@
+{
+  "collection": "Botanical Field Guide \u2014 Pests & Problems",
+  "version": "1.0",
+  "images_are_text_free": true,
+  "asset_type": "square or landscape botanical composite PNG",
+  "background": "warm cream, opaque",
+  "integration": "Educational labels, hotspot positioning and action guidance belong in SwiftUI code, not in image files.",
+  "pests": [
+    {
+      "id": "mealybugs",
+      "name": "Mealybugs",
+      "asset_name": "mealybugs",
+      "image_path": "images/mealybugs.png",
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "07e49097027185071d94c21474e848c089a32327f9866a06834ea126e984380d",
+      "visible_features": [
+        "White waxy oval insects",
+        "Cottony clusters at nodes and leaf axils",
+        "Sticky honeydew; possible sooty mold"
+      ],
+      "what_to_check": [
+        "Look at stem junctions and leaf undersides",
+        "Check nearby plants for new colonies"
+      ],
+      "education_caution": "White cottony material alone is not proof of mealybugs.",
+      "status": "user_approved",
+      "identification_note": "Reference depiction, not a diagnosis; appearance can vary."
+    },
+    {
+      "id": "spider_mites",
+      "name": "Spider mites",
+      "asset_name": "spider_mites",
+      "image_path": "images/spider_mites.png",
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "441a83f6cf713031a3386a51749eb133ef8949b9c6aabcd2e02cc800833d2f22",
+      "visible_features": [
+        "Fine webbing, especially under leaves",
+        "Fine pale stippling on leaves",
+        "Tiny mites and eggs visible with magnification"
+      ],
+      "what_to_check": [
+        "Inspect leaf undersides with magnification",
+        "Look for moving mites and fine webbing"
+      ],
+      "education_caution": "Webbing is sometimes absent early in an infestation.",
+      "status": "user_approved",
+      "identification_note": "Reference depiction, not a diagnosis; appearance can vary."
+    },
+    {
+      "id": "thrips",
+      "name": "Thrips",
+      "asset_name": "thrips",
+      "image_path": "images/thrips.png",
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "e31011e79a4d9e554822b9abb9e414925adf7ea0ee797b78b4af2ad05db06919",
+      "visible_features": [
+        "Silvery, scraped-looking leaf damage",
+        "Black specks of frass",
+        "Distorted tender growth; slender adults and pale immature thrips"
+      ],
+      "what_to_check": [
+        "Inspect new growth and leaf undersides",
+        "Look for slender moving insects and black frass"
+      ],
+      "education_caution": "Not all silver marks indicate thrips; confirm insects or other signs.",
+      "status": "user_approved",
+      "identification_note": "Reference depiction, not a diagnosis; appearance can vary."
+    },
+    {
+      "id": "scale_insects",
+      "name": "Scale insects",
+      "asset_name": "scale_insects",
+      "image_path": "images/scale_insects.png",
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "20b26edc1af98d59b60ff7812b196e27ec78294cd2f7f9d39e1c8fdd62ed0e70",
+      "visible_features": [
+        "Raised brown bumps on stems and leaf veins",
+        "Clusters on protected plant surfaces",
+        "Yellowing and possible honeydew/sooty mold"
+      ],
+      "what_to_check": [
+        "Inspect stems and undersides closely",
+        "Check whether raised bumps are attached insects"
+      ],
+      "education_caution": "Honeydew is produced by soft scales, not all armored scales; appearance varies by species.",
+      "status": "user_approved",
+      "identification_note": "Reference depiction, not a diagnosis; appearance can vary."
+    },
+    {
+      "id": "fungus_gnats",
+      "name": "Fungus gnats",
+      "asset_name": "fungus_gnats",
+      "image_path": "images/fungus_gnats.png",
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "f6614aab6c6249efdc05b1702521853d7764ff2102517f9107aded978591acdb",
+      "visible_features": [
+        "Small dark adults near damp soil",
+        "Pale larvae with dark heads in moist growing media",
+        "Adults caught on yellow sticky trap"
+      ],
+      "what_to_check": [
+        "Look near soil surface and drainage",
+        "Inspect overly moist media; use sticky traps to monitor adults"
+      ],
+      "education_caution": "Adults do not usually damage leaves; yellow foliage is nonspecific. ORIGINAL user-selected version, without egg panel.",
+      "status": "user_approved",
+      "identification_note": "Reference depiction, not a diagnosis; appearance can vary."
+    },
+    {
+      "id": "aphids",
+      "name": "Aphids",
+      "asset_name": "aphids",
+      "image_path": "images/aphids.png",
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "sha256": "4f8c2a7e9267ac2c63553ca42caf812315cdef32855d8dcfcb87c3bb60f3defe",
+      "visible_features": [
+        "Soft pear-shaped insects in colonies",
+        "Curled or distorted new growth",
+        "Sticky honeydew and pale shed skins"
+      ],
+      "what_to_check": [
+        "Inspect young shoots and undersides",
+        "Look for winged and wingless aphids"
+      ],
+      "education_caution": "Different aphid species vary in color; visual damage alone does not establish diagnosis.",
+      "status": "user_approved",
+      "identification_note": "Reference depiction, not a diagnosis; appearance can vary."
+    }
+  ]
+}

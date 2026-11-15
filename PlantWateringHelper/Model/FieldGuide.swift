@@ -54,7 +54,7 @@ enum LessonKind: String, Decodable, CaseIterable, Hashable {
         case .identify: nil
         case .light: "care_light"
         case .water: "care_water"
-        case .observe: "care_health"
+        case .observe: nil
         }
     }
 }
@@ -200,10 +200,42 @@ struct FieldGuide {
         return species(id: id)
     }
 
+    /// Artwork is decorative, so it must never establish a plant's identity.
+    /// Prefer the explicit species field and accept only full-name matches.
+    func species(for plant: Plant) -> GuideSpecies? {
+        let query = FormValidation.trimmed(plant.species ?? "")
+        return species(matchingName: query.isEmpty ? plant.name : query)
+    }
+
+    /// Shared by the editor and guide routing; a saved picker value must round-trip exactly.
+    func species(matchingName name: String) -> GuideSpecies? {
+        func normalized(_ value: String) -> String {
+            value.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+                .replacingOccurrences(of: "-", with: " ")
+                .split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        }
+        let key = normalized(name)
+        let aliases: [String: String] = [
+            "golden pothos": "pothos", "snake plant": "snake-plant",
+            "sansevieria trifasciata": "snake-plant", "zz": "zz-plant",
+            "phalaenopsis": "moth-orchid", "spathiphyllum": "peace-lily",
+            "echeveria": "echeveria", "aglaonema": "chinese-evergreen"
+        ]
+        if let id = aliases[key] { return species(id: id) }
+        return species.first {
+            normalized($0.displayName) == key || normalized($0.scientificName) == key
+        }
+    }
+
     /// Always all four lessons in order; any missing from the file come back as placeholders.
     func lessons(for speciesID: String) -> [GuideLesson] {
         let stored = lessonsByID[speciesID] ?? []
         return LessonKind.allCases.map { kind in stored.first { $0.kind == kind } ?? .placeholder(kind) }
+    }
+
+    /// Identification is already presented by the annotated plate above these lessons.
+    func careLessons(for speciesID: String) -> [GuideLesson] {
+        lessons(for: speciesID).filter { $0.kind != .identify }
     }
 
     func lesson(_ kind: LessonKind, for speciesID: String) -> GuideLesson {
@@ -215,9 +247,11 @@ struct FieldGuide {
         return health
     }
 
-    /// A lesson counts as ready when it has text, or (Plant health) when its plate and cards exist.
+    /// Identification uses the annotated plate; health uses its plate and symptom cards.
     func isReady(_ lesson: GuideLesson, for speciesID: String) -> Bool {
-        !lesson.isPlaceholder || (lesson.kind == .observe && health(for: speciesID) != nil)
+        !lesson.isPlaceholder
+            || (lesson.kind == .identify && anatomy(for: speciesID) != nil)
+            || (lesson.kind == .observe && health(for: speciesID) != nil)
     }
 
     func anatomy(for speciesID: String) -> SpeciesAnatomy? {

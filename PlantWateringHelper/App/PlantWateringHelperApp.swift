@@ -14,6 +14,7 @@ struct PlantWateringHelperApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .tint(Palette.forest)
                 .environment(store)
                 .environment(watering)
                 .task { store.start() }
@@ -28,6 +29,13 @@ struct PlantWateringHelperApp: App {
 
     @MainActor
     private static func makeStore() -> PlantStore {
+        if DemoLaunch.has("-resetShelfPreferences") {
+            UserDefaults.standard.removeObject(forKey: "roomShelfOrders.v1")
+            UserDefaults.standard.removeObject(forKey: "roomDisplayMode.v1")
+        }
+        if DemoLaunch.has("-resetLearningPreferences") {
+            UserDefaults.standard.removeObject(forKey: "learningProgress.v1.demo")
+        }
         if DemoLaunch.has("-skipSignIn") { return .mock(signedIn: true) }
         if DemoLaunch.has("-demoSignedOut") { return .mock(signedIn: false) }   // sign-in screen, offline
         if let client = SupabaseConfig.makeClient() {
@@ -72,6 +80,7 @@ struct RootView: View {
         }
         .alert("Not saved", isPresented: Binding(get: { store.saveError != nil },
                                                 set: { if !$0 { store.saveError = nil } })) {
+            Button("Refresh saved data") { Task { await store.refreshSavedData() } }
             Button("OK", role: .cancel) {}
         } message: {
             Text(store.saveError ?? "")

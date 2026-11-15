@@ -245,6 +245,12 @@ struct AnatomyExplorerView: View {
     @State private var offset: CGSize = .zero
     @State private var lastOffset: CGSize = .zero
     @State private var showDebugGrid = false
+    @State private var viewport: CGSize = .zero
+
+    private var imageAspectRatio: CGFloat { health?.aspectRatio ?? species.aspectRatio }
+    private func bounded(_ proposed: CGSize) -> CGSize {
+        GuideZoom.clamped(proposed, viewport: viewport, aspectRatio: imageAspectRatio, scale: scale)
+    }
 
     private var parts: [AnatomyPart] { health?.markers ?? anatomy?.parts ?? [] }
     private var selected: AnatomyPart? { parts.first { $0.id == selectedPartID } }
@@ -287,7 +293,12 @@ struct AnatomyExplorerView: View {
                 }
                 #endif
                 ToolbarItem(placement: .bottomBar) {
-                    Text("Pinch or double-tap to zoom").font(.caption).foregroundStyle(.secondary)
+                    HStack {
+                        Text("Pinch to explore").font(.caption).foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Fit image") { setScale(1) }
+                            .accessibilityIdentifier("guide-fit-image")
+                    }
                 }
             }
         }
@@ -295,19 +306,31 @@ struct AnatomyExplorerView: View {
 
     private var zoomArea: some View {
         GeometryReader { proxy in
-            BotanicalPlateView(species: species, parts: parts, selectedPartID: selectedPartID,
-                               markerScale: scale, showDebugGrid: showDebugGrid, plate: health?.plate) { part in select(part) }
-                .frame(width: proxy.size.width, height: proxy.size.height)
-                .scaleEffect(scale)
-                .offset(offset)
-                .gesture(magnify.simultaneously(with: pan))
-                .onTapGesture(count: 2) { toggleZoom() }
-                .clipped()
+            let fitted = GuideZoom.fittedSize(viewport: proxy.size, aspectRatio: imageAspectRatio)
+            ZStack {
+                Color.clear
+                BotanicalPlateView(species: species, parts: parts, selectedPartID: selectedPartID,
+                                   markerScale: scale, showDebugGrid: showDebugGrid, plate: health?.plate) { part in select(part) }
+                    .frame(width: fitted.width, height: fitted.height)
+                    .scaleEffect(scale)
+                    .offset(bounded(offset))
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height)
+            .contentShape(Rectangle())
+            .gesture(magnify.simultaneously(with: pan))
+            .onTapGesture(count: 2) { toggleZoom() }
+            .clipped()
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+                viewport = size
+                offset = bounded(offset)
+                lastOffset = offset
+            }
         }
         .padding(8)
-        .background(Color(red: 0.99, green: 0.95, blue: 0.89))   // plate cream, so edges blend
+        .background(Color(red: 0.99, green: 0.95, blue: 0.89))
         .accessibilityAction(named: "Zoom in") { setScale(min(scale * 1.5, 4)) }
         .accessibilityAction(named: "Zoom out") { setScale(max(scale / 1.5, 1)) }
+        .accessibilityAction(named: "Fit image") { setScale(1) }
     }
 
     private func select(_ part: AnatomyPart) {
@@ -318,10 +341,14 @@ struct AnatomyExplorerView: View {
 
     private var magnify: some Gesture {
         MagnifyGesture()
-            .onChanged { value in scale = min(max(lastScale * value.magnification, 1), 4) }
+            .onChanged { value in
+                scale = min(max(lastScale * value.magnification, 1), 4)
+                offset = bounded(offset)
+            }
             .onEnded { _ in
                 lastScale = scale
-                if scale == 1 { resetPan() }
+                offset = bounded(offset)
+                lastOffset = offset
             }
     }
 
@@ -329,8 +356,8 @@ struct AnatomyExplorerView: View {
         DragGesture()
             .onChanged { value in
                 guard scale > 1 else { return }
-                offset = CGSize(width: lastOffset.width + value.translation.width,
-                                height: lastOffset.height + value.translation.height)
+                offset = bounded(CGSize(width: lastOffset.width + value.translation.width,
+                                        height: lastOffset.height + value.translation.height))
             }
             .onEnded { _ in lastOffset = offset }
     }
@@ -341,11 +368,11 @@ struct AnatomyExplorerView: View {
         withAnimation(reduceMotion ? nil : .snappy) {
             scale = newScale
             lastScale = newScale
-            if newScale == 1 { resetPan() }
+            offset = bounded(offset)
+            lastOffset = offset
         }
     }
 
-    private func resetPan() { offset = .zero; lastOffset = .zero }
 }
 
 /// Numbered chips listing every label; selecting one updates the same state as the markers.

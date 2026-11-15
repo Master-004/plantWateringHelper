@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "collection": "botanical-field-guide-shared-care",
+  "format": "standalone text-free illustrations",
+  "artwork_status": "approved by user",
+  "notes": [
+    "These are general demonstrations featuring a variegated pothos-like plant, not 24 species-specific care recommendations.",
+    "All headings, comparisons, and actions must be authored in SwiftUI.",
+    "Approved originals were copied without modification; PNGs have opaque backgrounds.",
+    "Botanical care advice is contextual and requires content review."
+  ],
+  "assets": [
+    {
+      "id": "soil-moisture-check",
+      "image": "images/soil-moisture-check.png",
+      "title": "Soil moisture check",
+      "subject": "Golden pothos / variegated pothos-like houseplant",
+      "depicts": "Finger checking potting mix below its surface, with two comparisons of wetter and drier mix.",
+      "content_caution": "Check the mix at an appropriate depth for the particular plant; feeling the surface alone may be misleading. Dry-versus-moist images are examples, not universally applicable watering thresholds.",
+      "status": "approved",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e4507687986529190b19f627846f13bc13920121a753f453b99ad7dfbf1e50f9"
+    },
+    {
+      "id": "bright-indirect-light",
+      "image": "images/bright-indirect-light.png",
+      "title": "Bright indirect light",
+      "subject": "Golden pothos / variegated pothos-like houseplant",
+      "depicts": "Golden pothos near a window and sheer curtain with soft diffused daylight.",
+      "content_caution": "Light needs differ across species. Avoid implying that every plant should be placed by this exact window or that filtered light means darkness.",
+      "status": "approved",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "87edd6e5f0c33679de9a0c3c154ceeb439dc070f857dab6950904e4d7acf2ad8"
+    },
+    {
+      "id": "drainage",
+      "image": "images/drainage.png",
+      "title": "Drainage and potting mix",
+      "subject": "Golden pothos / variegated pothos-like houseplant",
+      "depicts": "Cutaway of a planter showing mixed bark, perlite and potting medium around roots, drainage holes, and water leaving the pot into a saucer.",
+      "content_caution": "Do not recommend gravel layers at the bottom of pots. Drainage requires an outlet and an appropriate medium; empty the saucer after excess water collects.",
+      "status": "approved",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "191010b49668cb46760c1d55df2adbfd3a0e30512e7f11df7a19d154f1bab146"
+    },
+    {
+      "id": "repotting",
+      "image": "images/repotting.png",
+      "title": "Repotting",
+      "subject": "Golden pothos / variegated pothos-like houseplant",
+      "depicts": "Plant with intact root ball outside its old pot, fresh potting mix, a scoop, and a slightly larger pot ready for transfer.",
+      "content_caution": "Repot only when appropriate for root health and plant growth, not on a rigid schedule. Choose only a modestly larger pot with drainage and keep the original planting depth.",
+      "status": "approved",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "af86c78703749e847207d9ec9fbd14206f78cd633bd1556297c8bdb111e823fb"
+    }
+  ]
+}

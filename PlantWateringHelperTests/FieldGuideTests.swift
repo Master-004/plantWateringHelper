@@ -38,12 +38,42 @@ struct FieldGuideTests {
     }
 
     @Test func lessonsWithoutTextAreShownAsComingSoon() {
-        // Content is supplied separately; until then every lesson must read as a placeholder,
-        // never as empty "finished" content.
+        // The fallback remains available if a future text lesson is missing.
         let lesson = guide.lesson(.water, for: "monstera")
         #expect(lesson.body == nil ? lesson.isPlaceholder : !lesson.isPlaceholder)
         #expect(GuideLesson.placeholder(.light).isPlaceholder)
         #expect(GuideLesson.placeholder(.light).displayTitle == "Light")
+    }
+
+    @Test func careLessonsAreCompleteAndIdentificationUsesThePlate() {
+        for species in guide.species {
+            let care = guide.careLessons(for: species.id)
+            #expect(care.map(\.kind) == [.light, .water, .observe])
+            for kind in [LessonKind.light, .water] {
+                let lesson = guide.lesson(kind, for: species.id)
+                #expect(!lesson.isPlaceholder, "\(species.id)/\(kind)")
+                #expect((lesson.body ?? "").count > 150)
+                #expect(!(lesson.sources ?? []).isEmpty)
+                #expect((lesson.sources ?? []).allSatisfy { $0.url.scheme == "https" })
+            }
+            // No duplicate Identify essay: the plate and labels make this route ready.
+            let identify = guide.lesson(.identify, for: species.id)
+            #expect(identify.isPlaceholder)
+            #expect(guide.isReady(identify, for: species.id))
+            #expect(guide.isReady(guide.lesson(.observe, for: species.id), for: species.id))
+            #expect(!(guide.lesson(.observe, for: species.id).sources ?? []).isEmpty)
+        }
+    }
+
+    @Test func orchidChecksDoNotPrescribeWaterBasedOnlyOnRootColour() throws {
+        let health = try #require(guide.health(for: "moth-orchid"))
+        let silverRoots = try #require(health.conditions.first { $0.id == "silver-roots" })
+        let checks = silverRoots.whatToCheck.joined(separator: " ")
+        #expect(checks.contains("next needed watering"))
+        #expect(checks.contains("bark or moss"))
+        #expect(!checks.contains("Water and watch"))
+        let water = try #require(guide.lesson(.water, for: "moth-orchid").body)
+        #expect(water.localizedCaseInsensitiveContains("nearly dry"))
     }
 
     @Test func everySpeciesHasThreeToSixDraftLabels() {

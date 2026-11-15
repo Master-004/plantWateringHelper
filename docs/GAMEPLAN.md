@@ -2,6 +2,32 @@
 
 Working plan for Plant Watering Helper (presentation **Dec 8, 2026**). Updated 2026-11-14.
 
+## Latest implementation — UI pass and recovered art
+
+Items 1–5 are implemented in source. See [implementation and verification](UI_PASS_IMPLEMENTATION.md) and [artwork queue](ARTWORK_QUEUE.md). All six pest and all four shared-care sources were found and integrated; the remaining queue is review/optional art, not missing files from those packs. Info now opens a recognized saved type directly and asks for a type when unsupported, with no icon fallback.
+
+Room category sync has an additive migration prepared but not applied live; the app remains compatible with the old schema using device-local category fallback. Local read history is account-scoped and does not sync. 85 standalone checks passed; full native interaction verification remains pending. Plant-request intake/desktop fulfillment (#6) remains deferred.
+
+## Current next phase — requests and UI/UX
+
+New planning documents: [Claude handoff](CLAUDE_HANDOFF.md), [UI/UX plan](UI_UX_NEXT_PHASE.md), [plant requests](PLANT_REQUESTS.md), and [portable artwork skill](skills/plant-artwork/SKILL.md). These documents record the original plan; items 1–5 are now implemented as described above. Request intake remains planned and no migration was applied live.
+
+Original priority, now implemented in source: bounded guide zoom → room presets and House cards → daily Learn lesson/read history → calendar agenda → compact themed Settings reminders. Plant-request intake/fulfillment is a separately scoped backend feature; the optional desktop queue can follow. Preserve the shelf work and care algorithms. Full iOS testing remains deferred/unverified for the current revision.
+
+The earlier tables below are historical snapshots. Light/Water copy is now complete, Identify uses the annotated plate, and guide routing no longer infers identity from a decorative icon. See the current plan for reconciled remaining work and acceptance criteria.
+
+## Review fixes — first batch (2026-11-14)
+
+- Corrected cactus handling checks, Echeveria/Peace Lily template advice, ZZ leaf-stalk terminology, and the orchid aerial-root watering tip. Content remains draft pending botanical review.
+- Plant guide links now require a full common/scientific name match, independent of decorative icons. The Plant guide button remains visible for every plant; unrecognized species open the searchable Field Guide instead of an unrelated species. A persistent user-selected species ID remains future work.
+- Added shared form validation for database field limits and unique room names; names are no longer silently truncated.
+- Failed writes reconcile after the queue drains. Snapshots are rejected when a newer edit or session invalidates them. The error alert provides a saved-data refresh action.
+- Photos use fresh versioned objects; ordinary plant edits no longer overwrite photo references. Old objects are retired after a confirmed reference update. If the reference update returns an ambiguous error, both objects are kept until server state can be refreshed; automatic orphan cleanup is future work. Photo downloads check session, path and edit revision before updating the cache.
+- Calendar VoiceOver counts now retain the full plant count. Health chips no longer claim every sign is pictured.
+- Added 11 unit regressions and 2 UI regressions. Executed 44 core checks (existing scheduling tests plus new regressions) via a standalone Swift assertion runner. Full Xcode build/UI tests remain unverified: package manifest sandboxing, macro services, and CoreSimulator are unavailable in this execution environment.
+
+The earlier next-step list is superseded by the current next phase above. Shelves, explicit species/icon selection and Light/Water copy are implemented below; native testing and missing shared/pest art remain pending.
+
 ## Now: Botanical Field Guide
 
 Built from the art pack in `art-source/field-guide/`. Content format: [FIELD_GUIDE_CONTENT.md](FIELD_GUIDE_CONTENT.md).
@@ -22,7 +48,7 @@ Built from the art pack in `art-source/field-guide/`. Content format: [FIELD_GUI
 | 10 | Commit and push | ✅ c70a95e |
 
 **Waiting on you:**
-- The lesson text (content package). Fill `FieldGuideLessons.json`.
+- Light and Water lesson text completed in the content pass below.
 - Shared care art, optional: images named `care_light`, `care_water`, `care_health`.
 - A botanical review of the pilot labels.
 
@@ -30,9 +56,39 @@ Built from the art pack in `art-source/field-guide/`. Content format: [FIELD_GUI
 
 All 24 species' Plant health lessons now show their plate (JPEG 90, 12 MB), 86 draft symptom cards (78 with markers and leader lines; 10 cover panels the manifest didn't list), and a "Normal for this plant" box. Pack `golden-pothos` maps to `pothos`. **Waiting on you:** review the symptom cards in `docs/HEALTH_CARDS_REVIEW.md`.
 
-## Later: Shelves in Rooms
+## Plant type and icon choices — current UI (2026-11-14)
 
-Art: `Minimalist Warm Oak Floating Shelf Layer.png` (2172×724, project root for now). Idea: show each Room's plants standing on shelves. To plan together before building.
+- Add/Edit shows the photo/icon preview, then Name, then icon and plant-type choices.
+- The main form says **Plant type** and displays common names. Canonical scientific names remain in the existing persisted species field, keeping guide matching reliable without a database migration.
+- Icon selection (strip or full picker) sets the matching plant type by default. A visible **Match icon and plant type** switch controls both directions.
+- **Use a different type** opens the type chooser while preserving artwork. Its matching option can update both; Cancel leaves the original matching preference intact.
+- Existing edits with different types/artwork retain their independent selection. Custom plant-type text is supported; scientific names are secondary in search results.
+- Plant detail uses the common name when recognized. The guide button remains available for every plant.
+
+## Room shelves — implemented (2026-11-14)
+
+- Room screens now default to oak shelves, with a Shelves/List switch. List retains due-date sorting.
+- Imported the original transparent 2172×724 shelf into `Assets.xcassets/Shelves/oak_shelf`. Its transparent margins are cropped only by the view; the source image is unchanged.
+- Existing plant cutouts sit on the shelf using individual pot baselines. Trailing foliage can hang over the edge. Shelves and Arrange use icons only; photos remain in lists and details. Plants without an icon use a leaf-and-pot fallback.
+- Shelves use three columns at standard phone widths, two on narrower screens or for larger text, and one for accessibility text with unrestricted plant-name wrapping.
+- Touch and hold to drag plants on the room shelves. Arrange shows the same numbered shelf groups, drag targets, and earlier/later arrow controls; Done commits its draft and Cancel discards it. Order is saved per room on this device; it does not sync through Supabase. New plants append, deleted plants disappear, and watering no longer shuffles positions.
+- Add Plant from a room preselects that room. Empty rooms have an Add a plant action.
+- Added 7 unit regressions and 2 UI regressions. All 7 model checks passed in a standalone Swift assertion runner; Swift syntax and diff checks passed. Simulator UI verification remains pending because the execution environment cannot run the full Xcode/Simulator workflow.
+
+## Shelf artwork tuning (2026-11-14)
+
+- Audited all 24 original cutouts. Each icon now defines the visible pot's bottom and horizontal center plus its relative display scale. String of Pearls anchors at the actual pot (0.690 of image height), instead of a hanging strand.
+- Shared contact depth is nearer the front of the oak surface; trailing foliage can extend below it. Monstera remains prominent, with smaller succulents and trailing plants scaled down for a believable collection.
+- Standard available width of 320 points or more supports three plants. Narrower displays and larger text retain fewer columns for readable labels. Shelf order and the database schema are unchanged.
+- Removed photo rendering from shelves and Arrange; photos still appear in lists/details. Form copy explains the distinction.
+- Inspected native macOS component previews of all 24 icons at three per shelf. Nine standalone geometry/order regression checks passed. Full iOS Simulator verification remains pending.
+
+## Depth, accents, and direct arrangement (2026-11-14)
+
+- Plant silhouettes have a faint shadow offset right/down (3/4 points, 5-point blur, 18% black). Shelves have a slightly wider underside shadow (3/5 points, 6-point blur, 20% black).
+- Green remains the action/care color. Adaptive oak tones appear in Learn number badges, lesson icon backgrounds, and Arrange shelf headings.
+- Direct shelf dragging reorders on hover and saves immediately. A private, same-process drag type prevents unrelated external drops. Arrange keeps a separate draft; arrows and VoiceOver actions also move plants across shelf boundaries. Reordering honors Reduce Motion.
+- 11 layout/reordering checks passed. Updated UI regression coverage covers the common-name picker and Arrange grouping/save behavior. Modified views passed an isolated iOS SDK type check using a test State wrapper because the macro/Simulator service is unavailable here. Native macOS component previews were visually inspected. Full touch-drag and UI execution still need iOS verification.
 
 ## Then: before Dec 8
 
@@ -51,3 +107,7 @@ Art: `Minimalist Warm Oak Floating Shelf Layer.png` (2172×724, project root for
 - Run tests with `-test-timeouts-enabled YES`; macOS has no `timeout` command. Run only the tests that cover the change (`-only-testing:`), not the whole suite.
 - The simulator is now **iPhone 17 (iOS 27)**; the old iPhone 16 Pro is gone. Your Google sign-in needs redoing there.
 - The HW 8 PDF is frozen. Keep the spec, glossary and ADRs current instead.
+
+## Field Guide content pass — 2026-11-14
+
+Completed 48 sourced Light and Water lessons for all 24 plants. The annotated plate is now Identifying features, with three care lessons below it; no duplicate Identify essay. Reviewed anatomy and health text, corrected plant-specific guidance, and revised all 10 care tips. Reminder and care interval labels now prompt soil checks; due-date calculations are unchanged. See [content review](FIELD_GUIDE_CONTENT_REVIEW.md) for sources, corrections and scope. Artwork and hotspot botanical verification remain pending; the iOS functional pass is deferred at the user's request.

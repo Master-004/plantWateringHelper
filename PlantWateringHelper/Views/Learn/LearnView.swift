@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LearnView: View {
+    @Environment(PlantStore.self) private var store
     private let tips = Tip.loadBundled()
     @State private var path = NavigationPath()
     @State private var didApplyDemoLaunch = false
@@ -8,22 +9,16 @@ struct LearnView: View {
     var body: some View {
         NavigationStack(path: $path) {
             List {
-                Section("Plant care basics") {
-                    ForEach(tips) { tip in
-                        NavigationLink(value: tip) {
-                            HStack(spacing: 12) {
-                                Text("\(tip.id)")
-                                    .font(.subheadline.bold())
-                                    .foregroundStyle(Color.accentColor)
-                                    .frame(width: 30, height: 30)
-                                    .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(tip.title).font(.subheadline.weight(.semibold))
-                                    Text(tip.summary).font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
-                        }
+                Section {
+                    DailyLearningView(tips: tips, accountKey: store.learningAccountKey)
+                        .id(store.learningAccountKey)
+                        .listRowInsets(EdgeInsets(top: 18, leading: 18, bottom: 18, trailing: 18))
+                }
+                Section {
+                    NavigationLink { PestGuideView() } label: {
+                        Label("Pests & problems", systemImage: "ant")
                     }
+                    .accessibilityIdentifier("pest-guide-entry")
                 }
                 // Field Guide sits at the bottom, after the general care basics.
                 Section {
@@ -49,6 +44,7 @@ struct LearnView: View {
                 }
             }
             .navigationTitle("Learn")
+            .tint(Palette.forest)
             .navigationDestination(for: Tip.self) { TipDetailView(tip: $0) }
             .fieldGuideDestinations()
             .task {

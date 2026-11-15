@@ -6,16 +6,12 @@
   },
   "sources": [
     {
-      "title": "UMN Extension: Cacti and succulents",
-      "url": "https://extension.umn.edu/houseplants/cacti-and-succulents"
+      "title": "University of Maryland Extension: Overwatered Indoor Plants",
+      "url": "https://www.extension.umd.edu/resource/overwatered-indoor-plants"
     },
     {
-      "title": "UMN Extension: Lighting for indoor plants",
-      "url": "https://extension.umn.edu/houseplants/lighting-indoor-plants"
-    },
-    {
-      "title": "UMN Extension: Insects on indoor plants",
-      "url": "https://extension.umn.edu/product-and-houseplant-pests/insects-indoor-plants"
+      "title": "UC IPM: Houseplant Problems",
+      "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
     }
   ],
   "health": {
@@ -111,7 +107,7 @@
           "whatToCheck": [
             "Check soil moisture a few centimetres down before watering.",
             "Lift the pot: a very light pot suggests dry soil, a heavy one suggests wet soil.",
-            "If the soil is wet and the plant still droops, gently check whether roots are firm and white or brown and mushy.",
+            "If the soil is wet and the plant still droops, inspect accessible roots: healthy roots are generally firm; soft, hollow or sloughing roots warrant concern. Colour alone is unreliable.",
             "Did it perk up within a day after a watering? Note what you found for next time."
           ],
           "reviewStatus": "draft",
@@ -282,13 +278,12 @@
             "Soil that has dried out",
             "Soil that has stayed wet so roots can't take up water",
             "Root damage",
-            "A sudden change in temperature or location",
-            "Long stems needing support"
+            "A sudden change in temperature or location"
           ],
           "whatToCheck": [
             "Check soil moisture a few centimetres down before watering.",
             "Lift the pot: a very light pot suggests dry soil, a heavy one suggests wet soil.",
-            "If the soil is wet and the plant still droops, gently check whether roots are firm and white or brown and mushy.",
+            "If the soil is wet and the plant still droops, inspect accessible roots: healthy roots are generally firm; soft, hollow or sloughing roots warrant concern. Colour alone is unreliable.",
             "Did it perk up within a day after a watering? Note what you found for next time."
           ],
           "reviewStatus": "draft",
@@ -357,8 +352,7 @@
           "whatYouSee": "The stem lengthens and leaves spread apart, with a pale centre.",
           "possibleCauses": [
             "Too little light",
-            "Light coming from one side only",
-            "Natural growth if the plant hasn't been pinched back"
+            "Light coming from one side only"
           ],
           "whatToCheck": [
             "How far is the plant from the nearest window, and which way does the window face?",
@@ -563,13 +557,12 @@
             "Soil that has dried out",
             "Soil that has stayed wet so roots can't take up water",
             "Root damage",
-            "A sudden change in temperature or location",
-            "Long stems needing support"
+            "A sudden change in temperature or location"
           ],
           "whatToCheck": [
             "Check soil moisture a few centimetres down before watering.",
             "Lift the pot: a very light pot suggests dry soil, a heavy one suggests wet soil.",
-            "If the soil is wet and the plant still droops, gently check whether roots are firm and white or brown and mushy.",
+            "If the soil is wet and the plant still droops, inspect accessible roots: healthy roots are generally firm; soft, hollow or sloughing roots warrant concern. Colour alone is unreliable.",
             "Did it perk up within a day after a watering? Note what you found for next time."
           ],
           "reviewStatus": "draft"
@@ -611,13 +604,12 @@
             "Soil that has dried out",
             "Soil that has stayed wet so roots can't take up water",
             "Root damage",
-            "A sudden change in temperature or location",
-            "Long stems needing support"
+            "A sudden change in temperature or location"
           ],
           "whatToCheck": [
             "Check soil moisture a few centimetres down before watering.",
             "Lift the pot: a very light pot suggests dry soil, a heavy one suggests wet soil.",
-            "If the soil is wet and the plant still droops, gently check whether roots are firm and white or brown and mushy.",
+            "If the soil is wet and the plant still droops, inspect accessible roots: healthy roots are generally firm; soft, hollow or sloughing roots warrant concern. Colour alone is unreliable.",
             "Did it perk up within a day after a watering? Note what you found for next time."
           ],
           "reviewStatus": "draft",
@@ -685,7 +677,7 @@
       "pixelWidth": 1254,
       "pixelHeight": 1254,
       "verified": false,
-      "plateDescription": "A healthy ZZ Plant, then panels of yellowing leaflets, stem bases with brown marks, curled leaflets, and a leaflet with a brown patch.",
+      "plateDescription": "A healthy ZZ Plant, then panels of yellowing leaflets, leaf-stalk bases with brown marks, curled leaflets, and a leaflet with a brown patch.",
       "normalVariation": [
         "Papery tan sheaths at the base of new stems are normal.",
         "Old healed scars on stems can stay brown and firm."
@@ -696,7 +688,7 @@
           "label": "Healthy shiny leaflets",
           "kind": "reference",
           "manifestCondition": "healthy shiny leaflets",
-          "whatYouSee": "Waxy, deep-green leaflets on thick upright stems.",
+          "whatYouSee": "Waxy, deep-green leaflets on thick upright leaf stalks.",
           "possibleCauses": [],
           "whatToCheck": [],
           "reviewStatus": "draft",
@@ -710,7 +702,7 @@
           "label": "Yellowing leaflets",
           "kind": "concern",
           "manifestCondition": "yellowing leaflets",
-          "whatYouSee": "Leaflets turn yellow, sometimes from the bottom of the stem upward.",
+          "whatYouSee": "Leaflets turn yellow, sometimes from the bottom of the leaf stalk upward.",
           "possibleCauses": [
             "Soil staying wet for long periods",
             "Soil drying out completely and staying dry",
@@ -732,10 +724,10 @@
         },
         {
           "id": "stem-base",
-          "label": "Brown marks on stem bases",
+          "label": "Brown marks on leaf-stalk bases",
           "kind": "concern",
           "manifestCondition": "brown or damaged stem bases",
-          "whatYouSee": "Dark brown streaks or patches low on the stems.",
+          "whatYouSee": "Dark brown streaks or patches low on the leaf stalks.",
           "possibleCauses": [
             "Soil staying wet for a long time",
             "Poor drainage or no drainage hole",
@@ -844,7 +836,7 @@
             "Look at the underside with a light: any tiny insects, webbing or sticky residue?",
             "Are spots dry and tan, or dark, soft and spreading?",
             "Did spots appear after a move into stronger sun or a cold window?",
-            "Remove badly affected leaves and watch whether new spots appear."
+            "Photograph the spots and watch for new or spreading damage. Separate the plant if you find pests; seek identification before treating."
           ],
           "reviewStatus": "draft",
           "x": 0.53,
@@ -945,7 +937,7 @@
             "Look at the underside with a light: any tiny insects, webbing or sticky residue?",
             "Are spots dry and tan, or dark, soft and spreading?",
             "Did spots appear after a move into stronger sun or a cold window?",
-            "Remove badly affected leaves and watch whether new spots appear."
+            "Photograph the spots and watch for new or spreading damage. Separate the plant if you find pests; seek identification before treating."
           ],
           "reviewStatus": "draft",
           "x": 0.28,
@@ -1165,13 +1157,12 @@
             "Soil that has dried out",
             "Soil that has stayed wet so roots can't take up water",
             "Root damage",
-            "A sudden change in temperature or location",
-            "Long stems needing support"
+            "A sudden change in temperature or location"
           ],
           "whatToCheck": [
             "Check soil moisture a few centimetres down before watering.",
             "Lift the pot: a very light pot suggests dry soil, a heavy one suggests wet soil.",
-            "If the soil is wet and the plant still droops, gently check whether roots are firm and white or brown and mushy.",
+            "If the soil is wet and the plant still droops, inspect accessible roots: healthy roots are generally firm; soft, hollow or sloughing roots warrant concern. Colour alone is unreliable.",
             "Did it perk up within a day after a watering? Note what you found for next time."
           ],
           "reviewStatus": "draft",
@@ -1597,7 +1588,7 @@
           ],
           "whatToCheck": [
             "Is the patch on the side facing the window?",
-            "Is it firm and dry, or soft?",
+            "Look for dry scarring versus spreading, sunken or collapsing tissue. Avoid touching spines; use protective equipment if handling is necessary.",
             "Look closely for tiny insects or webbing."
           ],
           "reviewStatus": "draft",
@@ -1616,7 +1607,7 @@
             "Physical damage or a bruise"
           ],
           "whatToCheck": [
-            "Feel the tissue: soft, translucent or mushy tissue is more concerning than dry, firm scarring.",
+            "Look for dry, firm scarring versus spreading, sunken or collapsing areas. Avoid touching spines or glochids; use protective equipment if handling is necessary.",
             "Is the soil still wet days after watering?",
             "Does the pot have a drainage hole and fast-draining mix?",
             "Look at the base of the stem and the roots for dark, soft areas."
@@ -1667,8 +1658,8 @@
           ],
           "whatToCheck": [
             "Is the soil bone dry all the way down?",
-            "Squeeze a leaf gently: firm but wrinkled, or soft and squishy?",
-            "If the soil is wet and leaves still wrinkle, check the roots for soft, dark sections."
+            "Look for shrivelling or collapsing pads without touching the glochids. Use tongs and protective equipment if handling is necessary.",
+            "If the potting mix is wet and the plant is still shrinking, inspect the base and roots using protected handling."
           ],
           "reviewStatus": "draft"
         },
@@ -1687,7 +1678,7 @@
             "Old corking scars"
           ],
           "whatToCheck": [
-            "Feel the tissue: soft, translucent or mushy tissue is more concerning than dry, firm scarring.",
+            "Look for dry, firm scarring versus spreading, sunken or collapsing areas. Avoid touching spines or glochids; use protective equipment if handling is necessary.",
             "Is the soil still wet days after watering?",
             "Does the pot have a drainage hole and fast-draining mix?",
             "Look at the base of the stem and the roots for dark, soft areas."
@@ -2012,7 +2003,7 @@
       "verified": false,
       "plateDescription": "A healthy Moth Orchid, then rows of healthy blooms, faded blooms with wrinkled leaves, and a yellow leaf, each with a root close-up.",
       "normalVariation": [
-        "Silvery-grey dry roots are healthy; they turn green when wet.",
+        "Firm silvery-grey exposed roots can be normal when dry; many become greener when wet. Root colour alone does not establish health or watering need.",
         "Flowers fade and drop after weeks of blooming; that's normal."
       ],
       "conditions": [
@@ -2037,17 +2028,15 @@
           "manifestCondition": "wrinkled leaves and faded blooms",
           "whatYouSee": "Leaves look limp and wrinkled; flowers wilt and drop.",
           "possibleCauses": [
-            "Soil staying dry for a long time",
-            "Roots that can't take up water (damaged or rotted roots)",
-            "Very bright, hot conditions",
-            "A recent repot or root disturbance",
-            "Normal end of the bloom cycle"
+            "Bark or moss staying dry for a prolonged period",
+            "Damaged roots unable to take up water",
+            "Excessive heat or direct sun",
+            "Recent root disturbance"
           ],
           "whatToCheck": [
-            "Is the soil bone dry all the way down?",
-            "Squeeze a leaf gently: firm but wrinkled, or soft and squishy?",
-            "If the soil is wet and leaves still wrinkle, check the roots for soft, dark sections.",
-            "Are the roots firm and plump, or hollow and papery?"
+            "Check moisture within the bark or moss, not only at the surface. Phalaenopsis generally needs water when the medium is nearly dry.",
+            "If the mix is wet but leaves wrinkle, inspect accessible roots for soft, hollow or sloughing sections.",
+            "Check for hot sun or a nearby heat source. Faded flowers alone may be the normal end of flowering."
           ],
           "reviewStatus": "draft",
           "x": 0.66,
@@ -2065,12 +2054,12 @@
           "possibleCauses": [
             "Bark or moss staying wet for long periods",
             "Old potting mix breaking down",
-            "An old bottom leaf ageing naturally"
+            "Natural ageing may explain an old yellow leaf, but does not explain damaged roots"
           ],
           "whatToCheck": [
-            "Squeeze a root: firm is healthy, mushy or hollow is damaged.",
-            "How long since it was repotted?",
-            "Is it the lowest, oldest leaf?"
+            "Inspect accessible roots for firm tissue versus soft, hollow or sloughing sections; colour alone is unreliable.",
+            "Is the potting mix broken down or staying wet unusually long?",
+            "Is only the oldest leaf yellowing, or are several leaves affected?"
           ],
           "reviewStatus": "draft",
           "x": 0.88,
@@ -2091,8 +2080,8 @@
           "whatYouSee": "Grey-silver roots that are still firm and plump.",
           "possibleCauses": [],
           "whatToCheck": [
-            "Squeeze a root gently: firm is healthy, hollow or mushy is not.",
-            "Water and watch: healthy roots turn green within minutes."
+            "Check the bark or moss and roots inside the pot before deciding to water. Exposed roots can dry first.",
+            "At the next needed watering, note whether the roots become greener. Some healthy roots stay pale when grown away from light."
           ],
           "reviewStatus": "draft",
           "normalVariation": "Silvery roots are healthy when dry. This is normal, not damage."
@@ -2174,5 +2163,9 @@
         }
       ]
     }
+  },
+  "textReview": {
+    "date": "2026-11-14",
+    "scope": "Editorial review of symptoms, possible causes and checks; not a diagnosis or botanical certification of artwork."
   }
 }

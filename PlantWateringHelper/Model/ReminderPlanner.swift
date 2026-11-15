@@ -63,13 +63,13 @@ enum ReminderPlanner {
         return nil
     }
 
-    /// "Fern needs water" · "Fern and Pothos need water" · "Fern and 3 others need water"
+    /// A due date prompts a moisture check, rather than prescribing watering.
     static func body(for names: [String]) -> String {
         switch names.count {
         case 0: return ""
-        case 1: return "\(names[0]) needs water"
-        case 2: return "\(names[0]) and \(names[1]) need water"
-        default: return "\(names[0]) and \(names.count - 1) others need water"
+        case 1: return "Check soil for \(names[0])"
+        case 2: return "Check soil for \(names[0]) and \(names[1])"
+        default: return "Check soil for \(names[0]) and \(names.count - 1) others"
         }
     }
 

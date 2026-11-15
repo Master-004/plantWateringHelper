@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plant Artwork"
+  short_description: "Create consistent botanical asset packs"
+  default_prompt: "Use $plant-artwork to prepare a reviewed artwork pack for a requested plant."
