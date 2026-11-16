@@ -312,6 +312,38 @@ final class SmokeTests: XCTestCase {
         assertStillRunning("plant detail → field guide")
     }
 
+    /// Regression (has broken more than once): plant → Field guide → a care lesson must open and
+    /// stay open, not bounce back to the guide. Checks Light, then back, then Water.
+    func testGuideLessonsOpenFromPlantDetail() {
+        tab("House")
+        element("room-tile-Living Room").tap()
+        let monstera = app.staticTexts["Monstera"].firstMatch
+        XCTAssertTrue(monstera.waitForExistence(timeout: 3))
+        monstera.tap()
+        let link = element("plant-field-guide-link")
+        for _ in 0..<3 {
+            if link.exists && link.isHittable { break }
+            app.swipeUp()
+        }
+        link.tap()
+        for kind in ["light", "water"] {
+            let row = element("guide-lesson-\(kind)")
+            for _ in 0..<4 {
+                if row.exists && row.isHittable { break }
+                app.swipeUp()
+            }
+            row.tap()
+            XCTAssertTrue(element("lesson-\(kind)").waitForExistence(timeout: 3), "\(kind) lesson didn't open")
+            // The bug: the lesson appears, then bounces back to the guide. Give it time to bounce.
+            Thread.sleep(forTimeInterval: 1.5)
+            XCTAssertTrue(element("lesson-\(kind)").exists, "\(kind) lesson bounced back to the guide")
+            XCTAssertFalse(app.navigationBars["Monstera"].exists, "\(kind) lesson bounced back to the guide")
+            XCTAssertFalse(app.navigationBars["House"].exists, "Opening the \(kind) lesson fell back to House")
+            app.navigationBars.buttons.firstMatch.tap()   // back to the species guide
+            XCTAssertTrue(app.navigationBars["Monstera"].waitForExistence(timeout: 3), "Back from \(kind) didn't return to the guide")
+        }
+    }
+
     func testDecorativeIconDoesNotOpenAnUnrelatedGuide() {
         tab("House")
         element("room-tile-Living Room").tap()

@@ -136,6 +136,7 @@ struct SpeciesGuideView: View {
                                           isReady: guide.isReady(lesson, for: species.id))
                             }
                             .buttonStyle(.plain)
+                            .accessibilityIdentifier("guide-lesson-\(lesson.kind)")
                         }
                     }
                     .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
@@ -226,6 +227,7 @@ struct LessonView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .botanicalBackground()
+            .accessibilityIdentifier("lesson-\(route.kind)")
             .navigationTitle(lesson.displayTitle)
             .navigationBarTitleDisplayMode(.inline)
             .fullScreenCover(isPresented: $showingExplorer) {

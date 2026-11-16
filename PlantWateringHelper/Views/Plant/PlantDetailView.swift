@@ -87,34 +87,21 @@ struct PlantDetailView: View {
             }
 
             Section {
-                Button { showingGuide = true } label: {
-                    HStack(spacing: 14) {
-                        Group {
-                            if let species, UIImage(named: species.imageName) != nil {
-                                Image(species.imageName).resizable().scaledToFill()
-                            } else {
-                                Image(systemName: "book.closed").font(.title3).foregroundStyle(Palette.oak)
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                    .background(Palette.oakWash)
-                            }
-                        }
-                        .frame(width: 52, height: 52)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(species.map { "\($0.displayName) field guide" } ?? "Field guide")
-                                .font(.body.weight(.semibold)).foregroundStyle(.primary)
-                            Text(species == nil ? "Set a plant type to open its guide"
-                                                : "Identify, light, water and health")
-                                .font(.caption).foregroundStyle(.secondary)
-                        }
-                        Spacer(minLength: 0)
-                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                // Matched plants push the guide by value, like the rest of the guide's links. Mixing
+                // an isPresented destination with value pushes made lesson taps pop back to House.
+                if let species {
+                    NavigationLink(value: GuideRoute(speciesID: species.id)) { guideRowLabel(species) }
+                        .accessibilityLabel("\(species.displayName) field guide")
+                        .accessibilityIdentifier("plant-field-guide-link")
+                } else {
+                    Button { showingGuide = true } label: {
+                        HStack { guideRowLabel(nil); Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary) }
+                            .contentShape(Rectangle())
                     }
-                    .contentShape(Rectangle())
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Field guide. Set a plant type to open its guide")
+                    .accessibilityIdentifier("plant-field-guide-link")
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(species.map { "\($0.displayName) field guide" } ?? "Field guide. Set a plant type to open its guide")
-                .accessibilityIdentifier("plant-field-guide-link")
             }
 
             Section {
@@ -171,6 +158,7 @@ struct PlantDetailView: View {
         .sheet(isPresented: $showingPostpone) { PostponeSheet(plant: plant) }
         .sheet(item: $wateringSheet) { mode in WateringSheet(plant: plant, mode: mode) }
         .navigationDestination(isPresented: $showingGuide) {
+            // Only for plants without a matched type; matched plants push GuideRoute instead.
             if let species = FieldGuide.shared.species(for: plant) {
                 SpeciesGuideView(speciesID: species.id)
             } else {
@@ -189,6 +177,29 @@ struct PlantDetailView: View {
 }
 
 extension PlantDetailView {
+    func guideRowLabel(_ species: GuideSpecies?) -> some View {
+        HStack(spacing: 14) {
+            Group {
+                if let species, UIImage(named: species.imageName) != nil {
+                    Image(species.imageName).resizable().scaledToFill()
+                } else {
+                    Image(systemName: "book.closed").font(.title3).foregroundStyle(Palette.oak)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Palette.oakWash)
+                }
+            }
+            .frame(width: 52, height: 52)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(species.map { "\($0.displayName) field guide" } ?? "Field guide")
+                    .font(.body.weight(.semibold)).foregroundStyle(.primary)
+                Text(species == nil ? "Set a plant type to open its guide" : "Identify, light, water and health")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+        }
+    }
+
     /// Plant type only when it adds something (not "Monstera / Monstera"). Room is in Details.
     func subtitle(for plant: Plant, species: GuideSpecies?) -> String? {
         let type = species?.displayName ?? plant.species.flatMap { FormValidation.trimmed($0).isEmpty ? nil : $0 }
