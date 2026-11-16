@@ -156,5 +156,167 @@
       "caution": "Different aphid species vary in color; visual damage alone does not establish diagnosis.",
       "plateDescription": "Educational illustration of aphids, including close-up pest features and possible signs on a plant. Reference artwork, not a diagnosis."
     }
+  ],
+  "problems": [
+    {
+      "id": "too_wet",
+      "name": "Mix staying too wet",
+      "symbol": "drop.triangle",
+      "summary": "Soggy mix, yellowing lower leaves",
+      "what_you_see": [
+        "Mix still damp several days after watering",
+        "Lower leaves turning yellow or soft",
+        "Wilting even though the mix is wet",
+        "Musty smell, or roots that are brown and mushy"
+      ],
+      "can_be_linked_to": [
+        "Watering before the mix has dried enough for this plant",
+        "A pot without drainage, or water left in the cover or saucer",
+        "Dense, old mix that holds water",
+        "Less light or cooler weather slowing water use"
+      ],
+      "what_to_check": [
+        "Feel the mix below the surface and lift the pot to judge its weight",
+        "Check the cover or saucer for standing water",
+        "Ease the plant out and look at the roots: firm and pale is healthy"
+      ],
+      "caution": "Wilting can look the same when a plant is too wet or too dry. Check the mix before watering again."
+    },
+    {
+      "id": "too_dry",
+      "name": "Mix drying out too much",
+      "symbol": "drop.halffull",
+      "summary": "Limp leaves, crisp edges, light pot",
+      "what_you_see": [
+        "Leaves drooping or curling",
+        "Crisp, brown leaf edges",
+        "Mix pulling away from the side of the pot",
+        "Pot feels very light"
+      ],
+      "can_be_linked_to": [
+        "Long gaps between waterings for a thirsty plant",
+        "Water running straight through very dry mix",
+        "A pot that is small for the root system",
+        "Warm, bright or drafty spots"
+      ],
+      "what_to_check": [
+        "Push a finger into the mix and lift the pot",
+        "See whether water drains out immediately without soaking in",
+        "Look for roots circling the pot or coming out of the holes"
+      ],
+      "caution": "Crisp edges can also be linked to dry air or salts in the water, so look at the whole picture."
+    },
+    {
+      "id": "scorch",
+      "name": "Too much direct sun",
+      "symbol": "sun.max.trianglebadge.exclamationmark",
+      "summary": "Bleached or brown patches facing the light",
+      "what_you_see": [
+        "Pale, bleached or papery patches",
+        "Brown patches on the side facing the window",
+        "Damage on the top leaves while lower leaves look fine"
+      ],
+      "can_be_linked_to": [
+        "Hot afternoon sun through glass",
+        "A sudden move to a brighter spot",
+        "Leaves touching a sunny window"
+      ],
+      "what_to_check": [
+        "Watch where sunlight falls on the plant at different times of day",
+        "Compare leaves facing the window with leaves facing the room",
+        "Check the plant's light needs in the Field Guide"
+      ],
+      "caution": "Damaged patches won't turn green again; watch new leaves to see whether a change helped."
+    },
+    {
+      "id": "low_light",
+      "name": "Not enough light",
+      "symbol": "sun.min",
+      "summary": "Leggy stems, small leaves, leaning",
+      "what_you_see": [
+        "Long gaps between leaves on stretched stems",
+        "New leaves smaller or paler than older ones",
+        "Plant leaning hard toward the window",
+        "Variegated plants losing their pattern"
+      ],
+      "can_be_linked_to": [
+        "A spot far from a window",
+        "Shorter, darker winter days",
+        "Neighbouring plants or curtains shading it"
+      ],
+      "what_to_check": [
+        "Notice how bright the spot is at midday",
+        "Compare new growth with older leaves",
+        "Check the plant's light needs in the Field Guide"
+      ],
+      "caution": "Plants in lower light also use less water, so check the mix before watering."
+    },
+    {
+      "id": "dry_air",
+      "name": "Dry air",
+      "symbol": "humidity",
+      "summary": "Brown tips on humidity-loving plants",
+      "what_you_see": [
+        "Brown, crispy leaf tips",
+        "New leaves that tear or don't unfurl cleanly",
+        "Edges curling on thin-leaved plants"
+      ],
+      "can_be_linked_to": [
+        "Heating or air-conditioning running",
+        "Vents or radiators blowing on the plant",
+        "Humidity-loving plants such as calathea or ferns in dry rooms"
+      ],
+      "what_to_check": [
+        "Look for vents, heaters or drafts near the plant",
+        "Check whether the tips appear on new or old leaves",
+        "If you have a humidity gauge, read it near the plant"
+      ],
+      "caution": "Brown tips have several possible links, including watering and salts. Dry air is only one of them."
+    },
+    {
+      "id": "cold",
+      "name": "Cold or drafts",
+      "symbol": "thermometer.snowflake",
+      "summary": "Dark, limp or translucent patches",
+      "what_you_see": [
+        "Dark, water-soaked or translucent patches",
+        "Leaves going limp soon after a cold night",
+        "Damage on leaves touching a cold window"
+      ],
+      "can_be_linked_to": [
+        "Leaves touching window glass in winter",
+        "Cold drafts from doors or windows",
+        "Moving a plant through cold air"
+      ],
+      "what_to_check": [
+        "Feel the window glass and the air at night",
+        "Check whether the damaged leaves face a door or window",
+        "Look for new, healthy growth over the next weeks"
+      ],
+      "caution": "Cold-damaged leaves rarely recover; trimming them is optional once you've fixed the spot."
+    },
+    {
+      "id": "pale_growth",
+      "name": "Pale or yellowing new growth",
+      "symbol": "leaf",
+      "summary": "New leaves lighter than older ones",
+      "what_you_see": [
+        "New leaves noticeably paler or yellow",
+        "Overall faded colour",
+        "Slow growth during the growing season"
+      ],
+      "can_be_linked_to": [
+        "Not enough light",
+        "Old, exhausted mix that hasn't been refreshed",
+        "Roots in poor condition from staying too wet",
+        "Natural pale new growth that darkens as it matures, in some plants"
+      ],
+      "what_to_check": [
+        "Compare a new leaf over the next two weeks to see whether it darkens",
+        "Check light and watering first",
+        "Note when the plant was last repotted or fed"
+      ],
+      "caution": "Yellowing has many possible links. Rule out watering and light before changing feeding."
+    }
   ]
 }

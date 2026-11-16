@@ -20,3 +20,28 @@ struct PestStudy: Decodable, Identifiable {
         return file.pests
     }
 }
+
+/// A common care problem (not a pest): what it can look like, what it can be linked to, and
+/// what to check. Never a diagnosis from one sign.
+struct CareProblem: Decodable, Identifiable {
+    let id: String
+    let name: String
+    let symbol: String
+    let summary: String
+    let whatYouSee: [String]
+    let canBeLinkedTo: [String]
+    let whatToCheck: [String]
+    let caution: String
+    enum CodingKeys: String, CodingKey {
+        case id, name, symbol, summary, caution
+        case whatYouSee = "what_you_see"
+        case canBeLinkedTo = "can_be_linked_to"
+        case whatToCheck = "what_to_check"
+    }
+    static func loadBundled() -> [Self] {
+        struct File: Decodable { let problems: [CareProblem]? }
+        guard let url = Bundle.main.url(forResource: "PestStudies", withExtension: "json"),
+              let data = try? Data(contentsOf: url), let file = try? JSONDecoder().decode(File.self, from: data) else { return [] }
+        return file.problems ?? []
+    }
+}

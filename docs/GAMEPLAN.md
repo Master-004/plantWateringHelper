@@ -19,7 +19,8 @@ Order: colors → House/rooms → shelves (iPhone-style wiggle editing, size gro
 - ✅ **Plant card:** name with type only when it differs; one soil-check line; one big Water button with Postpone / Watered earlier? as text links; Field guide moved to its own row with the plate thumbnail; watered history in water-blue.
 - ✅ **Calendar:** water-blue dots for watered, oak outlines for soil checks, oak-shaded days off; key (with Day off) right under the month; agenda rows labelled Soil check / Watered, Watered section only when there is one.
 - ✅ **Learn:** compact Today's lesson card opens the full lesson; reaching the end marks it read (no Mark as read button); Next lesson link and bookmark (Save for later); library rows with illustration or topic icon, read checks, and a Saved for later section; Pests row styled like the others.
-- Art to make: humidity (required); too wet, too dry, seasons, pick a plant (recommended); 6 pest + ~7 problem icons; optional room art.
+- ✅ **Pests & problems:** split into Pests and Care problems; 7 new problem cards (too wet, too dry, direct sun, low light, dry air, cold, pale new growth) with "can be linked to" wording and a content test; pest rows show the insect close-up cropped from each plate; problems use oak symbol tiles.
+- Art to make: humidity (required); too wet, too dry, seasons, pick a plant (recommended); 7 care-problem icons (optional; symbols in place); optional room art. Pest icons no longer needed (close-ups cropped from the plates).
 
 ## Current next phase — requests and UI/UX
 

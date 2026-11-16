@@ -1,6 +1,7 @@
 import Foundation
 import CoreGraphics
 import Testing
+import UIKit
 @testable import PlantWateringHelper
 
 @Suite("Guide containment")
@@ -124,6 +125,20 @@ struct PresentationContentTests {
         #expect(RoomKind.bedroom.nextName(among: rooms) == "Bedroom 3")
         // Editing a room never counts its own name as taken.
         #expect(RoomKind.bedroom.nextName(among: rooms, excluding: rooms[0].id) == "Bedroom")
+    }
+    @Test func careProblemsAreCompleteAndNeverClaimADiagnosis() {
+        let problems = CareProblem.loadBundled()
+        #expect(problems.count == 7)
+        #expect(Set(problems.map(\.id)).count == problems.count)
+        let banned = ["this means", "caused by", "is caused", "definitely", "diagnos"]
+        for problem in problems {
+            #expect(problem.canBeLinkedTo.count >= 2, "\(problem.id) needs several possible links")
+            #expect(!problem.whatYouSee.isEmpty && !problem.whatToCheck.isEmpty && !problem.caution.isEmpty)
+            #expect(UIImage(systemName: problem.symbol) != nil, "\(problem.id) symbol missing")
+            let text = ([problem.summary, problem.caution] + problem.whatYouSee + problem.canBeLinkedTo + problem.whatToCheck)
+                .joined(separator: " ").lowercased()
+            for phrase in banned { #expect(!text.contains(phrase), "\(problem.id) says \(phrase)") }
+        }
     }
     @Test func recoveredPestsAndSharedCareHaveCompleteMappings() {
         let pests = PestStudy.loadBundled()

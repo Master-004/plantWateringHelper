@@ -345,6 +345,11 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(study.waitForExistence(timeout: 3))
         study.tap()
         XCTAssertTrue(app.staticTexts["What to check"].waitForExistence(timeout: 3))
+        app.navigationBars.buttons.firstMatch.tap()
+        let problem = element("care-problem-too_wet")
+        for _ in 0..<5 where !problem.isHittable { app.swipeUp() }
+        problem.tap()
+        XCTAssertTrue(app.staticTexts["Can be linked to (any of these)"].waitForExistence(timeout: 3))
     }
 
     func testPlantNameLimitKeepsFormOpenWithoutTruncation() {
