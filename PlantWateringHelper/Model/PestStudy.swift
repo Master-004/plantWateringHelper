@@ -28,12 +28,15 @@ struct CareProblem: Decodable, Identifiable {
     let name: String
     let symbol: String
     let summary: String
+    /// Optional shared care illustration (asset name), shown above the card.
+    let imageName: String?
     let whatYouSee: [String]
     let canBeLinkedTo: [String]
     let whatToCheck: [String]
     let caution: String
     enum CodingKeys: String, CodingKey {
         case id, name, symbol, summary, caution
+        case imageName = "image_name"
         case whatYouSee = "what_you_see"
         case canBeLinkedTo = "can_be_linked_to"
         case whatToCheck = "what_to_check"

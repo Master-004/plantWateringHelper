@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "care_too_wet.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

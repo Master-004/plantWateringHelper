@@ -95,6 +95,9 @@ private struct CareProblemView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
+                if let image = problem.imageName {
+                    SharedCareIllustration(name: image)
+                }
                 HStack(spacing: 14) {
                     Image(systemName: problem.symbol)
                         .font(.title2).foregroundStyle(Palette.oak)
@@ -167,8 +170,17 @@ struct SharedCareIllustration: View {
                 .frame(maxWidth: .infinity)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
                 .accessibilityLabel(description)
-            Text("General demonstration using Pothos. Follow the needs of your own plant.")
-                .font(.caption).foregroundStyle(.secondary)
+            Text(caption).font(.caption).foregroundStyle(.secondary)
+        }
+    }
+    /// Kept in code (not baked into the art): what the picture is and isn't telling you.
+    private var caption: String {
+        switch name {
+        case "care_humidity": "Example using a Calathea. Not every plant needs extra humidity."
+        case "care_too_wet": "Water left standing for days is the concern; a little draining right after watering is normal."
+        case "care_seasons": "One plant through the year. Judge your own plant's mix rather than a calendar."
+        case "care_pick_a_plant": "Example spots only. Measure the light where your plant will actually sit."
+        default: "General demonstration using Pothos. Follow the needs of your own plant."
         }
     }
     private var description: String {
@@ -176,6 +188,11 @@ struct SharedCareIllustration: View {
         case "care_light": "Pothos beside a bright window with a sheer curtain filtering light."
         case "care_drainage": "A cutaway pot showing roots in potting mix and drainage holes allowing excess water into a saucer. Empty collected water."
         case "care_repotting": "A plant with its root ball beside its old pot and a modestly larger replacement pot."
+        case "care_humidity": "A Calathea beside a small humidifier, with a healthy leaf and a leaf with crispy brown edges."
+        case "care_too_wet": "A pothos in waterlogged potting mix with water standing in the saucer, and a close-up of soggy mix."
+        case "care_too_dry": "A pothos in very dry, cracked potting mix with drooping, crisp-edged leaves beside a watering can."
+        case "care_seasons": "The same plant by a window in spring, summer, autumn and winter light."
+        case "care_pick_a_plant": "Different plants in different spots: a bright window, shelves, a dim bedroom corner, a humid bathroom and a sunny sill."
         default: "A finger checking potting mix, with wetter and drier examples. The appropriate drying depth depends on the plant."
         }
     }

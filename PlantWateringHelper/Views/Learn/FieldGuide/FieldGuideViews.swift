@@ -45,7 +45,7 @@ struct FieldGuideView: View {
         }
         .botanicalBackground()
         .navigationTitle("Field Guide")
-        .searchable(text: $search, prompt: "Search plants")
+        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search plants")
     }
 }
 

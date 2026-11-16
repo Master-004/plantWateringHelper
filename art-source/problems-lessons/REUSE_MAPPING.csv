@@ -1,0 +1,30 @@
+problem_id,plant,health_card_heading,usage_note,lookup_method
+too-wet,Aloe Vera,"Soft, translucent or brown tissue",strong visual symptom,exact_review_heading
+too-wet,Echeveria,"Soft, translucent lower leaves",strong visual symptom,exact_review_heading
+too-wet,Moth Orchid,Yellowing leaf and damaged roots,roots require inspection,exact_review_heading
+too-wet,Snake Plant,"Soft, darkened leaf base",check firmness; avoid declaring rot,exact_review_heading
+too-wet,ZZ Plant,Brown marks on stem bases,brown dry markings may be normal,exact_review_heading
+too-dry,Aloe Vera,"Thin, wrinkled leaves",could also be root damage,exact_review_heading
+too-dry,String of Pearls,Shrivelled pearls,could also be root damage,exact_review_heading
+too-dry,Peace Lily,Wilting leaves,wet roots can also cause wilt,exact_review_heading
+too-dry,Pothos,"Limp, wilting leaves",confirm soil dryness,exact_review_heading
+too-dry,Jade Plant,Wrinkled leaves,different from mushy tissue,exact_review_heading
+too-much-sun,Rubber Plant,Large brown patches,may also be cold or physical injury,exact_review_heading
+too-much-sun,Golden Barrel Cactus,Pale or scarred patches,sunburn versus firm scars,exact_review_heading
+too-much-sun,Snake Plant,Dry brown patch,sunburn versus old injury,exact_review_heading
+too-much-sun,Chinese Evergreen,Brown leaf patches,cold injury or leaf spots can also look similar,exact_review_heading
+too-little-light,Echeveria,Stretched growth,clear low-light example,exact_review_heading
+too-little-light,Polka Dot Plant,"Leggy, sparse growth",also responds to pruning,exact_review_heading
+too-little-light,Dracaena,Yellowing beyond the stripes,nonspecific; do not label as proof,exact_review_heading
+dry-air,Calathea,"Crispy, curled edges","also salts, sun, water stress",exact_review_heading
+dry-air,Parlor Palm,Brown leaflet tips,also salts and dry soil,exact_review_heading
+dry-air,Spider Plant,Brown leaf tips,also fluoride/salts and mechanical damage,exact_review_heading
+dry-air,Peace Lily,Brown tips and edges,nonspecific,exact_review_heading
+cold-damage,Rubber Plant,Large brown patches,requires recent cold exposure clue,exact_review_heading
+cold-damage,Chinese Evergreen,Brown leaf patches,cold glass/draft differential,exact_review_heading
+cold-damage,Snake Plant,Dry brown patch,can also be sunburn/physical injury,exact_review_heading
+pale-new-growth,Monstera,Healthy foliage,normal younger leaves may lack splits,exact_review_heading
+pale-new-growth,Heartleaf Philodendron,Healthy foliage,new leaves naturally lighter green,exact_review_heading
+pale-new-growth,Fiddle Leaf Fig,Healthy broad leaves,new leaves start light green,exact_review_heading
+pale-new-growth,Dracaena,Healthy variegation,variegation is not damage,exact_review_heading
+pale-new-growth,Pothos,Healthy variegation,gold patterns are normal,exact_review_heading

@@ -17,3 +17,8 @@ art-source/field-guide/handoff/preview_contact_sheet.jpg
 art-source/field-guide/health/plant_health_24_swiftui_handoff/images/
 art-source/field-guide/health/plant_health_24_swiftui_handoff/contact-sheet.jpg
 docs/review-plates/
+
+# Problems/lessons art pack: originals stay local; app uses JPEG copies in Assets.xcassets/Care
+art-source/problems-lessons/artwork/
+art-source/problems-lessons/contact-sheet.jpg
+art-source/*.zip

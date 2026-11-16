@@ -145,6 +145,14 @@ struct PresentationContentTests {
         #expect(pests.count == 6)
         #expect(Set(pests.map(\.id)).count == 6)
         #expect(pests.allSatisfy { !$0.whatToCheck.isEmpty && !$0.caution.isEmpty && !$0.plateDescription.isEmpty })
-        #expect(Set(Tip.loadBundled().compactMap(\.illustrationName)) == ["care_water", "care_light", "care_drainage", "care_repotting"])
+        // Every lesson has a picture, and each named picture is in the asset catalog.
+        let tips = Tip.loadBundled()
+        #expect(tips.allSatisfy { $0.illustrationName != nil })
+        for name in Set(tips.compactMap(\.illustrationName)) {
+            #expect(UIImage(named: name) != nil, "\(name) missing from the asset catalog")
+        }
+        for problem in CareProblem.loadBundled() {
+            if let name = problem.imageName { #expect(UIImage(named: name) != nil, "\(name) missing") }
+        }
     }
 }

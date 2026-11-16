@@ -464,37 +464,45 @@ final class SmokeTests: XCTestCase {
         assertStillRunning("editing shelves")
     }
 
-    /// "Can't find your plant?" from the type picker: send a request (demo mode keeps it in memory),
-    /// then find it under Settings → Plant requests.
-    func testPlantRequestFromTypePicker() throws {
-        // TODO(revisit): XCUITest doesn't find "request-plant-link" after scrolling the picker,
-        // though it shows and works on the simulator (checked by hand 2026-11-16).
-        throw XCTSkip("Revisit: request link not found by XCUITest after scrolling the type picker")
-        openAddPlant()
-        let choose = element("choose-plant-species")
-        XCTAssertTrue(choose.waitForExistence(timeout: 3))
-        for _ in 0..<4 where !choose.isHittable { app.swipeUp() }
-        choose.tap()
-        XCTAssertTrue(app.navigationBars["Choose plant type"].waitForExistence(timeout: 3))
-        let link = element("request-plant-link")   // below the lazily loaded species list
-        for _ in 0..<10 where !(link.exists && link.isHittable) { app.swipeUp() }
-        XCTAssertTrue(link.isHittable)
+    /// Search the Field Guide for a plant that isn't there, request it from the empty results
+    /// (name prefilled from the search), then find it under Settings → Plant requests.
+    /// Demo mode keeps the request in memory. The type picker uses the same request link.
+    func testPlantRequestFromFieldGuideSearch() {
+        tab("Learn")
+        let guide = element("field-guide-entry")
+        for _ in 0..<4 {
+            if guide.exists && guide.isHittable { break }
+            app.swipeUp()
+        }
+        guide.tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 3))
+        search.tap()
+        search.typeText("Bird of paradise\n")   // Return closes the keyboard so the tab bar works
+
+        let link = app.buttons["request-plant-link"]   // under "No results"
+        XCTAssertTrue(link.waitForExistence(timeout: 3))
         link.tap()
         let name = app.textFields["request-common-name"]
         XCTAssertTrue(name.waitForExistence(timeout: 3))
-        name.tap()
-        name.typeText("Bird of paradise")
-        element("send-plant-request").tap()
+        XCTAssertEqual(name.value as? String, "Bird of paradise", "Search should prefill the plant name")
+        app.buttons["send-plant-request"].tap()
         XCTAssertTrue(element("plant-request-sent").waitForExistence(timeout: 5))
         app.buttons["Done"].tap()
-        app.buttons["Cancel"].firstMatch.tap()   // type picker
-        app.buttons["Cancel"].firstMatch.tap()   // Add plant
+        XCTAssertTrue(element("plant-request-sent").waitForNonExistence(timeout: 3))
+
         tab("Settings")
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 3))
         let requests = element("settings-plant-requests")
-        for _ in 0..<5 where !(requests.exists && requests.isHittable) { app.swipeUp() }
+        for _ in 0..<5 {
+            if requests.exists && requests.isHittable { break }
+            app.swipeUp()
+        }
         requests.tap()
-        XCTAssertTrue(app.staticTexts["Bird of paradise"].waitForExistence(timeout: 3))
-        XCTAssertTrue(app.staticTexts["Received"].exists)
+        // Each request row reads as one item: "Bird of paradise, Received, Sent …".
+        let row = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS 'Bird of paradise' AND label CONTAINS 'Received'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 3))
     }
 
     /// Seeded random tapping across House, Calendar and Settings (Learn is skipped because

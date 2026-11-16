@@ -180,7 +180,8 @@
         "Check the cover or saucer for standing water",
         "Ease the plant out and look at the roots: firm and pale is healthy"
       ],
-      "caution": "Wilting can look the same when a plant is too wet or too dry. Check the mix before watering again."
+      "caution": "Wilting can look the same when a plant is too wet or too dry. Check the mix before watering again.",
+      "image_name": "care_too_wet"
     },
     {
       "id": "too_dry",
@@ -204,7 +205,8 @@
         "See whether water drains out immediately without soaking in",
         "Look for roots circling the pot or coming out of the holes"
       ],
-      "caution": "Crisp edges can also be linked to dry air or salts in the water, so look at the whole picture."
+      "caution": "Crisp edges can also be linked to dry air or salts in the water, so look at the whole picture.",
+      "image_name": "care_too_dry"
     },
     {
       "id": "scorch",
@@ -226,7 +228,8 @@
         "Compare leaves facing the window with leaves facing the room",
         "Check the plant's light needs in the Field Guide"
       ],
-      "caution": "Damaged patches won't turn green again; watch new leaves to see whether a change helped."
+      "caution": "Damaged patches won't turn green again; watch new leaves to see whether a change helped.",
+      "image_name": null
     },
     {
       "id": "low_light",
@@ -249,7 +252,8 @@
         "Compare new growth with older leaves",
         "Check the plant's light needs in the Field Guide"
       ],
-      "caution": "Plants in lower light also use less water, so check the mix before watering."
+      "caution": "Plants in lower light also use less water, so check the mix before watering.",
+      "image_name": null
     },
     {
       "id": "dry_air",
@@ -271,7 +275,8 @@
         "Check whether the tips appear on new or old leaves",
         "If you have a humidity gauge, read it near the plant"
       ],
-      "caution": "Brown tips have several possible links, including watering and salts. Dry air is only one of them."
+      "caution": "Brown tips have several possible links, including watering and salts. Dry air is only one of them.",
+      "image_name": "care_humidity"
     },
     {
       "id": "cold",
@@ -293,7 +298,8 @@
         "Check whether the damaged leaves face a door or window",
         "Look for new, healthy growth over the next weeks"
       ],
-      "caution": "Cold-damaged leaves rarely recover; trimming them is optional once you've fixed the spot."
+      "caution": "Cold-damaged leaves rarely recover; trimming them is optional once you've fixed the spot.",
+      "image_name": null
     },
     {
       "id": "pale_growth",
@@ -316,7 +322,8 @@
         "Check light and watering first",
         "Note when the plant was last repotted or fed"
       ],
-      "caution": "Yellowing has many possible links. Rule out watering and light before changing feeding."
+      "caution": "Yellowing has many possible links. Rule out watering and light before changing feeding.",
+      "image_name": null
     }
   ]
 }

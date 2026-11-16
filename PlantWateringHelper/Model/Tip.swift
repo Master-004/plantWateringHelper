@@ -10,10 +10,15 @@ struct Tip: Identifiable, Decodable, Hashable {
 
     var illustrationName: String? {
         switch id {
-        case 1, 2, 3, 5: "care_water"
-        case 4, 10: "care_light"
+        case 1: "care_water"
+        case 2: "care_too_wet"
+        case 3: "care_too_dry"
+        case 4: "care_light"
+        case 5: "care_seasons"
         case 6, 7: "care_drainage"
         case 8: "care_repotting"
+        case 9: "care_humidity"
+        case 10: "care_pick_a_plant"
         default: nil
         }
     }

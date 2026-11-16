@@ -15,6 +15,20 @@ The six pest studies and four shared-care illustrations were recovered from the 
 | fungus_gnats | `pest_fungus_gnats` | Learn → Pests & problems | Imported and connected |
 | aphids | `pest_aphids` | Learn → Pests & problems | Imported and connected |
 
+## Lesson and problem art (2026-11-16)
+
+Five new pictures from `art-source/problems-lessons` (originals kept locally; app uses JPEG 90 copies, 2.9 MB total). Every Learn lesson now has its own picture; captions and accessibility descriptions live in code, not in the art.
+
+| Artwork | App asset | Placement |
+|---|---|---|
+| humidity | `care_humidity` | Tip 9; Dry air problem |
+| too-wet | `care_too_wet` | Tip 2; Mix staying too wet problem |
+| too-dry | `care_too_dry` | Tip 3; Mix drying out too much problem |
+| seasons | `care_seasons` | Tip 5 |
+| pick-a-plant-for-your-space | `care_pick_a_plant` | Tip 10 |
+
+The same pack's longer problem lessons (`PROBLEM_LESSONS.json`) and links to matching health cards (`REUSE_MAPPING.csv`) are **not merged yet**.
+
 ## Next queued work
 
 1. **Botanical review:** verify the 24 botanical/24 health plates and 115 existing anatomy hotspots. Existing draft flags remain.

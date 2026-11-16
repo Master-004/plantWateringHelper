@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "1.0-draft",
+  "status": "new_shared_lessons_not_merged_with_app",
+  "source": "HEALTH_CARDS_REVIEW.md — generated 2026-11-14, 86 draft cards",
+  "caveat": "Mapping is by exact species and displayed review heading, not stable internal card IDs. Resolve identifiers against FieldGuideHealth.json before linking. Existing card verified flags remain unchanged.",
+  "lessons": [
+    {
+      "id": "too-wet",
+      "title": "Overwatering & root stress",
+      "summary": "Roots need air as well as water. Mix that stays wet too long can stress or damage them.",
+      "whatYouMaySee": [
+        "Yellowing or drooping even when the mix feels wet",
+        "Soft, translucent foliage or a dark, soft stem base",
+        "Slow growth; sometimes a sour smell from the growing medium"
+      ],
+      "possibleCauses": [
+        "Watering again before the mix has dried enough for that species",
+        "Blocked drainage or water left in a saucer",
+        "An overly dense mix or an oversized pot that dries slowly"
+      ],
+      "whatToCheck": [
+        "Feel the growing medium below the surface; how long has it stayed wet?",
+        "Check drainage holes and remove standing saucer water.",
+        "If symptoms persist despite wet mix, gently inspect roots for firm versus soft, damaged tissue."
+      ],
+      "firstSteps": [
+        "Pause watering until the medium reaches this species’ appropriate dryness.",
+        "Empty standing water and improve airflow and drainage.",
+        "If roots are visibly damaged, remove dead material and repot into appropriate fresh mix."
+      ],
+      "normalNote": "One older yellow leaf alone does not mean overwatering or root rot.",
+      "imageId": "too-wet",
+      "existingExamples": [
+        {
+          "species": "Aloe Vera",
+          "cardTitle": "Soft, translucent or brown tissue",
+          "note": "strong visual symptom",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Echeveria",
+          "cardTitle": "Soft, translucent lower leaves",
+          "note": "strong visual symptom",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Moth Orchid",
+          "cardTitle": "Yellowing leaf and damaged roots",
+          "note": "roots require inspection",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Snake Plant",
+          "cardTitle": "Soft, darkened leaf base",
+          "note": "check firmness; avoid declaring rot",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "ZZ Plant",
+          "cardTitle": "Brown marks on stem bases",
+          "note": "brown dry markings may be normal",
+          "matchType": "exact_review_heading"
+        }
+      ]
+    },
+    {
+      "id": "too-dry",
+      "title": "Underwatering & dry growing medium",
+      "summary": "When the growing medium dries beyond what a plant tolerates, leaves may wilt or lose firmness.",
+      "whatYouMaySee": [
+        "Dry, light potting mix that may pull away from the pot",
+        "Limp foliage or crisp margins",
+        "Wrinkling in water-storing leaves or pearls"
+      ],
+      "possibleCauses": [
+        "A longer-than-usual gap between waterings",
+        "Heat, bright light, or small containers drying the mix faster",
+        "Damaged roots unable to take up water even when moisture is present"
+      ],
+      "whatToCheck": [
+        "Check moisture below the surface and compare with the plant’s normal needs.",
+        "Lift the pot to assess weight, or use a wooden skewer.",
+        "If the mix is damp but leaves still wilt, check root condition rather than automatically watering."
+      ],
+      "firstSteps": [
+        "If the medium is genuinely dry for this species, water thoroughly and let excess drain.",
+        "For very dry, water-repellent mix, rehydrate gradually rather than repeatedly wetting just the surface.",
+        "Recheck leaf firmness over the next day; adjust future watering to observed conditions."
+      ],
+      "normalNote": "Some succulents tolerate much drier mix than tropical foliage plants.",
+      "imageId": "too-dry",
+      "existingExamples": [
+        {
+          "species": "Aloe Vera",
+          "cardTitle": "Thin, wrinkled leaves",
+          "note": "could also be root damage",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "String of Pearls",
+          "cardTitle": "Shrivelled pearls",
+          "note": "could also be root damage",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Peace Lily",
+          "cardTitle": "Wilting leaves",
+          "note": "wet roots can also cause wilt",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Pothos",
+          "cardTitle": "Limp, wilting leaves",
+          "note": "confirm soil dryness",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Jade Plant",
+          "cardTitle": "Wrinkled leaves",
+          "note": "different from mushy tissue",
+          "matchType": "exact_review_heading"
+        }
+      ]
+    },
+    {
+      "id": "too-much-sun",
+      "title": "Too much direct sun",
+      "summary": "An abrupt move into intense sun can bleach or scorch leaves, especially on shade-adapted plants.",
+      "whatYouMaySee": [
+        "Bleached or tan areas on sun-facing leaves",
+        "Crispy brown patches that remain after conditions improve",
+        "Damage following a move to a brighter window"
+      ],
+      "possibleCauses": [
+        "Strong direct afternoon sunlight",
+        "Sudden exposure without gradual acclimation",
+        "Heat buildup next to glass"
+      ],
+      "whatToCheck": [
+        "Is damage concentrated on the window-facing side?",
+        "Was the plant recently moved or uncovered?",
+        "Is the damaged tissue dry, or is there softness suggesting another issue?"
+      ],
+      "firstSteps": [
+        "Move sensitive plants to bright, indirect light; introduce stronger sun gradually for sun-loving species.",
+        "Keep watering based on the medium, not leaf appearance alone.",
+        "Monitor new growth; existing scorched tissue generally will not turn green."
+      ],
+      "normalNote": "Pink or red sun coloration on some succulents can be normal; not all color change is scorch.",
+      "imageId": null,
+      "existingExamples": [
+        {
+          "species": "Rubber Plant",
+          "cardTitle": "Large brown patches",
+          "note": "may also be cold or physical injury",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Golden Barrel Cactus",
+          "cardTitle": "Pale or scarred patches",
+          "note": "sunburn versus firm scars",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Snake Plant",
+          "cardTitle": "Dry brown patch",
+          "note": "sunburn versus old injury",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Chinese Evergreen",
+          "cardTitle": "Brown leaf patches",
+          "note": "cold injury or leaf spots can also look similar",
+          "matchType": "exact_review_heading"
+        }
+      ]
+    },
+    {
+      "id": "too-little-light",
+      "title": "Too little light & stretched growth",
+      "summary": "Plants can stretch toward available light, leaving wider gaps between leaves and weaker new growth.",
+      "whatYouMaySee": [
+        "Longer bare stems or larger gaps between leaves",
+        "Smaller, thinner, sometimes paler new leaves",
+        "Leaning toward a window or slower growth"
+      ],
+      "possibleCauses": [
+        "A location too far from usable daylight",
+        "Shorter winter days",
+        "A one-sided or obstructed light source"
+      ],
+      "whatToCheck": [
+        "Compare new growth with older growth.",
+        "Check how much daylight reaches the plant and whether curtains, overhangs, or distance reduce it.",
+        "Is the growth stretching toward the window?"
+      ],
+      "firstSteps": [
+        "Gradually move to brighter suitable light, or add an appropriate grow light.",
+        "Rotate the pot periodically where helpful.",
+        "Judge improvement by *new* growth; stretched stems will not compact again."
+      ],
+      "normalNote": "Trailing stems and climbing growth may be normal for some species; compare internode spacing.",
+      "imageId": null,
+      "existingExamples": [
+        {
+          "species": "Echeveria",
+          "cardTitle": "Stretched growth",
+          "note": "clear low-light example",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Polka Dot Plant",
+          "cardTitle": "Leggy, sparse growth",
+          "note": "also responds to pruning",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Dracaena",
+          "cardTitle": "Yellowing beyond the stripes",
+          "note": "nonspecific; do not label as proof",
+          "matchType": "exact_review_heading"
+        }
+      ]
+    },
+    {
+      "id": "dry-air",
+      "title": "Dry air & crispy leaf edges",
+      "summary": "Some tropical houseplants respond to low humidity with dry leaf tips or edges, but several other stresses can look the same.",
+      "whatYouMaySee": [
+        "Brown papery leaf margins or tips",
+        "Bud drying or leaf curling, especially near heating vents",
+        "Most noticeable damage in dry indoor months"
+      ],
+      "possibleCauses": [
+        "Low relative humidity, especially with heating",
+        "Irregular moisture availability",
+        "Mineral or fertilizer salt buildup; hot or cold drafts"
+      ],
+      "whatToCheck": [
+        "Is the plant near a heater, vent, draft, or cold glass?",
+        "Is the potting medium within the species’ preferred moisture range?",
+        "Look for fertilizer crust; use a hygrometer to check humidity if available."
+      ],
+      "firstSteps": [
+        "For humidity-loving plants, consider a room humidifier and monitor relative humidity.",
+        "Group plants if suitable; keep air moving and leaves dry enough to avoid persistent wetness.",
+        "Avoid misting as the sole humidity solution; the benefit is brief."
+      ],
+      "normalNote": "Brown tips alone cannot confirm low humidity.",
+      "imageId": "humidity",
+      "existingExamples": [
+        {
+          "species": "Calathea",
+          "cardTitle": "Crispy, curled edges",
+          "note": "also salts, sun, water stress",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Parlor Palm",
+          "cardTitle": "Brown leaflet tips",
+          "note": "also salts and dry soil",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Spider Plant",
+          "cardTitle": "Brown leaf tips",
+          "note": "also fluoride/salts and mechanical damage",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Peace Lily",
+          "cardTitle": "Brown tips and edges",
+          "note": "nonspecific",
+          "matchType": "exact_review_heading"
+        }
+      ]
+    },
+    {
+      "id": "cold-damage",
+      "title": "Cold damage & drafts",
+      "summary": "Chilly windows, drafts, and sudden temperature changes can injure tender houseplant tissue.",
+      "whatYouMaySee": [
+        "Watery, dark, or discolored patches after cold exposure",
+        "Leaves drooping or dropping after a chill",
+        "Localized damage where foliage touched cold glass"
+      ],
+      "possibleCauses": [
+        "Cold window panes or exterior doors",
+        "Transport through cold weather",
+        "Cold drafts or abrupt temperature swings"
+      ],
+      "whatToCheck": [
+        "Did symptoms follow a cold night, move, or delivery?",
+        "Are affected leaves nearest a window or door?",
+        "Does the tissue feel water-soaked or dry and scarred?"
+      ],
+      "firstSteps": [
+        "Move the plant away from cold glass and drafts to a stable, suitable temperature.",
+        "Wait to judge damage; remove only clearly dead tissue.",
+        "Avoid adding extra water to compensate for cold injury."
+      ],
+      "normalNote": "Dry old scars can persist without ongoing damage.",
+      "imageId": null,
+      "existingExamples": [
+        {
+          "species": "Rubber Plant",
+          "cardTitle": "Large brown patches",
+          "note": "requires recent cold exposure clue",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Chinese Evergreen",
+          "cardTitle": "Brown leaf patches",
+          "note": "cold glass/draft differential",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Snake Plant",
+          "cardTitle": "Dry brown patch",
+          "note": "can also be sunburn/physical injury",
+          "matchType": "exact_review_heading"
+        }
+      ]
+    },
+    {
+      "id": "pale-new-growth",
+      "title": "Pale new growth: normal or concerning?",
+      "summary": "New leaves often start lighter and darken as they mature. Persistent paleness needs a closer look.",
+      "whatYouMaySee": [
+        "Light-green new leaves that later deepen in color",
+        "Very pale or yellow new leaves that remain pale",
+        "Smaller, thin new leaves or a pattern of yellowing between green veins"
+      ],
+      "possibleCauses": [
+        "Normal immature foliage or natural variegation",
+        "Too little light for vigorous growth",
+        "Nutrient availability or root-health problems; sometimes species-specific chlorosis"
+      ],
+      "whatToCheck": [
+        "Compare several new leaves over time: are they darkening normally?",
+        "Compare the color with the plant’s known variegation.",
+        "Check light, growing-medium moisture, and whether only new or also older leaves are affected."
+      ],
+      "firstSteps": [
+        "Observe new growth for a short period before treating an otherwise healthy plant.",
+        "If pale growth persists with stretching, improve light gradually.",
+        "If chlorosis persists, examine roots and growing conditions before adding fertilizer."
+      ],
+      "normalNote": "Fresh Monstera, Heartleaf Philodendron, and Fiddle Leaf Fig leaves can be lighter at first.",
+      "imageId": null,
+      "existingExamples": [
+        {
+          "species": "Monstera",
+          "cardTitle": "Healthy foliage",
+          "note": "normal younger leaves may lack splits",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Heartleaf Philodendron",
+          "cardTitle": "Healthy foliage",
+          "note": "new leaves naturally lighter green",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Fiddle Leaf Fig",
+          "cardTitle": "Healthy broad leaves",
+          "note": "new leaves start light green",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Dracaena",
+          "cardTitle": "Healthy variegation",
+          "note": "variegation is not damage",
+          "matchType": "exact_review_heading"
+        },
+        {
+          "species": "Pothos",
+          "cardTitle": "Healthy variegation",
+          "note": "gold patterns are normal",
+          "matchType": "exact_review_heading"
+        }
+      ]
+    }
+  ]
+}

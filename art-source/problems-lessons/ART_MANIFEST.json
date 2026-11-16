@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0-draft",
+  "artwork": [
+    {
+      "id": "humidity",
+      "file": "artwork/humidity.png",
+      "priority": "required",
+      "status": "generated_candidate_pending_user_approval",
+      "width": 1254,
+      "height": 1254,
+      "description": "Calathea and humidifier; healthy versus crispy leaf edges"
+    },
+    {
+      "id": "too-wet",
+      "file": "artwork/too-wet.png",
+      "priority": "recommended",
+      "status": "generated_candidate_pending_user_approval",
+      "width": 1536,
+      "height": 1024,
+      "description": "Pothos in waterlogged potting mix; standing water in saucer"
+    },
+    {
+      "id": "too-dry",
+      "file": "artwork/too-dry.png",
+      "priority": "recommended",
+      "status": "generated_candidate_pending_user_approval",
+      "width": 1536,
+      "height": 1024,
+      "description": "Pothos with extremely dry potting mix and dry leaf edges"
+    },
+    {
+      "id": "seasons",
+      "file": "artwork/seasons.png",
+      "priority": "recommended",
+      "status": "generated_candidate_pending_user_approval",
+      "width": 1774,
+      "height": 887,
+      "description": "One philodendron near a window across four seasons"
+    },
+    {
+      "id": "pick-a-plant-for-your-space",
+      "file": "artwork/pick-a-plant-for-your-space.png",
+      "priority": "recommended",
+      "status": "generated_candidate_pending_user_approval",
+      "width": 1536,
+      "height": 1024,
+      "description": "Plant placement across bright windows, shelves, dim corners and humid rooms"
+    }
+  ],
+  "notIncluded": "The rejected combined planning infographic and a redundant second humidity scene."
+}
