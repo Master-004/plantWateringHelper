@@ -133,7 +133,8 @@ struct SpeciesGuideView: View {
                             if index > 0 { Divider().padding(.leading, 52) }
                             NavigationLink(value: LessonRoute(speciesID: species.id, kind: lesson.kind)) {
                                 LessonRow(lesson: lesson, number: index + 1,
-                                          isReady: guide.isReady(lesson, for: species.id))
+                                          isReady: guide.isReady(lesson, for: species.id),
+                                          glance: glance(for: lesson.kind, speciesID: species.id))
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("guide-lesson-\(lesson.kind)")
@@ -168,10 +169,21 @@ private struct SectionHeader: View {
     }
 }
 
+/// The at-a-glance answer shown under the Light and Water rows ("Bright indirect").
+private func glance(for kind: LessonKind, speciesID: String) -> String? {
+    guard let care = FieldGuide.shared.care(for: speciesID) else { return nil }
+    switch kind {
+    case .light: return care.light.summary
+    case .water: return care.water.style.label
+    default: return nil
+    }
+}
+
 private struct LessonRow: View {
     let lesson: GuideLesson
     let number: Int
     let isReady: Bool
+    var glance: String? = nil
 
     var body: some View {
         HStack(spacing: 12) {
@@ -182,9 +194,9 @@ private struct LessonRow: View {
                 .background(Palette.oakWash, in: RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(number). \(lesson.displayTitle)").font(.body.weight(.semibold))
-                Text(isReady ? "Ready to read" : "Coming soon")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Text(glance ?? (isReady ? "Ready to read" : "Coming soon"))
+                    .font(.caption.weight(glance == nil ? .regular : .semibold))
+                    .foregroundStyle(glance == nil ? Color.secondary : Palette.forest)
             }
             Spacer()
             Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
@@ -220,6 +232,10 @@ struct LessonView: View {
                         HealthLessonContent(species: species, health: health,
                                             sources: (lesson.sources ?? []) + guide.healthSources)
                     } else {
+                        if let care = guide.care(for: species.id), lesson.kind == .light || lesson.kind == .water {
+                            CareAtAGlanceCard(kind: lesson.kind == .light ? .light : .water, care: care)
+                            Text("More detail").font(.headline).padding(.top, 4)
+                        }
                         lessonText(lesson, species: species)
                     }
                 }

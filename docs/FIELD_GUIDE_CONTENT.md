@@ -75,3 +75,8 @@ Each species' **Plant health** lesson shows its health plate (`Assets.xcassets/H
 ## Art status
 
 All 24 plates are botanical studies. The three substitutes in the original pack (Fiddle Leaf Fig, Golden Barrel Cactus, Bunny Ear Cactus) were replaced on 2026-11-14 with matching study plates from `botanical_studies_3_replacements.zip` and accepted as final.
+
+
+## Care at a glance
+
+`Resources/FieldGuide/FieldGuideCare.json` holds a short summary per species, written from that species' sourced Light and Water lesson: light `ideal` range and optional `tolerates` level (0 low, 1 medium, 2 bright indirect, 3 direct sun), `bestSpot`, `avoid`; water `style` (0 keep lightly moist, 1 let the top dry, 2 let it dry out), `check`, `holdOff`. Lines stay under 80 characters. All entries are `reviewStatus: "draft"` until botanical review. It appears at the top of the Light and Water lessons, on the lesson rows, and on the plant card's Field guide row.

@@ -161,6 +161,38 @@ struct FieldGuideTests {
 
 /// Checks the plant-health lessons against the art pack's manifest and the editorial rules:
 /// observable signs, several possible causes, concrete checks, and never a single diagnosis.
+@Suite("Care at a glance")
+struct CareAtAGlanceTests {
+    private let guide = FieldGuide.shared
+
+    @Test func everySpeciesHasAValidSummary() {
+        for species in guide.species {
+            let care = guide.care(for: species.id)
+            #expect(care != nil, "\(species.id) has no at-a-glance summary")
+            guard let care else { continue }
+            let range = care.light.range
+            #expect(care.light.ideal.count == 2 && range.lowerBound >= 0 && range.upperBound <= 3, "\(species.id) light range")
+            if let tolerated = care.light.tolerates {
+                #expect(tolerated < range.lowerBound, "\(species.id) tolerated light should sit below its ideal range")
+            }
+            for text in [care.light.bestSpot, care.light.avoid, care.water.check, care.water.holdOff] {
+                #expect(!text.isEmpty && text.count <= 80, "\(species.id): keep glance lines short")
+            }
+            #expect(care.reviewStatus == "draft", "Summaries stay draft until botanical review")
+        }
+    }
+
+    @Test func summariesMatchWhatTheLessonsSay() {
+        // Spot checks against the sourced lessons.
+        #expect(guide.care(for: "golden-barrel-cactus")?.water.style == .dryOut)
+        #expect(guide.care(for: "golden-barrel-cactus")?.light.range.contains(3) == true)
+        #expect(guide.care(for: "calathea")?.water.style == .keepMoist)
+        #expect(guide.care(for: "calathea")?.light.range.contains(3) == false)
+        #expect(guide.care(for: "monstera")?.light.summary == "Bright indirect")
+        #expect(guide.care(for: "snake-plant")?.light.summary == "Bright indirect to direct sun")
+    }
+}
+
 @Suite("Plant health lessons")
 struct PlantHealthTests {
     let guide = FieldGuide.shared

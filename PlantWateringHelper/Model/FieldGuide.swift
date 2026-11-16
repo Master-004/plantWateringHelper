@@ -161,12 +161,67 @@ struct SpeciesHealth: Decodable, Hashable {
     var markers: [AnatomyPart] { conditions.filter(\.isShownOnPlate).map(\.marker) }
 }
 
+/// What a plant needs, at a glance (GLOSSARY: Care at a Glance). Written from the species'
+/// sourced Light and Water lessons; draft until botanical review.
+struct CareAtAGlance: Decodable, Hashable {
+    enum LightLevel: Int, CaseIterable, Decodable {
+        case low, medium, brightIndirect, directSun
+        var label: String {
+            switch self {
+            case .low: "Low"
+            case .medium: "Medium"
+            case .brightIndirect: "Bright indirect"
+            case .directSun: "Direct sun"
+            }
+        }
+    }
+    enum WaterStyle: Int, CaseIterable, Decodable {
+        case keepMoist, topDries, dryOut
+        var label: String {
+            switch self {
+            case .keepMoist: "Keep lightly moist"
+            case .topDries: "Let the top dry"
+            case .dryOut: "Let it dry out"
+            }
+        }
+        var detail: String {
+            switch self {
+            case .keepMoist: "Water as the surface starts to dry."
+            case .topDries: "Let the upper part of the mix dry first."
+            case .dryOut: "Let the mix dry right through."
+            }
+        }
+    }
+    struct Light: Decodable, Hashable {
+        let ideal: [Int]
+        let tolerates: Int?
+        let bestSpot: String
+        let avoid: String
+        var range: ClosedRange<Int> { (ideal.first ?? 2)...(ideal.last ?? 2) }
+        func level(_ index: Int) -> LightLevel? { LightLevel(rawValue: index) }
+        /// "Bright indirect" or "Bright indirect to direct sun".
+        var summary: String {
+            let low = level(range.lowerBound)?.label ?? "", high = level(range.upperBound)?.label ?? ""
+            return range.lowerBound == range.upperBound ? low : "\(low) to \(high.lowercased())"
+        }
+    }
+    struct Water: Decodable, Hashable {
+        let style: WaterStyle
+        let check: String
+        let holdOff: String
+    }
+    let light: Light
+    let water: Water
+    let reviewStatus: String?
+}
+
 /// Loads and serves the guide's data files.
 struct FieldGuide {
     let species: [GuideSpecies]
     private let lessonsByID: [String: [GuideLesson]]
     private let anatomyByID: [String: SpeciesAnatomy]
     private let healthByID: [String: SpeciesHealth]
+    private var careByID: [String: CareAtAGlance] = [:]
     /// "Read more" links for the plant-health lessons.
     let healthSources: [LessonSource]
 
@@ -183,14 +238,17 @@ struct FieldGuide {
                   let data = try? Data(contentsOf: url) else { return nil }
             return try? JSONDecoder().decode(T.self, from: data)
         }
+        struct CareFile: Decodable { let care: [String: CareAtAGlance] }
         let health = decode("FieldGuideHealth", as: HealthFile.self)
-        return FieldGuide(
+        var guide = FieldGuide(
             species: decode("FieldGuideSpecies", as: SpeciesFile.self)?.species ?? [],
             lessonsByID: decode("FieldGuideLessons", as: LessonsFile.self)?.lessons ?? [:],
             anatomyByID: decode("FieldGuideAnatomy", as: AnatomyFile.self)?.anatomy ?? [:],
             healthByID: health?.health ?? [:],
             healthSources: health?.sources ?? []
         )
+        guide.careByID = decode("FieldGuideCare", as: CareFile.self)?.care ?? [:]
+        return guide
     }
 
     func species(id: String) -> GuideSpecies? { species.first { $0.id == id } }
@@ -241,6 +299,8 @@ struct FieldGuide {
     func lesson(_ kind: LessonKind, for speciesID: String) -> GuideLesson {
         lessons(for: speciesID).first { $0.kind == kind } ?? .placeholder(kind)
     }
+
+    func care(for speciesID: String) -> CareAtAGlance? { careByID[speciesID] }
 
     func health(for speciesID: String) -> SpeciesHealth? {
         guard let health = healthByID[speciesID], !health.conditions.isEmpty else { return nil }

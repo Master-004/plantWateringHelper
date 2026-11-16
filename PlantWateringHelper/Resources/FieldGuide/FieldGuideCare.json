@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "note": "At-a-glance light and watering summaries, written from each species' sourced Light and Water lesson. Draft pending botanical review. Light scale: 0 low, 1 medium, 2 bright indirect, 3 direct sun. Water style: 0 keep lightly moist, 1 let the top dry, 2 let it dry out.",
+  "care": {
+    "monstera": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": 1,
+        "bestSpot": "Near a bright window with filtered light",
+        "avoid": "Dark corners and sudden hot sun"
+      },
+      "water": {
+        "style": 1,
+        "check": "Feel below the surface and lift the pot",
+        "holdOff": "The pot still feels heavy and damp"
+      },
+      "reviewStatus": "draft"
+    },
+    "snake-plant": {
+      "light": {
+        "ideal": [
+          2,
+          3
+        ],
+        "tolerates": 0,
+        "bestSpot": "Bright, indirect light; some sun once it's used to it",
+        "avoid": "Long spells in deep shade, where it barely grows"
+      },
+      "water": {
+        "style": 2,
+        "check": "Check deep in the pot, not just the surface",
+        "holdOff": "There's any moisture lower down"
+      },
+      "reviewStatus": "draft"
+    },
+    "pothos": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": 0,
+        "bestSpot": "Bright, indirect daylight",
+        "avoid": "Very strong direct sun"
+      },
+      "water": {
+        "style": 1,
+        "check": "Check beneath the surface; hanging pots stay damp inside",
+        "holdOff": "The inside of the pot is still damp"
+      },
+      "reviewStatus": "draft"
+    },
+    "echeveria": {
+      "light": {
+        "ideal": [
+          3,
+          3
+        ],
+        "tolerates": 2,
+        "bestSpot": "A sunny windowsill",
+        "avoid": "Dark shelves, which stretch the rosette"
+      },
+      "water": {
+        "style": 2,
+        "check": "Let gritty mix dry thoroughly, then water the soil",
+        "holdOff": "The mix is still damp; skip small sips"
+      },
+      "reviewStatus": "draft"
+    },
+    "spider-plant": {
+      "light": {
+        "ideal": [
+          1,
+          2
+        ],
+        "tolerates": 0,
+        "bestSpot": "Medium to bright indirect light",
+        "avoid": "Strong direct sun on the leaves"
+      },
+      "water": {
+        "style": 0,
+        "check": "Water as the surface begins to dry",
+        "holdOff": "The mix is still moist"
+      },
+      "reviewStatus": "draft"
+    },
+    "heartleaf-philodendron": {
+      "light": {
+        "ideal": [
+          1,
+          2
+        ],
+        "tolerates": 0,
+        "bestSpot": "Medium to bright indirect light",
+        "avoid": "Sudden hot, direct sun"
+      },
+      "water": {
+        "style": 0,
+        "check": "Water as the surface begins to dry",
+        "holdOff": "The pot is still wet; check roots if it wilts"
+      },
+      "reviewStatus": "draft"
+    },
+    "peace-lily": {
+      "light": {
+        "ideal": [
+          1,
+          2
+        ],
+        "tolerates": 0,
+        "bestSpot": "Indirect light; brighter filtered light helps it flower",
+        "avoid": "Strong direct sun and cold glass"
+      },
+      "water": {
+        "style": 0,
+        "check": "Water as the surface starts to dry",
+        "holdOff": "The mix is still moist (but don't wait for a big wilt)"
+      },
+      "reviewStatus": "draft"
+    },
+    "zz-plant": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": 0,
+        "bestSpot": "Bright, indirect light",
+        "avoid": "Sudden strong direct sun"
+      },
+      "water": {
+        "style": 2,
+        "check": "Check deep in the pot",
+        "holdOff": "There's any dampness in the mix"
+      },
+      "reviewStatus": "draft"
+    },
+    "rubber-plant": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": 1,
+        "bestSpot": "Bright, indirect light",
+        "avoid": "Intense afternoon sun and cold drafts"
+      },
+      "water": {
+        "style": 1,
+        "check": "Let the upper layer start to dry",
+        "holdOff": "The pot is still saturated"
+      },
+      "reviewStatus": "draft"
+    },
+    "fiddle-leaf-fig": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": 1,
+        "bestSpot": "A bright spot with filtered light",
+        "avoid": "Dim corners, vents and sudden afternoon sun"
+      },
+      "water": {
+        "style": 1,
+        "check": "Let the upper mix begin to dry",
+        "holdOff": "The mix below the surface is still damp"
+      },
+      "reviewStatus": "draft"
+    },
+    "dracaena": {
+      "light": {
+        "ideal": [
+          1,
+          2
+        ],
+        "tolerates": null,
+        "bestSpot": "Moderate to bright filtered light",
+        "avoid": "Strong direct sun and cold glass"
+      },
+      "water": {
+        "style": 1,
+        "check": "Let the upper layer start to dry",
+        "holdOff": "The mix is still wet"
+      },
+      "reviewStatus": "draft"
+    },
+    "money-tree": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": 1,
+        "bestSpot": "Bright, filtered light",
+        "avoid": "Harsh direct sun"
+      },
+      "water": {
+        "style": 1,
+        "check": "Let the upper mix start to dry, then check deeper",
+        "holdOff": "The pot still feels heavy and damp"
+      },
+      "reviewStatus": "draft"
+    },
+    "parlor-palm": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": 0,
+        "bestSpot": "A filtered window",
+        "avoid": "Strong direct sun on the leaflets"
+      },
+      "water": {
+        "style": 0,
+        "check": "Water once the surface is slightly dry",
+        "holdOff": "The mix is still moist"
+      },
+      "reviewStatus": "draft"
+    },
+    "chinese-evergreen": {
+      "light": {
+        "ideal": [
+          1,
+          2
+        ],
+        "tolerates": 0,
+        "bestSpot": "Bright filtered light; green types cope with less",
+        "avoid": "Cold windows and sudden strong sun"
+      },
+      "water": {
+        "style": 1,
+        "check": "Let the upper layer begin to dry",
+        "holdOff": "The mix or saucer is still wet"
+      },
+      "reviewStatus": "draft"
+    },
+    "aloe-vera": {
+      "light": {
+        "ideal": [
+          2,
+          3
+        ],
+        "tolerates": null,
+        "bestSpot": "Your brightest window",
+        "avoid": "Sudden strong sun after a dim spot"
+      },
+      "water": {
+        "style": 2,
+        "check": "Check deep in the pot; the surface dries first",
+        "holdOff": "The root zone is still damp"
+      },
+      "reviewStatus": "draft"
+    },
+    "jade-plant": {
+      "light": {
+        "ideal": [
+          2,
+          3
+        ],
+        "tolerates": null,
+        "bestSpot": "Bright, with some direct sun",
+        "avoid": "Permanently dim shelves"
+      },
+      "water": {
+        "style": 2,
+        "check": "Let the mix dry, then water evenly",
+        "holdOff": "The mix is still damp"
+      },
+      "reviewStatus": "draft"
+    },
+    "golden-barrel-cactus": {
+      "light": {
+        "ideal": [
+          3,
+          3
+        ],
+        "tolerates": 2,
+        "bestSpot": "Your sunniest window",
+        "avoid": "Hot sun right after a shady spot"
+      },
+      "water": {
+        "style": 2,
+        "check": "Check the mix without touching the spines",
+        "holdOff": "It's cool and resting: little or no water"
+      },
+      "reviewStatus": "draft"
+    },
+    "bunny-ear-cactus": {
+      "light": {
+        "ideal": [
+          3,
+          3
+        ],
+        "tolerates": 2,
+        "bestSpot": "Your sunniest window",
+        "avoid": "Hot sun right after a shady spot"
+      },
+      "water": {
+        "style": 2,
+        "check": "Use a skewer or pot weight; don't touch the pads",
+        "holdOff": "It's cool and resting: very little water"
+      },
+      "reviewStatus": "draft"
+    },
+    "string-of-pearls": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": null,
+        "bestSpot": "Bright, indirect light that reaches the top of the pot",
+        "avoid": "Intense midday sun"
+      },
+      "water": {
+        "style": 2,
+        "check": "Let the gritty mix dry, then water",
+        "holdOff": "The mix is still damp"
+      },
+      "reviewStatus": "draft"
+    },
+    "african-violet": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": null,
+        "bestSpot": "Bright, filtered light or a grow light",
+        "avoid": "Direct sun on its soft leaves"
+      },
+      "water": {
+        "style": 0,
+        "check": "Water at the soil or from below, as the surface dries",
+        "holdOff": "The mix is still moist"
+      },
+      "reviewStatus": "draft"
+    },
+    "anthurium": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": 1,
+        "bestSpot": "Bright, indirect light",
+        "avoid": "Strong direct sun"
+      },
+      "water": {
+        "style": 1,
+        "check": "Water when the top inch has dried",
+        "holdOff": "The deeper mix is still wet"
+      },
+      "reviewStatus": "draft"
+    },
+    "calathea": {
+      "light": {
+        "ideal": [
+          1,
+          2
+        ],
+        "tolerates": null,
+        "bestSpot": "Moderate, indirect light",
+        "avoid": "Direct sun and frequent moves"
+      },
+      "water": {
+        "style": 0,
+        "check": "Water as the surface starts to dry",
+        "holdOff": "The mix is still moist"
+      },
+      "reviewStatus": "draft"
+    },
+    "moth-orchid": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": null,
+        "bestSpot": "Gentle morning light or a filtered window",
+        "avoid": "Hot direct sun"
+      },
+      "water": {
+        "style": 1,
+        "check": "Water when the bark or moss is nearly dry",
+        "holdOff": "The medium is still damp"
+      },
+      "reviewStatus": "draft"
+    },
+    "polka-dot-plant": {
+      "light": {
+        "ideal": [
+          2,
+          2
+        ],
+        "tolerates": null,
+        "bestSpot": "Bright, filtered light",
+        "avoid": "Harsh direct sun; dim spots fade its colour"
+      },
+      "water": {
+        "style": 0,
+        "check": "Water as the surface begins to dry",
+        "holdOff": "The mix is still moist"
+      },
+      "reviewStatus": "draft"
+    }
+  }
+}

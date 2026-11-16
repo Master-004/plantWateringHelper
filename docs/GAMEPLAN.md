@@ -24,6 +24,8 @@ Order: colors → House/rooms → shelves (iPhone-style wiggle editing, size gro
 - **UI pass complete.**
 - ✅ **Plant requests (in app):** request form from the type picker and Field Guide, Settings → Plant requests with status. **Waiting on you:** run `supabase/migrations/20261116000000_plant_requests.sql` (and the earlier `20261115000000_room_kind.sql`) in the Supabase SQL Editor.
 - ✅ **Lesson art:** humidity, too wet, too dry, seasons and pick a plant imported; every lesson has its own picture. Remaining art is optional: 7 care-problem icons (symbols in place) and room art.
+- ✅ **Guide navigation:** lessons opened from a plant no longer bounce back to the guide; regression test `testGuideLessonsOpenFromPlantDetail` (fails on the old code).
+- ✅ **Care at a glance:** light and watering scales plus Best spot / Avoid / How to check / Hold off when for all 24 plants (draft, written from the sourced lessons); shown atop Light and Water lessons, on lesson rows and the plant card. **Waiting on you:** review the 24 summaries in `FieldGuideCare.json`.
 - Plant-request UI test rewritten to search the Field Guide (24 s instead of 10+ min); Field Guide search is now always visible.
 
 ## Current next phase — requests and UI/UX

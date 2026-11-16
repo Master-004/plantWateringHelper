@@ -339,6 +339,7 @@ final class SmokeTests: XCTestCase {
             XCTAssertTrue(element("lesson-\(kind)").exists, "\(kind) lesson bounced back to the guide")
             XCTAssertFalse(app.navigationBars["Monstera"].exists, "\(kind) lesson bounced back to the guide")
             XCTAssertFalse(app.navigationBars["House"].exists, "Opening the \(kind) lesson fell back to House")
+            XCTAssertTrue(element("care-at-a-glance-\(kind)").exists, "\(kind) lesson should start with its at-a-glance card")
             app.navigationBars.buttons.firstMatch.tap()   // back to the species guide
             XCTAssertTrue(app.navigationBars["Monstera"].waitForExistence(timeout: 3), "Back from \(kind) didn't return to the guide")
         }

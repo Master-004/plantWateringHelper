@@ -18,6 +18,10 @@ _Avoid_: Avatar, thumbnail, emoji
 The number of days the user wants between waterings of a Plant, chosen by the user (not looked up).
 _Avoid_: Frequency, schedule, waterEveryDays (in prose)
 
+**Care at a Glance**:
+The short answer to "what does this plant need?" at the top of a species' Light and Water lessons: where its light sits on Low · Medium · Bright indirect · Direct sun (plus a level it copes with), and whether to keep the mix lightly moist, let the top dry, or let it dry out. A summary of the lesson, not a replacement for checking the soil.
+_Avoid_: Care sheet, rules
+
 **Plant Request**:
 A user's ask for a plant type the app doesn't include yet. It never adds a Plant, a species or a care routine; an accepted request arrives as a new type in a later app update. Its status (Received, Being reviewed, Planned, Available, Not planned) is set by the app's owner, never by the requester.
 _Avoid_: Suggestion, ticket, custom species

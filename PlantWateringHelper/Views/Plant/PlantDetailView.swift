@@ -193,11 +193,18 @@ extension PlantDetailView {
             VStack(alignment: .leading, spacing: 2) {
                 Text(species.map { "\($0.displayName) field guide" } ?? "Field guide")
                     .font(.body.weight(.semibold)).foregroundStyle(.primary)
-                Text(species == nil ? "Set a plant type to open its guide" : "Identify, light, water and health")
+                Text(guideSubtitle(species))
                     .font(.caption).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
         }
+    }
+
+    /// What this plant likes, from the guide's at-a-glance summary when there is one.
+    func guideSubtitle(_ species: GuideSpecies?) -> String {
+        guard let species else { return "Set a plant type to open its guide" }
+        guard let care = FieldGuide.shared.care(for: species.id) else { return "Identify, light, water and health" }
+        return "\(care.light.summary) · \(care.water.style.label)"
     }
 
     /// Plant type only when it adds something (not "Monstera / Monstera"). Room is in Details.
