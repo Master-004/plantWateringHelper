@@ -47,23 +47,32 @@ final class SmokeTests: XCTestCase {
         assertStillRunning("switching tabs")
     }
 
-    /// The crash the user hit: flipping reminder days in Settings.
+    /// The crash the user hit: flipping reminder days in Settings (now day chips), plus setting
+    /// one time for every day.
     func testFlippingEveryReminderDayRapidly() {
         tab("Settings")
         let days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
         for round in 0..<3 {
             for day in days {
-                let toggle = app.switches["\(day) reminders"]
-                XCTAssertTrue(toggle.waitForExistence(timeout: 3), "No switch for \(day)")
-                let before = toggle.value as? String
-                toggle.tap()
-                XCTAssertNotEqual(toggle.value as? String, before, "\(day) switch didn't change (round \(round))")
+                let chip = element("reminder-day-\(day)")
+                XCTAssertTrue(chip.waitForExistence(timeout: 3), "No chip for \(day)")
+                let before = chip.value as? String
+                chip.tap()
+                XCTAssertNotEqual(chip.value as? String, before, "\(day) chip didn't change (round \(round))")
             }
         }
         // Flip one back and forth as fast as possible.
-        let wednesday = app.switches["Wednesday reminders"]
+        let wednesday = element("reminder-day-Wednesday")
         for _ in 0..<10 { wednesday.tap() }
         assertStillRunning("flipping reminder days")
+
+        // One time for every day replaces "Varies".
+        element("reminder-time").tap()
+        app.buttons["Save"].tap()
+        XCTAssertFalse(element("reminder-time").label.contains("Varies"))
+        element("reminder-times-by-day").tap()
+        XCTAssertTrue(app.navigationBars["Times by day"].waitForExistence(timeout: 3))
+        assertStillRunning("reminder time")
     }
 
     /// The other crash: tapping around the Calendar and changing months.

@@ -7,17 +7,21 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // Three fixed rows (never inserted or removed while updating): one time for every
+                // day, the days as chips, and per-day times one level down.
                 Section {
-                    ForEach(store.reminderDays) { day in
-                        ReminderDayRow(day: Binding(
-                            get: { store.reminderDays.first { $0.weekday == day.weekday } ?? day },
-                            set: { store.updateReminderDay($0) }
-                        ))
+                    ReminderTimeRow()
+                    WeekdayChips()
+                    NavigationLink {
+                        ReminderTimesByDayView()
+                    } label: {
+                        LabeledContent("Different time on some days", value: store.reminderTimesVary ? "Custom" : "")
                     }
+                    .accessibilityIdentifier("reminder-times-by-day")
                 } header: {
-                    Text("Reminders")
+                    Text("Reminders").foregroundStyle(Palette.oak)
                 } footer: {
-                    Text("A gentle nudge to check the soil at your chosen time. Off days adjust your care schedule. Water only when your plant needs it.")
+                    Text("A gentle nudge to check the soil. Days you switch off (shown in oak) move soil checks to your next reminder day. Water only when your plant needs it.")
                 }
 
                 if reminders.authorization == .denied {
@@ -56,21 +60,21 @@ struct SettingsView: View {
                 }
                 #endif
 
-                Section("Organize") {
+                Section {
                     NavigationLink {
                         RoomsView()
                     } label: {
                         LabeledContent("Rooms", value: "\(store.rooms.count)")
                     }
                     .accessibilityIdentifier("settings-rooms")
-                }
+                } header: { Text("Organize").foregroundStyle(Palette.oak) }
 
-                Section("Account") {
+                Section {
                     LabeledContent("Signed in with Google", value: store.signedInEmail ?? (store.isConnected ? "" : "Demo"))
                     Button("Sign out", role: .destructive) {
                         Task { await store.signOut() }
                     }
-                }
+                } header: { Text("Account").foregroundStyle(Palette.oak) }
             }
             .botanicalBackground()
             .navigationTitle("Settings")
@@ -80,6 +84,131 @@ struct SettingsView: View {
                 await reminders.refreshPending()
             }
         }
+    }
+}
+
+extension PlantStore {
+    var enabledReminderDays: [ReminderDay] { reminderDays.filter(\.enabled) }
+    /// True when switched-on days don't all share one time.
+    var reminderTimesVary: Bool {
+        Set(enabledReminderDays.map { $0.hour * 60 + $0.minute }).count > 1
+    }
+}
+
+/// "Remind me at 8:30 AM": one time for every day. Shows "Varies" when days differ.
+private struct ReminderTimeRow: View {
+    @Environment(PlantStore.self) private var store
+    @State private var editing = false
+    @State private var draft = Date.now
+
+    private var shared: ReminderDay? {
+        store.reminderTimesVary ? nil : (store.enabledReminderDays.first ?? store.reminderDays.first)
+    }
+    private func date(_ day: ReminderDay) -> Date {
+        Calendar.current.date(bySettingHour: day.hour, minute: day.minute, second: 0, of: .now) ?? .now
+    }
+
+    var body: some View {
+        Button {
+            if let day = shared ?? store.enabledReminderDays.first ?? store.reminderDays.first { draft = date(day) }
+            editing = true
+        } label: {
+            LabeledContent {
+                Text(shared.map { date($0).formatted(date: .omitted, time: .shortened) } ?? "Varies")
+                    .font(.body.monospacedDigit())
+                    .foregroundStyle(Palette.forest)
+            } label: {
+                Label("Remind me at", systemImage: "bell").foregroundStyle(.primary)
+            }
+        }
+        .accessibilityIdentifier("reminder-time")
+        .sheet(isPresented: $editing) {
+            NavigationStack {
+                Form {
+                    DatePicker("Reminder time", selection: $draft, displayedComponents: .hourAndMinute)
+                        .datePickerStyle(.wheel)
+                    Text("Applies to every day. You can still set a different time on some days.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                .botanicalBackground()
+                .navigationTitle("Reminder time")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { editing = false } }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Save") {
+                            let parts = Calendar.current.dateComponents([.hour, .minute], from: draft)
+                            for var day in store.reminderDays {
+                                day.hour = parts.hour ?? 9
+                                day.minute = parts.minute ?? 0
+                                store.updateReminderDay(day)
+                            }
+                            editing = false
+                        }
+                    }
+                }
+            }
+            .presentationDetents([.medium])
+            .tint(Palette.forest)
+        }
+    }
+}
+
+/// The week as seven chips: forest = reminded, oak outline = day off.
+private struct WeekdayChips: View {
+    @Environment(PlantStore.self) private var store
+
+    var body: some View {
+        let symbols = Calendar.current.veryShortWeekdaySymbols
+        let order = (0..<7).map { (Calendar.current.firstWeekday - 1 + $0) % 7 + 1 }
+        HStack(spacing: 0) {
+            ForEach(order, id: \.self) { weekday in
+                let day = store.reminderDays.first { $0.weekday == weekday }
+                let on = day?.enabled ?? false
+                Button {
+                    if var day { day.enabled.toggle(); store.updateReminderDay(day) }
+                } label: {
+                    Text(symbols[weekday - 1])
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(on ? Color.white : Palette.oak)
+                        .frame(width: 38, height: 38)
+                        .background {
+                            if on { Circle().fill(Palette.forest) }
+                            else { Circle().fill(Palette.oakWash).overlay(Circle().strokeBorder(Palette.oak.opacity(0.5))) }
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(day?.name ?? "") reminders")
+                .accessibilityValue(on ? "On" : "Off")
+                .accessibilityHint("Turns reminders for this day on or off")
+                .accessibilityIdentifier("reminder-day-\(day?.name ?? "")")
+            }
+        }
+        .padding(.vertical, 2)
+    }
+}
+
+/// Per-day times for the rare custom case.
+private struct ReminderTimesByDayView: View {
+    @Environment(PlantStore.self) private var store
+    var body: some View {
+        Form {
+            Section {
+                ForEach(store.reminderDays) { day in
+                    ReminderDayRow(day: Binding(
+                        get: { store.reminderDays.first { $0.weekday == day.weekday } ?? day },
+                        set: { store.updateReminderDay($0) }
+                    ))
+                }
+            } footer: {
+                Text("Setting one time in Settings replaces these.")
+            }
+        }
+        .botanicalBackground()
+        .navigationTitle("Times by day")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
