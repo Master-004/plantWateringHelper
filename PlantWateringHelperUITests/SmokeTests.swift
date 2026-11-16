@@ -364,10 +364,10 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(element("room-plant-list").waitForExistence(timeout: 3))
         app.segmentedControls.buttons["Shelves"].tap()
         XCTAssertTrue(element("room-shelves").waitForExistence(timeout: 3))
-        element("arrange-shelves").tap()
-        XCTAssertTrue(app.navigationBars["Arrange shelves"].waitForExistence(timeout: 3))
-        app.buttons["Done"].tap()
-        assertStillRunning("room shelves and arrange")
+        element("edit-shelves").tap()
+        XCTAssertTrue(element("shelf-hint").waitForExistence(timeout: 3))
+        element("edit-shelves").tap()
+        assertStillRunning("room shelves and editing")
     }
 
     func testAddingFromRoomPreselectsThatRoom() {
@@ -423,25 +423,24 @@ final class SmokeTests: XCTestCase {
         app.buttons["Cancel"].tap()
     }
 
-    func testArrangeShowsShelfGroupsAndSavesMovesAcrossShelves() {
+    /// Home-screen style editing: Edit makes plants movable; dragging Fern onto the ZZ plant moves it
+    /// to the second shelf.
+    func testEditingShelvesMovesPlantsAcrossShelves() {
         tab("House")
         element("room-tile-Living Room").tap()
-        element("arrange-shelves").tap()
-        XCTAssertTrue(element("arrange-shelf-preview").waitForExistence(timeout: 3))
-        XCTAssertTrue(app.staticTexts["Shelf 1"].exists)
-        let later = app.buttons["Move Fern later"]
-        XCTAssertTrue(later.waitForExistence(timeout: 3))
-        for _ in 0..<3 {
-            for _ in 0..<3 where !later.isHittable { app.swipeUp() }
-            later.tap()
-        }
-        app.buttons["Done"].tap()
-        element("arrange-shelves").tap()
-        XCTAssertTrue(app.staticTexts["Shelf 2"].waitForExistence(timeout: 3))
-        let fern = app.staticTexts["Fern"].firstMatch
-        for _ in 0..<3 where !fern.isHittable { app.swipeUp() }
-        XCTAssertGreaterThan(fern.frame.minY, app.staticTexts["Shelf 2"].frame.minY)
-        app.buttons["Cancel"].tap()
+        let edit = element("edit-shelves")
+        XCTAssertTrue(edit.waitForExistence(timeout: 3))
+        edit.tap()
+        XCTAssertTrue(app.staticTexts["Drag plants to rearrange them. Tap Done when you're finished."].waitForExistence(timeout: 3))
+        let fern = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Fern'")).firstMatch
+        XCTAssertTrue(fern.waitForExistence(timeout: 3))
+        let startY = fern.frame.minY
+        let zz = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'ZZ'")).firstMatch
+        XCTAssertTrue(zz.waitForExistence(timeout: 3))
+        fern.press(forDuration: 0.2, thenDragTo: zz)
+        edit.tap()
+        XCTAssertGreaterThan(fern.frame.minY, startY + 40, "Fern should now sit on the next shelf")
+        assertStillRunning("editing shelves")
     }
 
     /// Seeded random tapping across House, Calendar and Settings (Learn is skipped because

@@ -73,7 +73,7 @@ struct ShelfLayoutTests {
             let placement = icon.shelfPlacement
             #expect((0.5...1).contains(placement.potBottomY))
             #expect((0.35...0.65).contains(placement.potCenterX))
-            #expect((0.5...1.1).contains(placement.relativeScale))
+            #expect((0.4...1.15).contains(placement.relativeScale))
             for slotWidth in [88.0, 100.0, 160.0, 320.0] {
                 let base = ShelfLayout.artworkBaseSize(slotWidth: slotWidth)
                 let frame = placement.frame(baseSize: base, slotWidth: slotWidth, baseline: base)
@@ -81,6 +81,18 @@ struct ShelfLayoutTests {
                 #expect(abs(frame.y + frame.size * placement.potBottomY - base) < 0.0001)
             }
         }
+    }
+
+    @Test func potsMatchWithinASizeGroupAndStepUpBetweenGroups() {
+        for icon in PlantIcon.allCases {
+            let shown = icon.shelfPlacement.displayedPotWidth
+            #expect(shown != nil)
+            #expect(abs((shown ?? 0) - icon.shelfSize.potWidth) < 0.0001, "\(icon) pot doesn't match its group")
+        }
+        #expect(ShelfPlantSize.small.potWidth < ShelfPlantSize.medium.potWidth)
+        #expect(ShelfPlantSize.medium.potWidth < ShelfPlantSize.large.potWidth)
+        #expect(PlantIcon.monstera.shelfSize == .large)
+        #expect(PlantIcon.echeveria.shelfSize == .small)
     }
 
     @Test func pearlsAnchorOnThePotRatherThanHangingStrands() {

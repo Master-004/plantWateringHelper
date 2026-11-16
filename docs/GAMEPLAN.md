@@ -15,6 +15,7 @@ Order: colors → House/rooms → shelves (iPhone-style wiggle editing, size gro
 - ✅ **Colors:** cream page background everywhere; forest = actions; oak = headings and icon wells; water-blue reserved for "watered".
 - ✅ **House:** + opens Add plant / Add room; room cards show a mini oak shelf with the first three plants; dashed Add room tile.
 - ✅ **Rooms:** fixed types only, auto-numbered repeats; older rooms match by exact name. 3 stale UI tests fixed; room-naming unit test added.
+- ✅ **Shelves:** iPhone-style editing (touch and hold or Edit → plants wiggle → drag, others slide, across shelves → Done); Arrange screen removed; VoiceOver Move earlier/later kept. Size groups (small/medium/large) with pots matched from measured pot widths; each shelf only as tall as its tallest plant.
 - Art to make: humidity (required); too wet, too dry, seasons, pick a plant (recommended); 6 pest + ~7 problem icons; optional room art.
 
 ## Current next phase — requests and UI/UX

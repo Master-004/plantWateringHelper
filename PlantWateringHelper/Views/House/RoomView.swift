@@ -7,8 +7,13 @@ struct RoomView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("roomShelfOrders.v1") private var orderData = Data()
     @AppStorage("roomDisplayMode.v1") private var displayMode = "shelves"
-    @State private var drag = ShelfDragState()
-    @State private var showingArrange = false
+    // Home-screen style editing: hold a plant (or tap Edit), drag, tap Done.
+    @State private var editing = false
+    @State private var draggingID: UUID?
+    @State private var grabDelta: CGSize = .zero
+    @State private var dragLocation: CGPoint = .zero
+    @State private var lastTargetID: UUID?
+    @State private var frames: [UUID: CGRect] = [:]
     @State private var showingAddPlant = false
     let filter: RoomFilter
 
@@ -66,11 +71,14 @@ struct RoomView: View {
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 if plants.count > 1 && displayMode != "list" {
-                    Button("Arrange") { showingArrange = true }
-                        .accessibilityIdentifier("arrange-shelves")
+                    Button(editing ? "Done" : "Edit") { setEditing(!editing) }
+                        .fontWeight(editing ? .semibold : .regular)
+                        .accessibilityIdentifier("edit-shelves")
                 }
-                Button("Add plant", systemImage: "plus") { showingAddPlant = true }
-                    .accessibilityIdentifier("room-add-plant")
+                if !editing {
+                    Button("Add plant", systemImage: "plus") { showingAddPlant = true }
+                        .accessibilityIdentifier("room-add-plant")
+                }
             }
         }
         .onAppear { rememberArrangement() }
@@ -78,9 +86,8 @@ struct RoomView: View {
         .sheet(isPresented: $showingAddPlant) {
             PlantFormView(mode: .add, initialRoomID: initialRoomID)
         }
-        .sheet(isPresented: $showingArrange) {
-            ArrangeShelvesView(plants: arrangedPlants, onSave: saveArrangement)
-        }
+        .onChange(of: displayMode) { setEditing(false) }
+        .onDisappear { setEditing(false) }
     }
 
     private func saveArrangement(_ ids: [UUID]) {
@@ -94,6 +101,34 @@ struct RoomView: View {
     private func movePlant(_ source: UUID, over target: UUID) {
         let ids = ShelfLayout.reordered(arrangedPlants.map(\.id), moving: source, over: target)
         withAnimation(reduceMotion ? nil : .snappy(duration: 0.18)) { saveArrangement(ids) }
+    }
+
+    private func setEditing(_ on: Bool) {
+        if on && !editing { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
+        withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+            editing = on
+            draggingID = nil
+        }
+    }
+
+    /// The dragged plant follows the finger; hovering another plant moves it into that spot
+    /// and the rest slide along, across shelf rows too.
+    private func dragChanged(_ id: UUID, _ value: DragGesture.Value) {
+        guard let frame = frames[id] else { return }
+        if draggingID == nil {
+            draggingID = id
+            grabDelta = CGSize(width: value.startLocation.x - frame.midX, height: value.startLocation.y - frame.midY)
+            UISelectionFeedbackGenerator().selectionChanged()
+        }
+        dragLocation = value.location
+        let target = frames.first { $0.key != id && $0.value.contains(value.location) }?.key
+        if let target, target != lastTargetID { movePlant(id, over: target) }
+        lastTargetID = target
+    }
+
+    private func dragEnded() {
+        withAnimation(reduceMotion ? nil : .snappy(duration: 0.22)) { draggingID = nil }
+        lastTargetID = nil
     }
 
     private func stepPlant(_ id: UUID, by offset: Int) {
@@ -115,9 +150,10 @@ struct RoomView: View {
             let width = max(1, proxy.size.width - 32)
             let columns = ShelfLayout.columns(width: Double(width), accessibilityText: dynamicTypeSize.isAccessibilitySize,
                                               largeText: dynamicTypeSize >= .xxLarge)
+            let metrics = ShelfMetrics(columns: columns, width: width)
             let rows = ShelfLayout.rows(arrangedPlants, columns: columns)
             ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
+                VStack(alignment: .leading, spacing: 14) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(plants.count == 1 ? "1 plant" : "\(plants.count) plants")
                         Spacer()
@@ -132,85 +168,72 @@ struct RoomView: View {
                     .font(.subheadline)
                     .accessibilityElement(children: .combine)
 
-                    Text("Touch and hold a plant to move it. Changes save automatically.")
-                        .font(.caption).foregroundStyle(.secondary)
+                    if plants.count > 1 {
+                        Label(editing ? "Drag plants to rearrange them. Tap Done when you're finished."
+                                      : "Touch and hold a plant to rearrange your shelves.",
+                              systemImage: editing ? "hand.draw" : "hand.tap")
+                            .font(.caption).foregroundStyle(editing ? Palette.oak : .secondary)
+                            .accessibilityIdentifier("shelf-hint")
+                    }
 
                     ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
-                        PlantShelfRow(plants: row, columns: columns, width: width,
-                                      drag: $drag, onMove: movePlant, onStep: stepPlant)
+                        PlantShelfRow(plants: row, metrics: metrics)
+                            .padding(.top, 10)
                     }
                 }
                 .padding(.horizontal, 16)
-                .padding(.top, 16)
+                .padding(.top, 8)
                 .padding(.bottom, 32)
+                .overlay(alignment: .topLeading) { plantLayer(metrics) }
+                .coordinateSpace(.named("shelves"))
+                .onPreferenceChange(ShelfPlantFrameKey.self) { frames = $0 }
             }
+            .scrollDisabled(draggingID != nil)
             .accessibilityIdentifier("room-shelves")
         }
     }
-}
 
-/// Draft arrangement shows the actual shelf groups; Done commits, Cancel discards.
-private struct ArrangeShelvesView: View {
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var plants: [Plant]
-    @State private var drag = ShelfDragState()
-    let onSave: ([UUID]) -> Void
-
-    init(plants: [Plant], onSave: @escaping ([UUID]) -> Void) {
-        _plants = State(initialValue: plants)
-        self.onSave = onSave
-    }
-
-    var body: some View {
-        NavigationStack {
-            GeometryReader { proxy in
-                let width = max(1, proxy.size.width - 32)
-                let columns = ShelfLayout.columns(width: Double(width), accessibilityText: dynamicTypeSize.isAccessibilitySize,
-                                                  largeText: dynamicTypeSize >= .xxLarge)
-                let rows = ShelfLayout.rows(plants, columns: columns)
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 24) {
-                        Text("Touch and hold to move plants between shelves, or use the arrows. Tap Done to save this arrangement.")
-                            .font(.subheadline).foregroundStyle(.secondary)
-                        ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text("Shelf \(index + 1)").font(.subheadline.weight(.semibold)).foregroundStyle(Palette.oak)
-                                PlantShelfRow(plants: row, columns: columns, width: width, drag: $drag,
-                                              arranging: true, onMove: movePlant, onStep: stepPlant)
-                            }
-                        }
-                        Text("Shelf order is saved on this device. New plants appear at the end.")
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
-                    .padding(16)
-                }
-                .botanicalBackground()
-                .accessibilityIdentifier("arrange-shelf-preview")
-            }
-            .navigationTitle("Arrange shelves")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { onSave(plants.map(\.id)); dismiss() }
+    /// Every plant in one layer, placed over its slot; the dragged one follows the finger.
+    private func plantLayer(_ metrics: ShelfMetrics) -> some View {
+        ZStack(alignment: .topLeading) {
+            let rows = ShelfLayout.rows(arrangedPlants, columns: metrics.columns)
+            let heights = Dictionary(uniqueKeysWithValues: rows.flatMap { row in
+                row.map { ($0.id, metrics.artHeight(for: row)) }
+            })
+            ForEach(arrangedPlants) { plant in
+                if let frame = frames[plant.id] {
+                    let lifted = draggingID == plant.id
+                    plantCell(plant, metrics: metrics, artHeight: heights[plant.id] ?? metrics.artSize, lifted: lifted)
+                        .position(lifted ? CGPoint(x: dragLocation.x - grabDelta.width, y: dragLocation.y - grabDelta.height)
+                                         : CGPoint(x: frame.midX, y: frame.midY))
+                        .zIndex(lifted ? 1 : 0)
                 }
             }
         }
+        .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: arrangedPlants.map(\.id))
     }
 
-    private func movePlant(_ source: UUID, over target: UUID) {
-        let ids = ShelfLayout.reordered(plants.map(\.id), moving: source, over: target)
-        let byID = Dictionary(uniqueKeysWithValues: plants.map { ($0.id, $0) })
-        withAnimation(reduceMotion ? nil : .snappy(duration: 0.18)) {
-            plants = ids.compactMap { byID[$0] }
+    @ViewBuilder
+    private func plantCell(_ plant: Plant, metrics: ShelfMetrics, artHeight: CGFloat, lifted: Bool) -> some View {
+        let cell = ShelfPlantCell(plant: plant, metrics: metrics, artHeight: artHeight, editing: editing, lifted: lifted)
+        Group {
+            if editing {
+                cell
+                    .gesture(DragGesture(minimumDistance: 2, coordinateSpace: .named("shelves"))
+                        .onChanged { dragChanged(plant.id, $0) }
+                        .onEnded { _ in dragEnded() })
+                    .accessibilityElement(children: .combine)
+                    .accessibilityHint("Use the actions to move this plant.")
+            } else {
+                NavigationLink(value: PlantRoute(id: plant.id)) { cell }
+                    .buttonStyle(.plain)
+                    .simultaneousGesture(LongPressGesture(minimumDuration: 0.45).onEnded { _ in setEditing(true) })
+                    .accessibilityHint("Opens plant details. Touch and hold to rearrange the shelves.")
+            }
         }
-    }
-
-    private func stepPlant(_ id: UUID, by offset: Int) {
-        guard let index = plants.firstIndex(where: { $0.id == id }), plants.indices.contains(index + offset) else { return }
-        movePlant(id, over: plants[index + offset].id)
+        .accessibilityAction(named: "Move earlier") { stepPlant(plant.id, by: -1) }
+        .accessibilityAction(named: "Move later") { stepPlant(plant.id, by: 1) }
+        .accessibilityIdentifier("shelf-plant-\(plant.id.uuidString)")
     }
 }
 

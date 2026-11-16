@@ -1,87 +1,91 @@
 import SwiftUI
 
-/// Plants share one baseline on a single oak shelf; labels stay below the wood.
-struct PlantShelfRow: View {
-    @Environment(PlantStore.self) private var store
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    let plants: [Plant]
+/// Where each plant cell sits, in RoomView's "shelves" coordinate space, so a drag can tell
+/// which plant the finger is over (across shelf rows too).
+struct ShelfPlantFrameKey: PreferenceKey {
+    static let defaultValue: [UUID: CGRect] = [:]
+    static func reduce(value: inout [UUID: CGRect], nextValue: () -> [UUID: CGRect]) {
+        value.merge(nextValue()) { $1 }
+    }
+}
+
+/// Shelf measurements shared by the slot rows and the plant layer.
+struct ShelfMetrics {
     let columns: Int
     let width: CGFloat
-    @Binding var drag: ShelfDragState
-    var arranging: Bool
-    var onMove: ((UUID, UUID) -> Void)?
-    var onStep: ((UUID, Int) -> Void)?
+    var slotWidth: CGFloat { max(1, (width - 32 - CGFloat(columns - 1) * 12) / CGFloat(columns)) }
+    var artSize: CGFloat { CGFloat(ShelfLayout.artworkBaseSize(slotWidth: Double(slotWidth))) }
+    var shelfHeight: CGFloat { width / CGFloat(ShelfLayout.shelfAspectRatio) * CGFloat(ShelfLayout.shelfCropHeight) }
 
-    init(plants: [Plant], columns: Int, width: CGFloat,
-         drag: Binding<ShelfDragState> = .constant(ShelfDragState()), arranging: Bool = false,
-         onMove: ((UUID, UUID) -> Void)? = nil, onStep: ((UUID, Int) -> Void)? = nil) {
-        self.plants = plants
-        self.columns = columns
-        self.width = width
-        _drag = drag
-        self.arranging = arranging
-        self.onMove = onMove
-        self.onStep = onStep
+    /// Each shelf is only as tall as its tallest plant (pot base to leaf tip), so a shelf of
+    /// small plants doesn't leave the headroom a Monstera needs.
+    func artHeight(for plants: [Plant]) -> CGFloat {
+        let tallest = plants.map { plant -> Double in
+            guard let icon = plant.icon else { return 0.6 }
+            return icon.shelfPlacement.relativeScale * icon.shelfPlacement.potBottomY
+        }.max() ?? 0.6
+        return min(artSize * 1.15, artSize * CGFloat(tallest) + 6)
     }
+}
 
-    private var slotWidth: CGFloat { max(1, (width - 32 - CGFloat(columns - 1) * 12) / CGFloat(columns)) }
-    private var artSize: CGFloat { CGFloat(ShelfLayout.artworkBaseSize(slotWidth: Double(slotWidth))) }
-    private var shelfHeight: CGFloat { width / CGFloat(ShelfLayout.shelfAspectRatio) * CGFloat(ShelfLayout.shelfCropHeight) }
+/// One oak shelf with invisible, correctly sized slots for its plants. The visible plants are
+/// drawn in one layer above all rows (RoomView), so a plant keeps its identity while it is
+/// dragged from one shelf to another and simply slides into its new slot.
+struct PlantShelfRow: View {
+    let plants: [Plant]
+    let metrics: ShelfMetrics
 
     var body: some View {
         ZStack(alignment: .top) {
-            OakShelf(width: width)
-                .offset(y: artSize + CGFloat(ShelfLayout.shelfOffset(width: Double(width))))
-
+            OakShelf(width: metrics.width)
+                .offset(y: metrics.artHeight(for: plants) + CGFloat(ShelfLayout.shelfOffset(width: Double(metrics.width))))
             HStack(alignment: .top, spacing: 12) {
                 ForEach(plants) { plant in
-                    plantCell(plant)
-                        .modifier(ShelfReordering(plantID: plant.id, drag: $drag, onMove: onMove))
-                        .accessibilityAction(named: "Move earlier") { onStep?(plant.id, -1) }
-                        .accessibilityAction(named: "Move later") { onStep?(plant.id, 1) }
+                    ShelfPlantCell(plant: plant, metrics: metrics, artHeight: metrics.artHeight(for: plants))
+                        .hidden()
+                        .background(GeometryReader { proxy in
+                            Color.clear.preference(key: ShelfPlantFrameKey.self,
+                                                   value: [plant.id: proxy.frame(in: .named("shelves"))])
+                        })
                 }
-                ForEach(0..<max(0, columns - plants.count), id: \.self) { _ in
-                    Color.clear.frame(width: slotWidth, height: 1).accessibilityHidden(true)
+                ForEach(0..<max(0, metrics.columns - plants.count), id: \.self) { _ in
+                    Color.clear.frame(width: metrics.slotWidth, height: 1)
                 }
             }
             .padding(.horizontal, 16)
         }
-        .frame(width: width)
+        .frame(width: metrics.width)
+        .accessibilityHidden(true)
     }
-    @ViewBuilder
-    private func plantCell(_ plant: Plant) -> some View {
-        if arranging {
-            VStack(spacing: 6) {
-                plantLabel(plant)
-                HStack(spacing: 0) {
-                    Button { onStep?(plant.id, -1) } label: {
-                        Image(systemName: "arrow.left").frame(minWidth: 44, minHeight: 44)
-                    }
-                    .accessibilityLabel("Move \(plant.name) earlier")
-                    Button { onStep?(plant.id, 1) } label: {
-                        Image(systemName: "arrow.right").frame(minWidth: 44, minHeight: 44)
-                    }
-                    .accessibilityLabel("Move \(plant.name) later")
-                }
-                .font(.caption.weight(.semibold))
-                .buttonStyle(.plain)
-                .foregroundStyle(Color.accentColor)
-            }
-            .accessibilityIdentifier("arrange-plant-\(plant.id.uuidString)")
-        } else {
-            NavigationLink(value: PlantRoute(id: plant.id)) { plantLabel(plant) }
-                .buttonStyle(.plain)
-                .accessibilityHint("Opens plant details. Touch and hold to move this plant.")
-                .accessibilityIdentifier("shelf-plant-\(plant.id.uuidString)")
-        }
-    }
+}
 
-    private func plantLabel(_ plant: Plant) -> some View {
+/// A plant on the shelf: cutout, name and status. Wiggles while the shelves are being edited.
+struct ShelfPlantCell: View {
+    @Environment(PlantStore.self) private var store
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let plant: Plant
+    let metrics: ShelfMetrics
+    let artHeight: CGFloat
+    var editing = false
+    var lifted = false
+
+    var body: some View {
         let status = DueStatus(daysUntilDue: store.daysUntilDue(plant))
-        return VStack(spacing: 0) {
-            ShelfPlantArtwork(icon: plant.icon, size: artSize, slotWidth: slotWidth)
-                .frame(width: slotWidth, height: artSize, alignment: .bottom)
-            VStack(spacing: 4) {
+        VStack(spacing: 0) {
+            Wiggle(active: editing && !lifted && !reduceMotion, seed: plant.id.hashValue) {
+                ShelfPlantArtwork(icon: plant.icon, size: metrics.artSize, slotWidth: metrics.slotWidth, height: artHeight)
+            }
+            .frame(width: metrics.slotWidth, height: artHeight, alignment: .bottom)
+            .background(alignment: .bottom) {
+                // Editing affordance that also works with Reduce Motion (no wiggle).
+                if editing {
+                    RoundedRectangle(cornerRadius: 14)
+                        .fill(Palette.oakWash)
+                        .frame(height: artHeight * 0.8)
+                }
+            }
+            VStack(spacing: 3) {
                 Text(plant.name)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
@@ -92,11 +96,28 @@ struct PlantShelfRow: View {
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
-            .padding(.top, shelfHeight + 8)
+            .padding(.top, metrics.shelfHeight + 4)
             .frame(maxWidth: .infinity)
         }
-        .frame(width: slotWidth)
+        .frame(width: metrics.slotWidth)
         .contentShape(Rectangle())
+        .scaleEffect(lifted ? 1.08 : 1, anchor: .bottom)
+    }
+}
+
+/// Home-screen style wiggle, rotating around the pot base. Stops cleanly when inactive.
+private struct Wiggle<Content: View>: View {
+    let active: Bool
+    let seed: Int
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        TimelineView(.animation(paused: !active)) { context in
+            let time = context.date.timeIntervalSinceReferenceDate
+            let phase = Double(abs(seed) % 628) / 100
+            let angle = active ? sin(time * 2 * .pi * 3.2 + phase) * 1.6 : 0
+            content.rotationEffect(.degrees(angle), anchor: .bottom)
+        }
     }
 }
 
@@ -104,17 +125,20 @@ struct ShelfPlantArtwork: View {
     let icon: PlantIcon?
     let size: CGFloat
     let slotWidth: CGFloat
+    /// Height of the area above the shelf; the pot base sits on its bottom edge.
+    var height: CGFloat? = nil
 
     var body: some View {
+        let height = height ?? size
         Group {
             if let icon {
                 let frame = icon.shelfPlacement.frame(baseSize: Double(size),
-                                                      slotWidth: Double(slotWidth), baseline: Double(size))
+                                                      slotWidth: Double(slotWidth), baseline: Double(height))
                 Image(icon.assetName)
                     .resizable().scaledToFit()
                     .frame(width: CGFloat(frame.size), height: CGFloat(frame.size))
                     .offset(x: CGFloat(frame.x), y: CGFloat(frame.y))
-                    .frame(width: slotWidth, height: size, alignment: .topLeading)
+                    .frame(width: slotWidth, height: height, alignment: .topLeading)
             } else {
                 VStack(spacing: 0) {
                     Image(systemName: "leaf.fill")
@@ -125,7 +149,7 @@ struct ShelfPlantArtwork: View {
                         .frame(width: size * 0.30, height: size * 0.24)
                         .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(.primary.opacity(0.12)))
                 }
-                .frame(width: slotWidth, height: size, alignment: .bottom)
+                .frame(width: slotWidth, height: height, alignment: .bottom)
             }
         }
         .compositingGroup()
