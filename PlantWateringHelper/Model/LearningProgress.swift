@@ -3,8 +3,21 @@ import Foundation
 /// Local progress is isolated by the authenticated account UUID by the caller.
 struct LearningProgress: Codable, Equatable {
     var readIDs: Set<Int> = []
+    /// Lessons the user bookmarked to come back to.
+    var savedIDs: Set<Int> = []
     var day: String?
     var selectedID: Int?
+
+    init() {}
+
+    /// Tolerates data saved before bookmarks existed (no `savedIDs` key).
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        readIDs = try container.decodeIfPresent(Set<Int>.self, forKey: .readIDs) ?? []
+        savedIDs = try container.decodeIfPresent(Set<Int>.self, forKey: .savedIDs) ?? []
+        day = try container.decodeIfPresent(String.self, forKey: .day)
+        selectedID = try container.decodeIfPresent(Int.self, forKey: .selectedID)
+    }
 
     static func decode(_ data: Data?) -> Self {
         guard let data, let value = try? JSONDecoder().decode(Self.self, from: data) else { return Self() }
@@ -25,5 +38,15 @@ struct LearningProgress: Codable, Equatable {
     mutating func markUnread(_ id: Int) {
         readIDs.remove(id)
         if selectedID == nil { selectedID = id }
+    }
+    mutating func toggleSaved(_ id: Int) {
+        if savedIDs.contains(id) { savedIDs.remove(id) } else { savedIDs.insert(id) }
+    }
+
+    /// The first unread lesson after `id`, wrapping around; nil when everything is read.
+    func nextUnread(after id: Int, tipIDs: [Int]) -> Int? {
+        let ids = tipIDs.sorted()
+        let later = ids.filter { $0 > id } + ids.filter { $0 < id }
+        return later.first { !readIDs.contains($0) }
     }
 }

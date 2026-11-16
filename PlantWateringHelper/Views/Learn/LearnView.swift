@@ -12,11 +12,22 @@ struct LearnView: View {
                 Section {
                     DailyLearningView(tips: tips, accountKey: store.learningAccountKey)
                         .id(store.learningAccountKey)
-                        .listRowInsets(EdgeInsets(top: 18, leading: 18, bottom: 18, trailing: 18))
+                        .listRowInsets(EdgeInsets(top: 14, leading: 18, bottom: 14, trailing: 18))
                 }
                 Section {
                     NavigationLink { PestGuideView() } label: {
-                        Label("Pests & problems", systemImage: "ant")
+                        HStack(spacing: 12) {
+                            Image(systemName: "ant")
+                                .font(.title3)
+                                .foregroundStyle(Palette.oak)
+                                .frame(width: 44, height: 44)
+                                .background(Palette.oakWash, in: RoundedRectangle(cornerRadius: 10))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Pests & problems").font(.subheadline.weight(.semibold))
+                                Text("Spot common pests and care problems").font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                        .padding(.vertical, 4)
                     }
                     .accessibilityIdentifier("pest-guide-entry")
                 }

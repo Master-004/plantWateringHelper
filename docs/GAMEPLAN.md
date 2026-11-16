@@ -18,6 +18,7 @@ Order: colors → House/rooms → shelves (iPhone-style wiggle editing, size gro
 - ✅ **Shelves:** iPhone-style editing (touch and hold or Edit → plants wiggle → drag, others slide, across shelves → Done); Arrange screen removed; VoiceOver Move earlier/later kept. Size groups (small/medium/large) with pots matched from measured pot widths; each shelf only as tall as its tallest plant.
 - ✅ **Plant card:** name with type only when it differs; one soil-check line; one big Water button with Postpone / Watered earlier? as text links; Field guide moved to its own row with the plate thumbnail; watered history in water-blue.
 - ✅ **Calendar:** water-blue dots for watered, oak outlines for soil checks, oak-shaded days off; key (with Day off) right under the month; agenda rows labelled Soil check / Watered, Watered section only when there is one.
+- ✅ **Learn:** compact Today's lesson card opens the full lesson; reaching the end marks it read (no Mark as read button); Next lesson link and bookmark (Save for later); library rows with illustration or topic icon, read checks, and a Saved for later section; Pests row styled like the others.
 - Art to make: humidity (required); too wet, too dry, seasons, pick a plant (recommended); 6 pest + ~7 problem icons; optional room art.
 
 ## Current next phase — requests and UI/UX

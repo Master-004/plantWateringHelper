@@ -18,6 +18,22 @@ struct Tip: Identifiable, Decodable, Hashable {
         }
     }
 
+    /// Topic icon for lesson rows (and the card when a lesson has no illustration).
+    var symbol: String {
+        switch id {
+        case 1: "hand.point.down"
+        case 2: "drop.fill"
+        case 3: "sun.dust"
+        case 4: "sun.max"
+        case 5: "leaf.arrow.triangle.circlepath"
+        case 6: "arrow.down.to.line"
+        case 7: "drop.triangle"
+        case 8: "arrow.up.bin"
+        case 9: "humidity"
+        default: "house"
+        }
+    }
+
     var practice: String {
         switch id {
         case 1, 2, 3: "Compare the mix below the surface with the pot’s weight. Note what you find before deciding to water."

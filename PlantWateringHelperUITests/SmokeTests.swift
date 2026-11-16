@@ -317,16 +317,23 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Edit Plant"].waitForExistence(timeout: 3))
     }
 
+    /// Open today's lesson, scroll to the end (marks it read), bookmark it; the card shows it read
+    /// after switching tabs, and the library lists it under Saved for later.
     func testDailyLessonCanBeMarkedReadAndRevisited() {
         tab("Learn")
-        let read = element("learn-mark-read")
-        for _ in 0..<6 where !read.isHittable { app.swipeUp() }
-        XCTAssertTrue(read.exists)
-        read.tap()
-        XCTAssertTrue(app.staticTexts["Read for today"].waitForExistence(timeout: 3))
+        let open = element("learn-read-today")
+        XCTAssertTrue(open.waitForExistence(timeout: 3))
+        open.tap()
+        element("lesson-save").tap()
+        let state = element("lesson-read-state")
+        for _ in 0..<6 where !(state.exists && state.isHittable) { app.swipeUp() }
+        XCTAssertTrue(app.staticTexts["Lesson read"].waitForExistence(timeout: 3))
+        app.navigationBars.buttons.firstMatch.tap()
         tab("House")
         tab("Learn")
-        XCTAssertTrue(app.staticTexts["Read for today"].exists)
+        XCTAssertTrue(element("learn-today-read").waitForExistence(timeout: 3))
+        element("learn-library").tap()
+        XCTAssertTrue(app.staticTexts["Saved for later"].waitForExistence(timeout: 3))
     }
 
     func testPestStudiesAreReachableFromLearn() {

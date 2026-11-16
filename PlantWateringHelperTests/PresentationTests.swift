@@ -65,6 +65,22 @@ struct LearningProgressTests {
         value.select(for: today, calendar: calendar, tipIDs: [1, 7])
         #expect(value.selectedID == 7)
     }
+    @Test func bookmarksPersistAndOldSavesWithoutThemStillLoad() throws {
+        var progress = LearningProgress()
+        progress.toggleSaved(4)
+        progress.markRead(1)
+        let decoded = LearningProgress.decode(try JSONEncoder().encode(progress))
+        #expect(decoded.savedIDs == [4])
+        // Data written before bookmarks existed has no savedIDs key; read history must survive.
+        let old = Data(#"{"readIDs":[1,2],"day":"1-2026-11-15","selectedID":3}"#.utf8)
+        let legacy = LearningProgress.decode(old)
+        #expect(legacy.readIDs == [1, 2])
+        #expect(legacy.savedIDs.isEmpty)
+        #expect(legacy.selectedID == 3)
+        // Next unread wraps around and skips read lessons.
+        #expect(legacy.nextUnread(after: 3, tipIDs: [1, 2, 3, 4]) == 4)
+        #expect(legacy.nextUnread(after: 4, tipIDs: [1, 2, 3, 4]) == 3)
+    }
     @Test func nextUnreadAndRemovedContentAreHandled() {
         var value = LearningProgress()
         value.select(for: today, calendar: calendar, tipIDs: [1, 2, 3])
