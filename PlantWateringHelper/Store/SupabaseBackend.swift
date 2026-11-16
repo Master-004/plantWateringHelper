@@ -226,6 +226,55 @@ struct SupabaseBackend {
     func update(_ day: ReminderDay) async throws {
         try await client.from("reminder_days").update(ReminderRecord(day)).eq("weekday", value: day.weekday).execute()
     }
+
+    // MARK: Plant requests (separate from loadAll so the app works before that migration)
+
+    func plantRequests() async throws -> [PlantRequest] {
+        let records: [PlantRequestRecord] = try await client.from("plant_requests")
+            .select().order("created_at", ascending: false).execute().value
+        return records.map(\.model)
+    }
+
+    /// Sends only the user's text and the client id; the database sets everything else.
+    func submit(_ request: PlantRequest) async throws {
+        struct NewRequest: Encodable {
+            let id: UUID
+            let common_name: String
+            let scientific_name: String?
+            let notes: String?
+        }
+        try await client.from("plant_requests").insert(NewRequest(
+            id: request.id, common_name: request.commonName,
+            scientific_name: request.scientificName, notes: request.notes)).execute()
+    }
+}
+
+private struct PlantRequestRecord: Decodable {
+    let id: UUID
+    let commonName: String
+    let scientificName: String?
+    let notes: String?
+    let status: PlantRequest.Status
+    let publicUpdate: String?
+    let resolvedSpeciesID: String?
+    let availableInVersion: String?
+    let createdAt: Date
+
+    enum CodingKeys: String, CodingKey {
+        case id, notes, status
+        case commonName = "common_name"
+        case scientificName = "scientific_name"
+        case publicUpdate = "public_update"
+        case resolvedSpeciesID = "resolved_species_id"
+        case availableInVersion = "available_in_version"
+        case createdAt = "created_at"
+    }
+
+    var model: PlantRequest {
+        PlantRequest(id: id, commonName: commonName, scientificName: scientificName, notes: notes,
+                     status: status, publicUpdate: publicUpdate, resolvedSpeciesID: resolvedSpeciesID,
+                     availableInVersion: availableInVersion, createdAt: createdAt)
+    }
 }
 
 // MARK: - Database records (snake_case columns ↔ app models)

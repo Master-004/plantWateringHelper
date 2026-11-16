@@ -158,3 +158,32 @@ struct ValidationTests {
         }
     }
 }
+
+
+@Suite("Plant requests")
+@MainActor
+struct PlantRequestTests {
+    @Test func validationMatchesTheDatabaseLimits() {
+        #expect(FormValidation.plantRequest(commonName: "  ", scientificName: "", notes: "") != nil)
+        #expect(FormValidation.plantRequest(commonName: "Bird of paradise", scientificName: "", notes: "") == nil)
+        #expect(FormValidation.plantRequest(commonName: String(repeating: "a", count: 121), scientificName: "", notes: "") != nil)
+        #expect(FormValidation.plantRequest(commonName: "Fern", scientificName: String(repeating: "b", count: 161), notes: "") != nil)
+        #expect(FormValidation.plantRequest(commonName: "Fern", scientificName: "", notes: String(repeating: "c", count: 1001)) != nil)
+    }
+
+    @Test func resendingTheSameDraftDoesNotDuplicateIt() async throws {
+        let store = PlantStore(isSignedIn: true)   // demo: no backend
+        let draft = PlantRequest(id: UUID(), commonName: "  Bird of paradise ", scientificName: " ", notes: nil)
+        try await store.submitPlantRequest(draft)
+        try await store.submitPlantRequest(draft)
+        #expect(store.plantRequests.count == 1)
+        #expect(store.plantRequests[0].commonName == "Bird of paradise")
+        #expect(store.plantRequests[0].scientificName == nil)
+        #expect(store.plantRequests[0].status == .submitted)
+    }
+
+    @Test func unknownFutureStatusesStillDecode() throws {
+        let data = Data(#""archived_later""#.utf8)
+        #expect(try JSONDecoder().decode(PlantRequest.Status.self, from: data) == .unknown)
+    }
+}

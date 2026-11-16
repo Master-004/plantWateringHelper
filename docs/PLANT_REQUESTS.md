@@ -1,6 +1,18 @@
 # Plant requests and fulfillment
 
-This is a proposed feature contract, not an applied migration. Users should be able to request a missing plant type without changing their personal collection. An owner-operated desktop tool could later triage requests and assemble reviewed plant packs. No delivery promise or automatic plant identification is implied.
+## Built (2026-11-16) — simpler than the proposal below
+
+The first release is implemented with a plain table and database rules instead of an Edge Function: `supabase/migrations/20261116000000_plant_requests.sql`. **It must be applied in the Supabase dashboard (SQL Editor) before requests work in the signed-in app**; until then the form says requests aren't switched on yet and keeps the draft. Demo mode keeps requests in memory.
+
+- Users can insert and read only their own requests (RLS). No update/delete policy, and update/delete are revoked, so status can't be changed by the requester.
+- A `before insert` trigger sets owner, status (`submitted`), timestamps and clears operator fields, trims text, and enforces 5 requests per user per day (advisory lock against parallel inserts).
+- The client generates the id; a retry that hits the primary key (23505) is treated as sent.
+- Entry points: "Can't find your plant? Request it" at the bottom of the plant-type picker and the Field Guide (including empty search results, pre-filled with the search). Status list: Settings → Plant requests, with "Open its guide" once an available request's species is in the installed app.
+- Operator workflow: edit `status`, `public_update`, `resolved_species_id`, `available_in_version` in the Supabase table editor. No desktop queue yet.
+
+The original proposal follows for reference.
+
+This was a proposed feature contract, not an applied migration. Users should be able to request a missing plant type without changing their personal collection. An owner-operated desktop tool could later triage requests and assemble reviewed plant packs. No delivery promise or automatic plant identification is implied.
 
 ## Recommended first release
 

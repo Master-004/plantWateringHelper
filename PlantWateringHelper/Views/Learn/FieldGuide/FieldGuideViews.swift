@@ -26,6 +26,7 @@ struct FieldGuideView: View {
 
                 if filtered.isEmpty {
                     ContentUnavailableView.search(text: search)
+                    RequestPlantLink(search: search).frame(maxWidth: .infinity)
                 } else {
                     LazyVGrid(columns: columns, spacing: 16) {
                         ForEach(filtered) { species in
@@ -35,6 +36,9 @@ struct FieldGuideView: View {
                             .buttonStyle(.plain)
                         }
                     }
+                    RequestPlantLink(search: search)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 8)
                 }
             }
             .padding()

@@ -67,6 +67,12 @@ struct SettingsView: View {
                         LabeledContent("Rooms", value: "\(store.rooms.count)")
                     }
                     .accessibilityIdentifier("settings-rooms")
+                    NavigationLink {
+                        MyPlantRequestsView()
+                    } label: {
+                        LabeledContent("Plant requests", value: store.plantRequests.isEmpty ? "" : "\(store.plantRequests.count)")
+                    }
+                    .accessibilityIdentifier("settings-plant-requests")
                 } header: { Text("Organize").foregroundStyle(Palette.oak) }
 
                 Section {
@@ -79,6 +85,7 @@ struct SettingsView: View {
             .botanicalBackground()
             .navigationTitle("Settings")
             .tint(Palette.forest)
+            .fieldGuideDestinations()   // "Open its guide" from Plant requests
             .task {
                 await reminders.refreshAuthorization()
                 await reminders.refreshPending()

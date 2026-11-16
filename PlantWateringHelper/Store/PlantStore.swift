@@ -43,6 +43,8 @@ final class PlantStore {
     /// Downloaded or just-picked plant photos, by plant id. Not persisted on the device.
     var photos: [UUID: UIImage] = [:]
     var reminderDays: [ReminderDay]
+    /// This account's plant requests, newest first. Loaded on demand (My plant requests).
+    var plantRequests: [PlantRequest] = []
 
     let calendar: Calendar
 
@@ -178,7 +180,7 @@ final class PlantStore {
         photoRevisions = [:]
         committedPhotoPaths = [:]
         Task { await ReminderScheduler.shared.apply([]) }   // signed out: no reminders
-        rooms = []; plants = []; waterings = []; postponements = []; photos = [:]
+        rooms = []; plants = []; waterings = []; postponements = []; photos = [:]; plantRequests = []
         reminderDays = Self.defaultReminderDays
         signedInEmail = nil
         accountID = nil
@@ -523,6 +525,48 @@ final class PlantStore {
               reminderDays[index] != day else { return }
         reminderDays[index] = day
         save { try await $0.update(day) }
+    }
+
+    // MARK: - Plant requests
+
+    /// User-facing failure for a plant request; the form keeps the draft when this is thrown.
+    struct RequestError: LocalizedError {
+        let message: String
+        var errorDescription: String? { message }
+    }
+
+    func loadPlantRequests() async throws {
+        guard let backend else { return }   // demo: requests live in memory
+        do { plantRequests = try await backend.plantRequests() }
+        catch { throw RequestError(message: Self.requestMessage(for: error)) }
+    }
+
+    /// Sends a request. Retrying with the same id never creates a duplicate.
+    func submitPlantRequest(_ request: PlantRequest) async throws {
+        var clean = request
+        clean.commonName = FormValidation.trimmed(request.commonName)
+        clean.scientificName = request.scientificName.map(FormValidation.trimmed).flatMap { $0.isEmpty ? nil : $0 }
+        clean.notes = request.notes.map(FormValidation.trimmed).flatMap { $0.isEmpty ? nil : $0 }
+        if let backend {
+            do { try await backend.submit(clean) }
+            catch let error as PostgrestError where error.code == "23505" {
+                // Same id already saved (an earlier attempt got through): treat as sent.
+            } catch {
+                throw RequestError(message: Self.requestMessage(for: error))
+            }
+            try? await loadPlantRequests()
+        }
+        if !plantRequests.contains(where: { $0.id == clean.id }) { plantRequests.insert(clean, at: 0) }
+    }
+
+    private static func requestMessage(for error: Error) -> String {
+        if let error = error as? PostgrestError {
+            if error.code == "P0001" { return error.message }   // daily limit, worded by the database
+            if error.code == "PGRST205" || error.code == "42P01" {
+                return "Plant requests aren't switched on yet. Please try again after the next update."
+            }
+        }
+        return message(for: error)
     }
 
     // MARK: - Rooms

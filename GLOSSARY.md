@@ -18,6 +18,10 @@ _Avoid_: Avatar, thumbnail, emoji
 The number of days the user wants between waterings of a Plant, chosen by the user (not looked up).
 _Avoid_: Frequency, schedule, waterEveryDays (in prose)
 
+**Plant Request**:
+A user's ask for a plant type the app doesn't include yet. It never adds a Plant, a species or a care routine; an accepted request arrives as a new type in a later app update. Its status (Received, Being reviewed, Planned, Available, Not planned) is set by the app's owner, never by the requester.
+_Avoid_: Suggestion, ticket, custom species
+
 **Room**:
 A place where Plants live, reusable across Plants. Every Room is one of a fixed set of types (Living Room, Bedroom, Kitchen, Bathroom, Office, Balcony, Sunroom, Other Space); its name is the type, numbered when repeated ("Bedroom 2"). A Plant may have no Room.
 _Avoid_: Location, area, zone, home

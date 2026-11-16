@@ -54,6 +54,11 @@ struct SpeciesPickerSheet: View {
                         .accessibilityIdentifier("select-species-\(species.id)")
                     }
                 }
+                Section {
+                    RequestPlantLink(search: search)
+                } footer: {
+                    Text("You can still type your own plant type in the form. Requests help decide which plants to add next.")
+                }
             }
             .searchable(text: $search, prompt: "Search plant types, e.g. cactus")
             .botanicalBackground()
