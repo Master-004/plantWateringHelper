@@ -23,85 +23,98 @@ struct PlantDetailView: View {
 
     private func content(for plant: Plant) -> some View {
         let status = DueStatus(daysUntilDue: store.daysUntilDue(plant))
+        let species = FieldGuide.shared.species(for: plant)
         return List {
             Section {
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(alignment: .top, spacing: 14) {
-                        PlantThumb(plant: plant, size: 72)
-                        VStack(alignment: .leading, spacing: 3) {
-                            // Name row holds the guide button at the card's top-right; the species
-                            // line below gets the full width so it isn't truncated.
-                            HStack(alignment: .top, spacing: 8) {
-                                Text(plant.name).font(.title2.bold())
-                                Spacer(minLength: 4)
-                                Button { showingGuide = true } label: {
-                                    HStack(spacing: 4) {
-                                        Image(systemName: "info.circle")
-                                        Text("Plant guide")
-                                    }
-                                    .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(Color.accentColor)
-                                    .lineLimit(1)
-                                    .fixedSize()
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 6)
-                                    .frame(minHeight: 44)
-                                    .background(Color.accentColor.opacity(0.12), in: Capsule())
-                                }
-                                .buttonStyle(.borderless)   // own tap target inside the List row
-                                .accessibilityLabel(FieldGuide.shared.species(for: plant).map { "Plant guide: \($0.displayName)" } ?? "Set plant type for its guide")
-                                .accessibilityHint("Opens the saved plant type’s guide, or helps you set the plant type")
-                                .accessibilityIdentifier("plant-field-guide-link")
-                            }
-                            if let species = plant.species {
-                                Text(FieldGuide.shared.species(matchingName: species)?.displayName ?? species)
-                                    .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(spacing: 14) {
+                        PlantThumb(plant: plant, size: 64)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(plant.name).font(.title2.bold())
+                            if let subtitle = subtitle(for: plant, species: species) {
+                                Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
                             }
                         }
+                        Spacer(minLength: 0)
                     }
-                    Text("\(status.text) · \(store.dueDate(for: plant).shortDay)")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(status.color == .secondary ? Color.accentColor : status.color)
-                        .padding(.horizontal, 10).padding(.vertical, 5)
-                        .background(Color.accentColor.opacity(0.12), in: Capsule())
-                    HStack(spacing: 10) {
-                        Button {
-                            animator.water(plant, reduceMotion: reduceMotion) {
-                                withAnimation { store.water(plant) }
-                            }
-                        } label: {
-                            HStack(spacing: 6) {
-                                Image(systemName: "drop.fill")
-                                Text("Water")
-                            }
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .contextMenu {
-                            Button("Watered earlier…", systemImage: "calendar") { wateringSheet = .add }
-                        }
+                    Label(statusLine(status, plant: plant), systemImage: "calendar")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(status.color == .secondary ? Palette.oak : status.color)
+                        .accessibilityIdentifier("plant-status-line")
 
-                        Button { showingPostpone = true } label: {
-                            Text("Postpone").frame(maxWidth: .infinity)
+                    Button {
+                        animator.water(plant, reduceMotion: reduceMotion) {
+                            withAnimation { store.water(plant) }
                         }
-                        .buttonStyle(.bordered)
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "drop.fill")
+                            Text("Water")
+                        }
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
                     }
+                    .buttonStyle(.borderedProminent)
                     .controlSize(.large)
-                    Text("Long-press Water to log an earlier watering.")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
+                    .contextMenu {
+                        Button("Watered earlier…", systemImage: "calendar") { wateringSheet = .add }
+                    }
+
+                    // Secondary actions as quiet text links so Water stays the one obvious action.
+                    HStack(spacing: 20) {
+                        Button("Postpone") { showingPostpone = true }
+                            .accessibilityHint("Soil still damp? Move the next check later.")
+                        Button("Watered earlier?") { wateringSheet = .add }
+                            .accessibilityIdentifier("plant-watered-earlier")
+                        Spacer(minLength: 0)
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Palette.forest)
+                    .buttonStyle(.borderless)   // separate tap targets inside the List row
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, 6)
             }
 
-            Section("Details") {
+            Section {
                 LabeledContent("Room", value: store.room(for: plant)?.name ?? "No Room")
                 LabeledContent("Light need", value: plant.lightNeed?.label ?? "Not set")
                 LabeledContent("Check soil every", value: "\(plant.wateringIntervalDays) days")
                 if let notes = plant.notes, !notes.isEmpty {
                     Text(notes).foregroundStyle(.secondary)
                 }
+            } header: {
+                Text("Details").foregroundStyle(Palette.oak)
+            }
+
+            Section {
+                Button { showingGuide = true } label: {
+                    HStack(spacing: 14) {
+                        Group {
+                            if let species, UIImage(named: species.imageName) != nil {
+                                Image(species.imageName).resizable().scaledToFill()
+                            } else {
+                                Image(systemName: "book.closed").font(.title3).foregroundStyle(Palette.oak)
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .background(Palette.oakWash)
+                            }
+                        }
+                        .frame(width: 52, height: 52)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(species.map { "\($0.displayName) field guide" } ?? "Field guide")
+                                .font(.body.weight(.semibold)).foregroundStyle(.primary)
+                            Text(species == nil ? "Set a plant type to open its guide"
+                                                : "Identify, light, water and health")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(species.map { "\($0.displayName) field guide" } ?? "Field guide. Set a plant type to open its guide")
+                .accessibilityIdentifier("plant-field-guide-link")
             }
 
             Section {
@@ -127,7 +140,7 @@ struct PlantDetailView: View {
                     .swipeActions { careActions(for: event) }
                 }
             } header: {
-                Text("Care history")
+                Text("Care history").foregroundStyle(Palette.oak)
             } footer: {
                 if !store.careHistory(for: plant).isEmpty {
                     Text("Tap ••• or swipe left on an entry to edit or delete it.")
@@ -176,6 +189,20 @@ struct PlantDetailView: View {
 }
 
 extension PlantDetailView {
+    /// Plant type only when it adds something (not "Monstera / Monstera"). Room is in Details.
+    func subtitle(for plant: Plant, species: GuideSpecies?) -> String? {
+        let type = species?.displayName ?? plant.species.flatMap { FormValidation.trimmed($0).isEmpty ? nil : $0 }
+        guard let type, type.caseInsensitiveCompare(plant.name) != .orderedSame else { return nil }
+        return type
+    }
+
+    func statusLine(_ status: DueStatus, plant: Plant) -> String {
+        let days = store.daysUntilDue(plant)
+        if days < 0 { return "Check soil · \(status.text)" }
+        if days == 0 { return "Check soil today" }
+        return "Next soil check \(store.dueDate(for: plant).shortDay) · \(status.text.lowercased())"
+    }
+
     /// Shared by the visible ••• menu and the swipe actions.
     @ViewBuilder
     func careActions(for event: CareEvent) -> some View {
@@ -203,7 +230,7 @@ struct CareEventRow: View {
         HStack(spacing: 12) {
             switch event {
             case .watering(let w):
-                Image(systemName: "drop.fill").foregroundStyle(Color.accentColor).frame(width: 22)
+                Image(systemName: "drop.fill").foregroundStyle(Palette.water).frame(width: 22)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Watered").font(.subheadline.weight(.semibold))
                     Text([w.wateredAt.shortDay, w.note].compactMap { $0 }.joined(separator: " · "))
