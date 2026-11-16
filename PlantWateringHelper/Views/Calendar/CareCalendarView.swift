@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Month grid: solid dots = past Waterings, hollow dots = Projected Due Dates (next 30 days),
-/// shaded days = Off Days. Read-only (SPEC §7, screen 6).
+/// Month grid: water-blue dots = past Waterings, hollow oak dots = Projected Due Dates (next 30
+/// days), oak-shaded days = Off Days. Read-only (SPEC §7, screen 6).
 struct CareCalendarView: View {
     @Environment(PlantStore.self) private var store
     @State private var monthOffset = 0
@@ -42,6 +42,7 @@ struct CareCalendarView: View {
                 Section {
                     HStack {
                         Text(monthStart.formatted(.dateTime.month(.wide).year())).font(.headline)
+                            .accessibilityAddTraits(.isHeader)
                         Button("Today") {
                             monthOffset = 0
                             selectedDay = cal.startOfDay(for: store.today)
@@ -79,16 +80,18 @@ struct CareCalendarView: View {
                             }
                         }
                     }
-                }
 
-                Section {
-                    HStack(spacing: 16) {
-                        Label { Text("Watered") } icon: { Circle().fill(Palette.forest).frame(width: 6, height: 6) }
-                        Label { Text("Soil check") } icon: { Circle().strokeBorder(Palette.oak, lineWidth: 1.5).frame(width: 6, height: 6) }
+                    // Key sits right under the month so the markers explain themselves.
+                    HStack(spacing: 14) {
+                        Label { Text("Watered") } icon: { Circle().fill(Palette.water).frame(width: 7, height: 7) }
+                        Label { Text("Soil check") } icon: { Circle().strokeBorder(Palette.oak, lineWidth: 1.5).frame(width: 7, height: 7) }
+                        Label { Text("Day off") } icon: { RoundedRectangle(cornerRadius: 3).fill(Palette.oakWash).frame(width: 12, height: 10) }
+                        Spacer(minLength: 0)
                     }
+                    .labelStyle(KeyLabelStyle())
                     .font(.caption).foregroundStyle(.secondary)
+                    .accessibilityElement(children: .combine)
                 }
-                .listRowBackground(Color.clear)
 
                 Section {
                     let projected = store.plantsProjected(on: selectedDay)
@@ -96,19 +99,18 @@ struct CareCalendarView: View {
                         Text(cal.startOfDay(for: selectedDay) > cal.date(byAdding: .day, value: 30, to: store.today)! ? "Beyond the 30-day projection window" : "No projected soil checks")
                             .foregroundStyle(.secondary)
                     }
-                    ForEach(projected) { plant in agendaRow(plant, status: "Soil check") }
+                    ForEach(projected) { plant in agendaRow(plant, watered: false) }
                 } header: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(selectedDay.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
-                        Text("Soil checks").font(.caption)
-                    }
+                    Text(selectedDay.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
+                        .foregroundStyle(Palette.oak)
                 } footer: {
                     Text(store.isOffDay(selectedDay) ? "An off day in your routine. Checks and reminders adjust around your enabled days." : "Projected checks change when you water or postpone. Check the mix before watering.")
                 }
-                Section("Watered") {
-                    let watered = store.plantsWatered(on: selectedDay)
-                    if watered.isEmpty { Text("No watering logged").foregroundStyle(.secondary) }
-                    ForEach(watered) { plant in agendaRow(plant, status: "Logged") }
+                let watered = store.plantsWatered(on: selectedDay)
+                if !watered.isEmpty {
+                    Section {
+                        ForEach(watered) { plant in agendaRow(plant, watered: true) }
+                    }
                 }
 
             }
@@ -120,7 +122,7 @@ struct CareCalendarView: View {
         }
     }
 
-    private func agendaRow(_ plant: Plant, status: String) -> some View {
+    private func agendaRow(_ plant: Plant, watered: Bool) -> some View {
         NavigationLink(value: PlantRoute(id: plant.id)) {
             HStack(spacing: 12) {
                 PlantThumb(plant: plant, size: 40)
@@ -129,7 +131,10 @@ struct CareCalendarView: View {
                     if let room = store.room(for: plant) { Text(room.name).font(.caption).foregroundStyle(.secondary) }
                 }
                 Spacer()
-                Text(status).font(.caption).foregroundStyle(.secondary)
+                Label(watered ? "Watered" : "Soil check", systemImage: watered ? "drop.fill" : "calendar")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(watered ? Palette.water : Palette.oak)
+                    .labelStyle(KeyLabelStyle())
             }
             .padding(.vertical, 4)
         }
@@ -152,7 +157,7 @@ struct CareCalendarView: View {
                 }
             HStack(spacing: 2) {
                 ForEach(0..<min(wateredCount, 3), id: \.self) { _ in
-                    Circle().fill(Palette.forest).frame(width: 5, height: 5)
+                    Circle().fill(Palette.water).frame(width: 5, height: 5)
                 }
                 ForEach(0..<min(projectedCount, 3), id: \.self) { _ in
                     Circle().strokeBorder(Palette.oak, lineWidth: 1).frame(width: 5, height: 5)
@@ -164,7 +169,7 @@ struct CareCalendarView: View {
         .frame(height: Self.cellHeight)
         .background {
             if store.isOffDay(day) {
-                RoundedRectangle(cornerRadius: 6).fill(Color(.tertiarySystemFill))
+                RoundedRectangle(cornerRadius: 8).fill(Palette.oakWash)
             }
         }
         .contentShape(Rectangle())
@@ -183,5 +188,13 @@ struct CareCalendarView: View {
         if projected > 0 { parts.append("\(projected) soil checks") }
         if offDay { parts.append("Off Day") }
         return parts.joined(separator: ", ")
+    }
+}
+
+
+/// Compact key: small marker, tight gap, then the text.
+private struct KeyLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 5) { configuration.icon; configuration.title }
     }
 }
