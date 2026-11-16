@@ -281,7 +281,7 @@ struct AnatomyExplorerView: View {
                     .frame(maxHeight: 260)
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            .botanicalBackground()
             .navigationTitle(species.displayName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

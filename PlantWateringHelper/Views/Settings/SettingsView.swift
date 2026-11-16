@@ -72,6 +72,7 @@ struct SettingsView: View {
                     }
                 }
             }
+            .botanicalBackground()
             .navigationTitle("Settings")
             .tint(Palette.forest)
             .task {
@@ -113,6 +114,7 @@ struct ReminderDayRow: View {
                     DatePicker("Reminder time", selection: $draftTime, displayedComponents: .hourAndMinute)
                         .datePickerStyle(.wheel)
                 }
+                .botanicalBackground()
                 .navigationTitle(day.name)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -180,6 +182,7 @@ struct RoomsView: View {
                                        description: Text("Add a space and give it a name of your own."))
             }
         }
+        .botanicalBackground()
         .navigationTitle("Rooms")
         .toolbar { Button("Add room", systemImage: "plus") { adding = true } }
         .sheet(isPresented: $adding) { RoomEditorView() }

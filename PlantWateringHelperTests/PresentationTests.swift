@@ -96,6 +96,19 @@ struct PresentationContentTests {
         #expect(decoded.id == room.id)
         #expect(!decoded.symbol.isEmpty)
     }
+    @Test func roomTypesNameAndNumberRoomsWithoutGuessing() {
+        // Older rooms match only by exact type name (optionally numbered); anything else has no type.
+        #expect(RoomKind.matching(name: "living room") == .livingRoom)
+        #expect(RoomKind.matching(name: "Bedroom 2") == .bedroom)
+        #expect(RoomKind.matching(name: "Sunny corner") == nil)
+        #expect(RoomKind.matching(name: "Bedroom upstairs") == nil)
+
+        let rooms = [Room(id: UUID(), name: "Bedroom"), Room(id: UUID(), name: "Bedroom 2")]
+        #expect(RoomKind.kitchen.nextName(among: rooms) == "Kitchen")
+        #expect(RoomKind.bedroom.nextName(among: rooms) == "Bedroom 3")
+        // Editing a room never counts its own name as taken.
+        #expect(RoomKind.bedroom.nextName(among: rooms, excluding: rooms[0].id) == "Bedroom")
+    }
     @Test func recoveredPestsAndSharedCareHaveCompleteMappings() {
         let pests = PestStudy.loadBundled()
         #expect(pests.count == 6)

@@ -93,6 +93,7 @@ struct PlantFormView: View {
     private var editor: some View {
         formContent
             .safeAreaInset(edge: .bottom) { validationBanner }
+            .botanicalBackground()
             .navigationTitle(isAdd ? "New Plant" : "Edit Plant")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { formToolbar }
@@ -507,6 +508,7 @@ struct IconGridSheet: View {
                     .padding()
                 }
             }
+            .botanicalBackground()
             .navigationTitle("Choose an icon")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

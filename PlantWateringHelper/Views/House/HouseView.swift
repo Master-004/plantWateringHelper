@@ -23,12 +23,18 @@ struct HouseView: View {
                 }
                 roomsSection
             }
+            .botanicalBackground()
+            .contentMargins(.bottom, 88, for: .scrollContent)   // keep the last tile clear of the + button
             .navigationTitle("House")
             .navigationDestination(for: RoomFilter.self) { RoomView(filter: $0) }
             .navigationDestination(for: PlantRoute.self) { PlantDetailView(plantID: $0.id) }
             .fieldGuideDestinations()
             .overlay(alignment: .bottomTrailing) {
-                Button { showingAddPlant = true } label: {
+                // One + for both: a menu makes it clear whether you're adding a plant or a room.
+                Menu {
+                    Button("Add plant", systemImage: "leaf") { showingAddPlant = true }
+                    Button("Add room", systemImage: "door.left.hand.open") { showingAddRoom = true }
+                } label: {
                     Image(systemName: "plus")
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(.white)
@@ -37,7 +43,9 @@ struct HouseView: View {
                         .shadow(color: .black.opacity(0.2), radius: 6, y: 3)
                 }
                 .padding(20)
-                .accessibilityLabel("Add plant")
+                .accessibilityLabel("Add")
+                .accessibilityHint("Add a plant or a room")
+                .accessibilityIdentifier("house-add-menu")
             }
             .sheet(isPresented: $showingAddRoom) { RoomEditorView() }
             .sheet(isPresented: $showingAddPlant) { PlantFormView(mode: .add) }
@@ -101,7 +109,7 @@ struct HouseView: View {
                 }
             }
         } header: {
-            Text("Check soil · \(store.needsWater.count)")
+            Text("Check soil · \(store.needsWater.count)").foregroundStyle(Palette.oak)
         } footer: {
             if !store.needsWater.isEmpty {
                 Label("Soil still damp? Swipe left on a plant to postpone it.", systemImage: "hand.draw")
@@ -117,39 +125,68 @@ struct HouseView: View {
     }
 
     private var roomsSection: some View {
-        let tiles = roomTiles
         let columns = dynamicTypeSize >= .xxxLarge ? 1 : 2
+        // Room tiles, then a dashed "Add room" tile in the same grid.
+        let cells: [RoomFilter?] = roomTiles + [nil]
         return Section {
             Grid(horizontalSpacing: 12, verticalSpacing: 12) {
-                ForEach(0..<(tiles.count + columns - 1) / columns, id: \.self) { row in
+                ForEach(0..<(cells.count + columns - 1) / columns, id: \.self) { row in
                     GridRow {
                         ForEach(0..<columns, id: \.self) { column in
                             let index = row * columns + column
-                            if index < tiles.count { roomTile(tiles[index]) }
-                            else { Color.clear.gridCellUnsizedAxes(.vertical) }
+                            if index < cells.count {
+                                if let filter = cells[index] { roomTile(filter) } else { addRoomTile }
+                            } else {
+                                Color.clear.gridCellUnsizedAxes(.vertical)
+                            }
                         }
                     }
                 }
             }
             .listRowInsets(EdgeInsets())
             .listRowBackground(Color.clear)
-            Button { showingAddRoom = true } label: {
-                Label("Add room", systemImage: "plus.circle").frame(minHeight: 32)
-            }
-            .foregroundStyle(Palette.forest)
-            .accessibilityIdentifier("house-add-room")
-        } header: { Text("Your rooms") }
+        } header: { Text("Your rooms").foregroundStyle(Palette.oak) }
     }
 
     private func roomTile(_ filter: RoomFilter) -> some View {
         Button { path.append(filter) } label: {
             RoomTile(title: store.title(for: filter),
-                     plantCount: store.plants(in: filter).count,
+                     plants: shelfOrder.ordered(store.plants(in: filter), in: shelfKey(filter)),
                      dueCount: store.dueCount(in: filter),
                      isNoRoom: filter == .noRoom, symbol: roomSymbol(filter))
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("room-tile-\(store.title(for: filter))")
+    }
+
+    private var addRoomTile: some View {
+        Button { showingAddRoom = true } label: {
+            VStack(spacing: 8) {
+                Image(systemName: "plus")
+                    .font(.title3.weight(.semibold))
+                    .frame(width: 40, height: 40)
+                    .background(Palette.oakWash, in: Circle())
+                Text("Add room").font(.subheadline.weight(.semibold))
+            }
+            .foregroundStyle(Palette.oak)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(minHeight: 120)
+            .background(RoundedRectangle(cornerRadius: 20)
+                .strokeBorder(Palette.oak.opacity(0.45), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5])))
+            .contentShape(RoundedRectangle(cornerRadius: 20))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("house-add-room")
+    }
+
+    /// Same per-room order the shelves use, so a tile previews the front of its shelf.
+    @AppStorage("roomShelfOrders.v1") private var orderData = Data()
+    private var shelfOrder: ShelfOrder { ShelfOrder.decode(orderData) }
+    private func shelfKey(_ filter: RoomFilter) -> String {
+        switch filter {
+        case .room(let id): id.uuidString
+        case .noRoom: "no-room-\(store.signedInEmail ?? "demo")"
+        }
     }
 
     private func roomSymbol(_ filter: RoomFilter) -> String {
@@ -223,38 +260,72 @@ struct NeedsWaterRow: View {
     }
 }
 
+/// A room card: icon and name, a one-line status, and a mini oak shelf with its first plants.
 struct RoomTile: View {
     let title: String
-    let plantCount: Int
+    let plants: [Plant]
     let dueCount: Int
     var isNoRoom = false
     var symbol = "door.left.hand.open"
 
+    private var status: String {
+        let count = plants.count == 1 ? "1 plant" : "\(plants.count) plants"
+        if plants.isEmpty { return "Room to grow" }
+        return dueCount > 0 ? "\(count) · \(dueCount) to check" : count
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
                 Image(systemName: symbol)
-                    .font(.system(size: 26, weight: .light))
-                    .foregroundStyle(isNoRoom ? .secondary : Palette.forest)
-                    .frame(width: 54, height: 54)
-                    .background(Palette.oakWash, in: RoundedRectangle(cornerRadius: 16))
+                    .font(.system(size: 15))
+                    .foregroundStyle(isNoRoom ? .secondary : Palette.oak)
+                    .frame(width: 30, height: 30)
+                    .background(Palette.oakWash, in: RoundedRectangle(cornerRadius: 9))
+                Text(title).font(.headline).foregroundStyle(.primary)
+                    .lineLimit(1).minimumScaleFactor(0.8)
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
             }
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.headline).foregroundStyle(.primary).fixedSize(horizontal: false, vertical: true)
-                Text(plantCount == 1 ? "1 plant" : "\(plantCount) plants").font(.subheadline).foregroundStyle(.secondary)
-            }
-            Text(dueCount > 0 ? "\(dueCount) soil check\(dueCount == 1 ? "" : "s") due" : (plantCount == 0 ? "Room to grow" : "All caught up"))
-                .font(.caption.weight(.medium))
+            Text(status).font(.caption.weight(dueCount > 0 ? .semibold : .regular))
                 .foregroundStyle(dueCount > 0 ? Palette.forest : .secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            MiniShelf(plants: Array(plants.prefix(3)))
+                .padding(.top, 2)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .padding(14)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
         .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(Palette.oak.opacity(0.14)))
         .contentShape(RoundedRectangle(cornerRadius: 20))
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(title), \(status)")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// Up to three plant cutouts on a short oak shelf, using the same pot anchors as the room shelves.
+private struct MiniShelf: View {
+    let plants: [Plant]
+    private let artSize: CGFloat = 58
+
+    var body: some View {
+        GeometryReader { proxy in
+            let width = proxy.size.width
+            let slot = width / 3
+            ZStack(alignment: .top) {
+                OakShelf(width: width)
+                    .offset(y: artSize + CGFloat(ShelfLayout.shelfOffset(width: Double(width))))
+                HStack(spacing: 0) {
+                    ForEach(plants) { plant in
+                        ShelfPlantArtwork(icon: plant.icon, size: artSize, slotWidth: slot)
+                            .frame(width: slot, height: artSize)
+                    }
+                    Spacer(minLength: 0)
+                }
+            }
+        }
+        .frame(height: artSize + 12)
+        .accessibilityHidden(true)
     }
 }
 

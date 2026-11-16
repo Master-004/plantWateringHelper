@@ -43,6 +43,7 @@ struct LearnView: View {
                     .accessibilityIdentifier("field-guide-entry")
                 }
             }
+            .botanicalBackground()
             .navigationTitle("Learn")
             .tint(Palette.forest)
             .navigationDestination(for: Tip.self) { TipDetailView(tip: $0) }
@@ -82,6 +83,7 @@ struct TipDetailView: View {
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .botanicalBackground()
         .navigationTitle(tip.title)
         .navigationBarTitleDisplayMode(.inline)
     }

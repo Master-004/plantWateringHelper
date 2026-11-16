@@ -107,6 +107,7 @@ struct LearningLibraryView: View {
                     }
                     .padding().frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .botanicalBackground()
                 .navigationTitle("Plant care").navigationBarTitleDisplayMode(.inline)
             } label: {
                 HStack {
@@ -122,6 +123,7 @@ struct LearningLibraryView: View {
                 }
             }
         }
+        .botanicalBackground()
         .navigationTitle("Plant care library")
         .safeAreaInset(edge: .bottom) {
             Text("Read history is saved for this account on this device.")

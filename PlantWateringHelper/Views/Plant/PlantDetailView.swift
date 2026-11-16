@@ -134,6 +134,7 @@ struct PlantDetailView: View {
                 }
             }
         }
+        .botanicalBackground()
         .navigationTitle(plant.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -261,6 +262,7 @@ struct WateringSheet: View {
                 TextField("Note (optional)", text: $note)
                 if let validationError { Text(validationError).foregroundStyle(.red).font(.footnote) }
             }
+            .botanicalBackground()
             .navigationTitle(isEdit ? "Edit Watering" : "Watered Earlier")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -319,6 +321,7 @@ struct PostponeSheet: View {
                     if let validationError { Text(validationError).foregroundStyle(.red).font(.footnote) }
                 }
             }
+            .botanicalBackground()
             .navigationTitle("Postpone \(plant.name)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

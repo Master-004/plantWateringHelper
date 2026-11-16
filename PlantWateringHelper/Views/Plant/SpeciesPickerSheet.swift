@@ -56,6 +56,7 @@ struct SpeciesPickerSheet: View {
                 }
             }
             .searchable(text: $search, prompt: "Search plant types, e.g. cactus")
+            .botanicalBackground()
             .navigationTitle("Choose plant type")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

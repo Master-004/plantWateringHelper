@@ -100,7 +100,7 @@ struct PlantShelfRow: View {
     }
 }
 
-private struct ShelfPlantArtwork: View {
+struct ShelfPlantArtwork: View {
     let icon: PlantIcon?
     let size: CGFloat
     let slotWidth: CGFloat
@@ -134,7 +134,7 @@ private struct ShelfPlantArtwork: View {
     }
 }
 
-private struct OakShelf: View {
+struct OakShelf: View {
     let width: CGFloat
 
     var body: some View {

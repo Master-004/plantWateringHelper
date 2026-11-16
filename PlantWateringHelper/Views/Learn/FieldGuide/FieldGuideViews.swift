@@ -39,7 +39,7 @@ struct FieldGuideView: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .botanicalBackground()
         .navigationTitle("Field Guide")
         .searchable(text: $search, prompt: "Search plants")
     }
@@ -139,7 +139,7 @@ struct SpeciesGuideView: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .botanicalBackground()
         .navigationTitle(species.displayName)
         .navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(isPresented: $showingExplorer) {
@@ -221,7 +221,7 @@ struct LessonView: View {
                 .padding()
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .background(Color(.systemGroupedBackground))
+            .botanicalBackground()
             .navigationTitle(lesson.displayTitle)
             .navigationBarTitleDisplayMode(.inline)
             .fullScreenCover(isPresented: $showingExplorer) {

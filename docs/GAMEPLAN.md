@@ -8,6 +8,15 @@ Items 1–5 are implemented in source. See [implementation and verification](UI_
 
 Room category sync has an additive migration prepared but not applied live; the app remains compatible with the old schema using device-local category fallback. Local read history is account-scoped and does not sync. 85 standalone checks passed; full native interaction verification remains pending. Plant-request intake/desktop fulfillment (#6) remains deferred.
 
+## UI cohesion pass — agreed 2026-11-15
+
+Order: colors → House/rooms → shelves (iPhone-style wiggle editing, size groups) → plant card → Calendar → Learn (lesson cards, auto-read, bookmarks, lesson-row icons) → Pests & problems (split, icons) → Reminders (one time + day chips). Then plant requests (simple table + RLS, fulfilled in app updates).
+
+- ✅ **Colors:** cream page background everywhere; forest = actions; oak = headings and icon wells; water-blue reserved for "watered".
+- ✅ **House:** + opens Add plant / Add room; room cards show a mini oak shelf with the first three plants; dashed Add room tile.
+- ✅ **Rooms:** fixed types only, auto-numbered repeats; older rooms match by exact name. 3 stale UI tests fixed; room-naming unit test added.
+- Art to make: humidity (required); too wet, too dry, seasons, pick a plant (recommended); 6 pest + ~7 problem icons; optional room art.
+
 ## Current next phase — requests and UI/UX
 
 New planning documents: [Claude handoff](CLAUDE_HANDOFF.md), [UI/UX plan](UI_UX_NEXT_PHASE.md), [plant requests](PLANT_REQUESTS.md), and [portable artwork skill](skills/plant-artwork/SKILL.md). These documents record the original plan; items 1–5 are now implemented as described above. Request intake remains planned and no migration was applied live.

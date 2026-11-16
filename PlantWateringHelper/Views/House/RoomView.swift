@@ -61,7 +61,7 @@ struct RoomView: View {
                 }
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .botanicalBackground()
         .navigationTitle(store.title(for: filter))
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
@@ -144,10 +144,6 @@ struct RoomView: View {
                 .padding(.top, 16)
                 .padding(.bottom, 32)
             }
-            .background {
-                LinearGradient(colors: [Color(.systemBackground), Color.accentColor.opacity(0.045)],
-                               startPoint: .top, endPoint: .bottom)
-            }
             .accessibilityIdentifier("room-shelves")
         }
     }
@@ -190,7 +186,7 @@ private struct ArrangeShelvesView: View {
                     }
                     .padding(16)
                 }
-                .background(Color(.systemGroupedBackground))
+                .botanicalBackground()
                 .accessibilityIdentifier("arrange-shelf-preview")
             }
             .navigationTitle("Arrange shelves")

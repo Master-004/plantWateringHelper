@@ -19,7 +19,7 @@ The number of days the user wants between waterings of a Plant, chosen by the us
 _Avoid_: Frequency, schedule, waterEveryDays (in prose)
 
 **Room**:
-A named place where Plants live, managed by the user and reusable across Plants. A Plant may have no Room.
+A place where Plants live, reusable across Plants. Every Room is one of a fixed set of types (Living Room, Bedroom, Kitchen, Bathroom, Office, Balcony, Sunroom, Other Space); its name is the type, numbered when repeated ("Bedroom 2"). A Plant may have no Room.
 _Avoid_: Location, area, zone, home
 
 **No Room**:

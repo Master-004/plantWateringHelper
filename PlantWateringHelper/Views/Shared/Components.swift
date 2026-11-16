@@ -13,6 +13,19 @@ enum Palette {
             : UIColor(red: 0.55, green: 0.34, blue: 0.17, alpha: 1)
     })
     static let oakWash = oak.opacity(0.10)
+    /// Page background: warm cream (light) / warm near-black (dark). Cards stay on the system
+    /// card color so rows and custom cards match.
+    static let cream = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.075, green: 0.068, blue: 0.060, alpha: 1)
+            : UIColor(red: 0.961, green: 0.941, blue: 0.906, alpha: 1)
+    })
+    /// Used only for "watered" (history and calendar), so water reads as water everywhere.
+    static let water = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.52, green: 0.73, blue: 0.90, alpha: 1)
+            : UIColor(red: 0.24, green: 0.50, blue: 0.72, alpha: 1)
+    })
 
     static let tints: [Color] = [
         Color(red: 0.81, green: 0.91, blue: 0.84),
@@ -130,4 +143,12 @@ struct PlantRow: View {
 
 extension Date {
     var shortDay: String { formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()) }
+}
+
+extension View {
+    /// The app-wide cream page background behind Lists, Forms and ScrollViews (see Palette).
+    func botanicalBackground() -> some View {
+        scrollContentBackground(.hidden)
+            .background(Palette.cream.ignoresSafeArea())
+    }
 }

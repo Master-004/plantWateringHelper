@@ -112,6 +112,7 @@ struct CareCalendarView: View {
                 }
 
             }
+            .botanicalBackground()
             .navigationTitle("Calendar")
             .tint(Palette.forest)
             .navigationDestination(for: PlantRoute.self) { PlantDetailView(plantID: $0.id) }

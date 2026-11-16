@@ -24,6 +24,7 @@ struct PestGuideView: View {
                 .accessibilityIdentifier("pest-study-\(study.id)")
             }
         }
+        .botanicalBackground()
         .navigationTitle("Pests & problems")
         .tint(Palette.forest)
     }
@@ -51,7 +52,7 @@ private struct PestStudyView: View {
             }
             .padding().frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(Color(.systemGroupedBackground))
+        .botanicalBackground()
         .navigationTitle(study.name).navigationBarTitleDisplayMode(.inline)
     }
 }

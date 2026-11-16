@@ -27,6 +27,13 @@ final class SmokeTests: XCTestCase {
         app.descendants(matching: .any)[id].firstMatch
     }
 
+    /// House's + is a menu (plant or room); this opens Add plant through it.
+    private func openAddPlant() {
+        tab("House")
+        element("house-add-menu").tap()
+        app.buttons["Add plant"].tap()
+    }
+
     private func button(containing text: String) -> XCUIElement {
         app.buttons.containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
     }
@@ -46,7 +53,7 @@ final class SmokeTests: XCTestCase {
         let days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
         for round in 0..<3 {
             for day in days {
-                let toggle = app.switches[day]
+                let toggle = app.switches["\(day) reminders"]
                 XCTAssertTrue(toggle.waitForExistence(timeout: 3), "No switch for \(day)")
                 let before = toggle.value as? String
                 toggle.tap()
@@ -54,7 +61,7 @@ final class SmokeTests: XCTestCase {
             }
         }
         // Flip one back and forth as fast as possible.
-        let wednesday = app.switches["Wednesday"]
+        let wednesday = app.switches["Wednesday reminders"]
         for _ in 0..<10 { wednesday.tap() }
         assertStillRunning("flipping reminder days")
     }
@@ -155,8 +162,7 @@ final class SmokeTests: XCTestCase {
 
     /// Add Plant: typing a name auto-picks an icon and scrolls the strip.
     func testAddPlantWithTypedName() {
-        tab("House")
-        app.buttons["Add plant"].tap()
+        openAddPlant()
         let name = app.textFields["Name"]
         XCTAssertTrue(name.waitForExistence(timeout: 3))
         name.tap()
@@ -164,7 +170,7 @@ final class SmokeTests: XCTestCase {
         app.textFields["Plant type (optional)"].tap()
         app.textFields["Plant type (optional)"].typeText("Spathiphyllum")
         app.buttons["Save"].tap()
-        XCTAssertTrue(app.buttons["Add plant"].waitForExistence(timeout: 3))
+        XCTAssertTrue(element("house-add-menu").waitForExistence(timeout: 3))
         assertStillRunning("adding a plant")
     }
 
@@ -175,15 +181,13 @@ final class SmokeTests: XCTestCase {
         for _ in 0..<5 where !(rooms.exists && rooms.isHittable) { app.swipeUp() }
         rooms.tap()
         app.buttons["Add room"].tap()
+        // Rooms are one of the fixed types; the name follows the type.
         let preset = element("room-kind-other")
+        XCTAssertTrue(preset.waitForExistence(timeout: 3))
         for _ in 0..<4 where !preset.isHittable { app.swipeUp() }
         preset.tap()
-        let field = app.textFields["room-nickname"]
-        XCTAssertTrue(field.waitForExistence(timeout: 3))
-        field.tap()
-        field.typeText("Garage")
         element("save-room").tap()
-        XCTAssertTrue(app.staticTexts["Garage"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["Other Space"].waitForExistence(timeout: 3))
 
         let office = app.staticTexts["Office"].firstMatch
         XCTAssertTrue(office.waitForExistence(timeout: 3))
@@ -337,8 +341,7 @@ final class SmokeTests: XCTestCase {
     }
 
     func testPlantNameLimitKeepsFormOpenWithoutTruncation() {
-        tab("House")
-        app.buttons["Add plant"].tap()
+        openAddPlant()
         let name = app.textFields["Name"]
         XCTAssertTrue(name.waitForExistence(timeout: 3))
         name.tap()
@@ -384,12 +387,11 @@ final class SmokeTests: XCTestCase {
     }
 
     func testSpeciesPickerCanKeepADecorativeIcon() {
-        tab("House")
-        app.buttons["Add plant"].tap()
+        openAddPlant()
         let name = app.textFields["Name"]
         XCTAssertTrue(name.waitForExistence(timeout: 3))
         name.tap()
-        name.typeText("Snake plant")
+        name.typeText("Snake plant\n")   // return closes the keyboard so the form can scroll
         let choose = element("choose-plant-species")
         for _ in 0..<4 where !choose.isHittable { app.swipeUp() }
         choose.tap()
@@ -408,8 +410,7 @@ final class SmokeTests: XCTestCase {
     }
 
     func testIconPickerCanExplicitlySetSpecies() {
-        tab("House")
-        app.buttons["Add plant"].tap()
+        openAddPlant()
         let seeAll = button(containing: "See all")
         XCTAssertTrue(seeAll.waitForExistence(timeout: 3))
         seeAll.tap()
