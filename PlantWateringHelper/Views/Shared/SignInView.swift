@@ -7,7 +7,8 @@ struct SignInView: View {
 
     private var footnote: String {
         if store.isMisconfigured {
-            return "Supabase isn't configured (Secrets.xcconfig is missing), so this opens sample data."
+            // Builds without Secrets.xcconfig (e.g. the shared demo build): calm wording, not an error.
+            return "Demo version: opens sample plants. No account needed."
         }
         return store.isConnected ? "Your plants are saved to your account." : "Demo mode with sample data."
     }
@@ -68,7 +69,7 @@ struct SignInView: View {
                 .padding(.horizontal, 28)
                 Text(footnote)
                     .font(.caption2)
-                    .foregroundStyle(store.isMisconfigured ? .red : .secondary)
+                    .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 28)
                     .padding(.bottom, 12)

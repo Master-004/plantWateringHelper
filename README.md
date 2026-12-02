@@ -30,6 +30,18 @@ Toby Alder · Project 2 · SwiftUI + Supabase · iOS 17+
    Step by step: [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md).
 2. Copy `Secrets.example.xcconfig` to `Secrets.xcconfig` and fill in your Supabase URL and **publishable (anon) key**, plus the Google iOS client ID and URL scheme for native Google sign-in. `Secrets.xcconfig` is git-ignored; never commit it, and never put the service-role key in the app.
 
+### Share a demo build (no Apple Developer account needed)
+
+A free Apple account can't install the app on someone else's device, but anyone with a Mac and Xcode can run a Simulator build. This builds the offline demo (no keys inside; it opens sample plants):
+
+```bash
+xcodebuild -project PlantWateringHelper.xcodeproj -scheme PlantWateringHelper -configuration Release \
+  -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dist ONLY_ACTIVE_ARCH=NO \
+  SUPABASE_URL= SUPABASE_ANON_KEY= GOOGLE_IOS_CLIENT_ID= GOOGLE_IOS_URL_SCHEME= build
+```
+
+Zip `build/dist/Build/Products/Release-iphonesimulator/PlantWateringHelper.app`. The recipient drags it onto a running Simulator (or runs `xcrun simctl install booted PlantWateringHelper.app`); if macOS calls it damaged, `xattr -cr PlantWateringHelper.app` first. Sending it to a real iPhone or iPad needs the paid Apple Developer Program (TestFlight).
+
 ### Demo launch arguments
 
 Set in the scheme (Run → Arguments) for repeatable screenshots:
