@@ -202,18 +202,22 @@ Every create, update, or delete of a Plant, Watering, or Postponement recomputes
 
 ## 10. Acceptance criteria (demo checklist)
 
-1. A new user signs in with Google and lands on an empty House; seven reminder rows exist in Settings, all 9:00 and on.
-2. Create a Room "Living Room"; add "Fern" there with a 7-day interval and Last watered 5 days ago, plus a photo. Fern is due in 2 days, and its photo shows after relaunching the app.
-3. Add "Pothos" with a 3-day interval and Last watered 4 days ago. It appears in Needs Water as "1 day late."
-4. Tap **Water** on Pothos. It leaves Needs Water, and its Care History shows today's Watering.
-5. Postpone Pothos when it's due. Its Due Date moves to today + N, and the Postponement appears in Care History. Delete the Postponement and the Due Date reverts.
-6. Edit a Watering's date. The Due Date updates.
-7. Rename "Living Room" to "Lounge". The tile and plant detail update. Delete "Lounge". Fern appears under No Room.
-8. Turn Wednesday off. A plant due Wednesday shows its reminder scheduled for Thursday (visible in a debug list of pending reminders on the Settings screen in debug builds).
-9. Calendar shows past Waterings and faint projected dots for the next 30 days.
-10. Learn opens a tip, and **Read more** opens Safari.
-11. Delete Fern. It disappears everywhere, and its photo is removed from Storage.
-12. Signing in as a second Google account shows none of the first account's data.
+Run on a real device signed in with Google (not demo mode). Updated 2026-12-02 to match the current app.
+
+1. A new user signs in with Google and lands on an empty House. Settings → Reminders shows **Remind me at 9:00 AM** with all seven day chips on.
+2. From House, tap **+ → Add room** and pick **Living Room**. Tap **+ → Add plant**: "Fern", room Living Room, check soil every 7 days, last watered 5 days ago, plus a photo. Fern shows "Next soil check … in 2 days", and its photo is still there after relaunching the app.
+3. Add "Pothos" (plant type Pothos) with a 3-day interval, last watered 4 days ago. It appears under **Check soil** on House as "1 day late."
+4. Tap **Water** on Pothos. It leaves Check soil, and its Care history shows today's watering (blue drop).
+5. Open Pothos and tap **Postpone**. Its next soil check moves to today + N and the postponement appears in Care history. Delete the postponement and the date reverts.
+6. Edit a watering's date (••• → Edit). The next soil check updates.
+7. Open Living Room: plants sit on the shelves. Touch and hold a plant, drag it to a new spot, tap **Done**; the order is kept when you return.
+8. Settings → Rooms: change Living Room's type to **Office**; the House card and plant detail now say "Office". Swipe to delete it; Fern moves to No Room.
+9. Turn the **Wednesday** chip off. A plant due Wednesday has its reminder scheduled for Thursday (debug builds list pending reminders in Settings).
+10. Calendar shows past waterings (blue dots), projected soil checks for the next 30 days (oak outlines) and days off shaded.
+11. Learn: open today's lesson, scroll to the end (it's marked read), and **Read the source** opens Safari. From Pothos, open its **field guide → Watering**: the at-a-glance card shows and the lesson stays open.
+12. Field Guide: search "Bird of paradise", tap **Can't find your plant? Request it**, send. It appears in Settings → Plant requests as "Received" and as a row in the Supabase `plant_requests` table.
+13. Delete Fern. It disappears everywhere, and its photo is removed from Storage.
+14. Signing in as a second Google account shows none of the first account's plants, rooms or plant requests.
 
 ## 11. Ideas, not plans
 
