@@ -15,7 +15,7 @@ struct ShelfMetrics {
     let width: CGFloat
     var slotWidth: CGFloat { max(1, (width - 32 - CGFloat(columns - 1) * 12) / CGFloat(columns)) }
     var artSize: CGFloat { CGFloat(ShelfLayout.artworkBaseSize(slotWidth: Double(slotWidth))) }
-    var shelfHeight: CGFloat { width / CGFloat(ShelfLayout.shelfAspectRatio) * CGFloat(ShelfLayout.shelfCropHeight) }
+    var shelfHeight: CGFloat { CGFloat(ShelfLayout.imageHeight(width: Double(width)) * ShelfLayout.shelfCropHeight) }
 
     /// Each shelf is only as tall as its tallest plant (pot base to leaf tip), so a shelf of
     /// small plants doesn't leave the headroom a Monstera needs.
@@ -160,15 +160,17 @@ struct ShelfPlantArtwork: View {
 
 struct OakShelf: View {
     let width: CGFloat
+    private var imageHeight: CGFloat { CGFloat(ShelfLayout.imageHeight(width: Double(width))) }
 
     var body: some View {
         // The source is 2172×724 with generous transparent margins. Crop only its
-        // display bounds; the original PNG stays intact in the asset catalog.
+        // display bounds; the original PNG stays intact in the asset catalog. Past phone width
+        // the image stretches horizontally only, so the wood grows longer, not thicker.
         Image("oak_shelf")
-            .resizable().scaledToFit()
-            .frame(width: width, height: width / CGFloat(ShelfLayout.shelfAspectRatio))
-            .offset(y: -width / CGFloat(ShelfLayout.shelfAspectRatio) * CGFloat(ShelfLayout.shelfCropTop))
-            .frame(width: width, height: width / CGFloat(ShelfLayout.shelfAspectRatio) * CGFloat(ShelfLayout.shelfCropHeight), alignment: .top)
+            .resizable()
+            .frame(width: width, height: imageHeight)
+            .offset(y: -imageHeight * CGFloat(ShelfLayout.shelfCropTop))
+            .frame(width: width, height: imageHeight * CGFloat(ShelfLayout.shelfCropHeight), alignment: .top)
             .clipped()
             .shadow(color: .black.opacity(0.20), radius: 6, x: 3, y: 5)
             .accessibilityHidden(true)

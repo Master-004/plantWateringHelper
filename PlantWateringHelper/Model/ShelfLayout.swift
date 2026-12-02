@@ -26,6 +26,8 @@ enum ShelfLayout {
     static func columns(width: Double, accessibilityText: Bool, largeText: Bool = false) -> Int {
         if accessibilityText { return 1 }
         if largeText { return width >= 240 ? 2 : 1 }
+        if width >= 880 { return 5 }      // iPad landscape / large iPad
+        if width >= 640 { return 4 }      // iPad portrait
         if width >= 320 { return 3 }
         return width >= 220 ? 2 : 1
     }
@@ -41,8 +43,16 @@ enum ShelfLayout {
         min(160, max(0, slotWidth) * 1.6)
     }
 
+    /// Past phone width the shelf gets longer, not thicker (iPad would otherwise show a slab).
+    static let maxThicknessWidth = 430.0
+
+    /// Height of the full shelf image as drawn: its aspect height at phone widths, capped beyond.
+    static func imageHeight(width: Double) -> Double {
+        min(width, maxThicknessWidth) / shelfAspectRatio
+    }
+
     static func shelfOffset(width: Double) -> Double {
-        -width / shelfAspectRatio * (potContactDepth - shelfCropTop)
+        -imageHeight(width: width) * (potContactDepth - shelfCropTop)
     }
 
     /// Move to the hovered position, retaining every other plant's relative order.

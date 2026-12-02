@@ -13,6 +13,9 @@ struct ShelfLayoutTests {
         #expect(ShelfLayout.columns(width: 288, accessibilityText: false) == 2)
         #expect(ShelfLayout.columns(width: 358, accessibilityText: false) == 3)
         #expect(ShelfLayout.columns(width: 600, accessibilityText: false) == 3)
+        #expect(ShelfLayout.columns(width: 700, accessibilityText: false) == 4)   // iPad portrait
+        #expect(ShelfLayout.columns(width: 1000, accessibilityText: false) == 5)  // iPad landscape
+        #expect(ShelfLayout.columns(width: 1000, accessibilityText: false, largeText: true) == 2)
         #expect(ShelfLayout.columns(width: 358, accessibilityText: false, largeText: true) == 2)
         #expect(ShelfLayout.columns(width: 200, accessibilityText: false) == 1)
         #expect(ShelfLayout.columns(width: 1000, accessibilityText: true) == 1)
@@ -101,12 +104,17 @@ struct ShelfLayoutTests {
         #expect(PlantIcon.echeveria.shelfPlacement.relativeScale < PlantIcon.monstera.shelfPlacement.relativeScale)
     }
 
+    @Test func wideShelvesGrowLongerNotThicker() {
+        #expect(ShelfLayout.imageHeight(width: 358) == 358 / ShelfLayout.shelfAspectRatio)
+        #expect(ShelfLayout.imageHeight(width: 1000) == ShelfLayout.imageHeight(width: ShelfLayout.maxThicknessWidth))
+    }
+
     @Test func potContactIsOnTheWoodNearItsFrontEdge() {
         #expect(ShelfLayout.potContactDepth > 0.49)
         #expect(ShelfLayout.potContactDepth < 0.522)
         for width in [288.0, 358.0, 600.0] {
             let displayedFront = ShelfLayout.shelfOffset(width: width)
-                + width / ShelfLayout.shelfAspectRatio * (0.522 - ShelfLayout.shelfCropTop)
+                + ShelfLayout.imageHeight(width: width) * (0.522 - ShelfLayout.shelfCropTop)
             #expect(displayedFront > 0 && displayedFront < 4)
         }
     }

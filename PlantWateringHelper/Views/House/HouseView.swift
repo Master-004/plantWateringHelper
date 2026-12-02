@@ -7,6 +7,7 @@ struct HouseView: View {
     @State private var showingAddPlant = false
     @State private var showingAddRoom = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var postponing: Plant?
     @State private var path = NavigationPath()
     /// Demo shortcuts (-openPlant etc.) run on first appearance only; `.task` runs every time
@@ -125,7 +126,8 @@ struct HouseView: View {
     }
 
     private var roomsSection: some View {
-        let columns = dynamicTypeSize >= .xxxLarge ? 1 : 2
+        // Three room cards per row on iPad (regular width); fewer for large text.
+        let columns = dynamicTypeSize >= .xxxLarge ? 1 : (horizontalSizeClass == .regular ? 3 : 2)
         // Room tiles, then a dashed "Add room" tile in the same grid.
         let cells: [RoomFilter?] = roomTiles + [nil]
         return Section {
@@ -306,7 +308,8 @@ struct RoomTile: View {
 /// Up to three plant cutouts on a short oak shelf, using the same pot anchors as the room shelves.
 private struct MiniShelf: View {
     let plants: [Plant]
-    private let artSize: CGFloat = 58
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    private var artSize: CGFloat { horizontalSizeClass == .regular ? 78 : 58 }
 
     var body: some View {
         GeometryReader { proxy in
