@@ -3,6 +3,7 @@ import Observation
 import Supabase
 import SwiftUI
 import UIKit
+import WidgetKit
 
 /// The app's data. Views read these arrays and call the action methods below.
 /// With a `backend`, every action updates the arrays right away (so the UI feels instant) and
@@ -181,6 +182,7 @@ final class PlantStore {
         committedPhotoPaths = [:]
         Task { await ReminderScheduler.shared.apply([]) }   // signed out: no reminders
         rooms = []; plants = []; waterings = []; postponements = []; photos = [:]; plantRequests = []
+        publishWidgetSnapshot()   // signed out: the widget stops showing plants
         reminderDays = Self.defaultReminderDays
         signedInEmail = nil
         accountID = nil
@@ -218,6 +220,7 @@ final class PlantStore {
     /// (e.g. a load, or deleting a plant and its history) reschedules once.
     /// Only for a signed-in Supabase account; demo data never schedules notifications.
     func scheduleReminders() {
+        publishWidgetSnapshot()
         guard isConnected, phase == .ready else { return }
         reminderTask?.cancel()
         reminderTask = Task { [weak self] in
@@ -230,6 +233,26 @@ final class PlantStore {
                 calendar: self.calendar)
             await ReminderScheduler.shared.apply(plan)
         }
+    }
+
+    // MARK: - Home screen widget
+
+    @ObservationIgnored private var lastWidgetSnapshot: WidgetSnapshot?
+
+    /// Hands the widget the plants and their due dates through the shared App Group, and asks
+    /// WidgetKit to refresh only when something actually changed.
+    func publishWidgetSnapshot() {
+        let snapshot = WidgetSnapshot(
+            plants: isSignedIn ? plants.map {
+                WidgetSnapshot.Plant(id: $0.id, name: $0.name, icon: $0.icon?.assetName,
+                                     room: room(for: $0)?.name, dueDate: dueDate(for: $0))
+            } : [],
+            signedIn: isSignedIn)
+        guard snapshot != lastWidgetSnapshot,
+              let data = try? JSONEncoder().encode(snapshot) else { return }
+        lastWidgetSnapshot = snapshot
+        UserDefaults(suiteName: WidgetSnapshot.appGroup)?.set(data, forKey: WidgetSnapshot.defaultsKey)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private static func message(for error: Error) -> String {
