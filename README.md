@@ -15,6 +15,12 @@ Toby Alder · Project 2 · SwiftUI + Supabase · iOS 17+
 - **Plant requests:** "Can't find your plant? Request it" sends a request; status shows in Settings → Plant requests.
 - **Accounts:** Sign in with Google (Supabase Auth). Each user only ever sees their own data (row-level security).
 
+## Deploy URL
+
+Backend (hosted Supabase: Postgres, Auth, Storage): **https://ftlfupcpvgjaifanvgcb.supabase.co**
+
+This is the project's API endpoint, not a web page; the app talks to it directly. Data is protected by row-level security, so each signed-in user can only read and write their own rows. The URL is public by design; keys are not committed.
+
 ## Run it
 
 **Requirements:** a Mac with Xcode 26 or later (built with Xcode 27.1); an iPhone or iPad simulator, or a device.
@@ -28,7 +34,16 @@ Toby Alder · Project 2 · SwiftUI + Supabase · iOS 17+
 1. Create a free Supabase project and run, in order, in **SQL Editor**:
    `supabase/migrations/20261112000000_init.sql`, `20261115000000_room_kind.sql`, `20261116000000_plant_requests.sql`.
    Step by step: [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md).
-2. Copy `Secrets.example.xcconfig` to `Secrets.xcconfig` and fill in your Supabase URL and **publishable (anon) key**, plus the Google iOS client ID and URL scheme for native Google sign-in. `Secrets.xcconfig` is git-ignored; never commit it, and never put the service-role key in the app.
+2. Copy `Secrets.example.xcconfig` to `Secrets.xcconfig` and fill in your Supabase URL and **publishable (anon) key**, plus the Google iOS client ID and URL scheme for native Google sign-in:
+
+   ```
+   SUPABASE_URL = https:/$()/your-project-ref.supabase.co
+   SUPABASE_ANON_KEY = your-publishable-key-here
+   GOOGLE_IOS_CLIENT_ID = your-ios-client-id.apps.googleusercontent.com
+   GOOGLE_IOS_URL_SCHEME = com.googleusercontent.apps.your-ios-client-id
+   ```
+
+   `Secrets.xcconfig` is git-ignored; never commit it, and never put the service-role key in the app.
 
 ### Share a demo build (no Apple Developer account needed)
 
