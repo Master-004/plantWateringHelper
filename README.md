@@ -74,7 +74,7 @@ Unit tests (Swift Testing) cover scheduling, reminders, off days, shelves, room 
 | `PlantWateringHelper/Views` | House, Calendar, Learn (field guide, pests), Plant, Settings, shared components |
 | `PlantWateringHelper/Resources` | Field-guide and lesson JSON, tips, pests and care problems |
 | `supabase/migrations` | Database schema, security rules, storage bucket |
-| `docs` | [Spec](docs/SPEC.md), [ADRs](docs/adr), [data model](docs/diagrams/data-model.md), [glossary](GLOSSARY.md), [gameplan](docs/GAMEPLAN.md) |
+| `docs` | [Project spec](docs/PROJECT_SPEC.md), [detailed spec](docs/SPEC.md), [ADRs](docs/adr), [data model](docs/diagrams/data-model.md), [glossary](GLOSSARY.md), [gameplan](docs/GAMEPLAN.md) |
 
 ## Notes
 
