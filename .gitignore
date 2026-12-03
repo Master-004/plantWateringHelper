@@ -29,3 +29,6 @@ docs/hw9/shots/
 
 # Built app packages for sharing
 dist/
+
+# Demo recording output
+docs/demo/*.mp4
