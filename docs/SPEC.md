@@ -2,6 +2,7 @@
 
 Project 2, Option 2 (own full-stack app). Presentation: **December 8**.
 Vocabulary follows [GLOSSARY.md](../GLOSSARY.md); key decisions are recorded in [docs/adr](adr/).
+**Updated 2026-12-02 to describe the app as built** (UI pass, fixed room types, shelves, Field Guide, plant requests, iPad). The home screen widget is specified separately on the `widget` branch.
 
 ---
 
@@ -9,7 +10,7 @@ Vocabulary follows [GLOSSARY.md](../GLOSSARY.md); key decisions are recorded in 
 
 People with indoor plants forget when they last watered each one, or water on a rigid schedule that ignores how busy their week is. Generic reminder apps don't know about plants, and plant apps push care databases and weather data that an indoor-plant owner who already knows their plants doesn't need.
 
-**Plant Watering Helper** lets a person set how often to check each plant’s soil. The app then tells them when each plant is due, at times that fit their week, and keeps an honest history so they can adjust intervals over time.
+**Plant Watering Helper** lets a person set how often to check each plant’s soil. The app then tells them when each plant is due, at times that fit their week, and keeps an honest history so they can adjust intervals over time. Its one rule: **check the soil, not the calendar.** A due date is a prompt to check, not an instruction to water. A built-in Botanical Field Guide teaches what each plant needs.
 
 ## 2. Users
 
@@ -20,8 +21,11 @@ People with indoor plants forget when they last watered each one, or water on a 
 **Goals (v1)**
 - Full create/read/update/delete on the app's data: Plants, Rooms, Waterings, Postponements, and Reminder settings.
 - Watering a due plant takes one tap from the home screen.
-- Reminders fit the user's week: a time for each weekday, Off Days, and one grouped notification per day.
-- Backend is hosted on the public internet, and the app works end to end on a real iPhone.
+- Reminders fit the user's week: one reminder time (optionally different per weekday), Off Days, and one grouped notification per day.
+- Plants live in Rooms shown as oak shelves the user can rearrange.
+- Learn teaches care: daily lessons, pests and care problems, and a 24-species Botanical Field Guide with at-a-glance light and watering.
+- Users can request plant types the app doesn't have yet.
+- Backend is hosted on the public internet, and the app works end to end on a real iPhone; it also runs on iPad.
 
 **Non-goals (v1):** see §11, *Ideas, not plans*.
 
@@ -29,16 +33,17 @@ People with indoor plants forget when they last watered each one, or water on a 
 
 | Layer | Choice |
 |---|---|
-| App | SwiftUI, iOS 17+, `@Observable` view models, Swift Concurrency |
+| App | SwiftUI, iOS 17+, universal (iPhone and iPad), one `@Observable` `PlantStore`, Swift Concurrency |
 | Backend | **Supabase (hosted)**: Postgres, Auth, Storage |
-| Auth | Sign in with Google through Supabase Auth (OAuth with a custom URL-scheme redirect) |
-| SDK | `supabase-swift` via Swift Package Manager |
+| Auth | Sign in with Google through Supabase Auth: Google's native sign-in sheet (ID token) when a Google iOS client ID is configured, otherwise the OAuth web flow with a custom URL-scheme redirect |
+| SDK | `supabase-swift` and `GoogleSignIn-iOS` via Swift Package Manager |
+| Bundled content | Field Guide, lessons, tips, pests and care problems as JSON; artwork in the asset catalog |
 | Notifications | `UserNotifications`, local only |
 | Distribution | Built and installed from Xcode onto a personal iPhone (free provisioning; reinstall within 7 days of any demo) |
 
-There is no custom server and no local database. The app needs a network connection; when a request fails, the screen shows an error with **Retry**. See [ADR 0003](adr/0003-swiftui-supabase-xcode-install.md).
+There is no custom server and no local database. Changes show on screen immediately and are written to Supabase through a serial write queue; if a write fails, the app shows "Not saved" and reloads the saved data so the screen matches the server. A failed initial load shows an error with **Retry**. See [ADR 0003](adr/0003-swiftui-supabase-xcode-install.md).
 
-**README must include:** the Supabase project URL (the "deploy URL"), steps to build and run in Xcode, and placeholders for `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and the Google OAuth client ID/redirect scheme. Real keys are never committed; they go in an untracked `Secrets.xcconfig`.
+Without `Secrets.xcconfig` the app runs in an **offline demo mode** with sample data (also reachable with the `-skipSignIn` launch argument). The [README](../README.md) covers build steps, the `Secrets.xcconfig` placeholders and the demo launch arguments. Real keys are never committed; only the publishable (anon) key ever goes in the app.
 
 ## 5. Entities
 
@@ -50,7 +55,10 @@ Every table has `owner_id uuid not null references auth.users(id) on delete casc
 | id | uuid pk | default `gen_random_uuid()` |
 | owner_id | uuid | |
 | name | text | required, 1–40 chars, unique per owner (case-insensitive) |
+| kind | text null | room type: `living_room`, `bedroom`, `kitchen`, `bathroom`, `office`, `balcony`, `sunroom`, `other`; 1–40 chars; unknown future values allowed |
 | created_at | timestamptz | default `now()` |
+
+The app only creates rooms of the eight types; the name is the type's title, numbered when repeated ("Bedroom 2"). Rooms made before `kind` existed take their type from an exact name match.
 
 ### plants
 | column | type | rules |
@@ -96,11 +104,27 @@ Every table has `owner_id uuid not null references auth.users(id) on delete casc
 
 Seven rows per user are created by a Postgres trigger on `auth.users` insert.
 
+### plant_requests
+| column | type | rules |
+|---|---|---|
+| id | uuid pk | client-generated, so a retried send can't duplicate |
+| owner_id | uuid | set by trigger to `auth.uid()` |
+| common_name | text | required, 1–120 chars (trimmed) |
+| scientific_name | text null | ≤ 160 chars |
+| notes | text null | ≤ 1000 chars |
+| status | text | `submitted`, `reviewing`, `planned`, `available`, `declined`; trigger forces `submitted` on insert |
+| public_update | text null | ≤ 500 chars, written by the operator, shown to the requester |
+| resolved_species_id | text null | Field Guide slug once the plant ships |
+| available_in_version | text null | app version that adds it |
+| created_at, updated_at | timestamptz | server-set |
+
+RLS: owners may **insert** and **select** their own requests only; no update or delete. A `before insert` trigger fills server fields and allows at most **5 requests per user per day**. The operator manages requests in the Supabase table editor. See [PLANT_REQUESTS.md](PLANT_REQUESTS.md).
+
 ### Storage
-Private bucket `plant-photos`. Object path: `{owner_id}/{plant_id}.jpg`. The Storage policy allows access only when the first path segment equals `auth.uid()`. The app shrinks photos to a 1024 px long edge at JPEG quality 0.7 before uploading, and displays them through signed URLs.
+Private bucket `plant-photos`. Object path: `{owner_id}/{plant_id}-{version}.jpg` (lowercase); each new photo is a fresh object, and the old one is removed only after the plant row points at the new one. The Storage policy allows access only when the first path segment equals `auth.uid()`. The app shrinks photos to a 1024 px long edge at JPEG quality 0.7 before uploading.
 
 ### Not stored
-**Last Watered**, **Due Date**, and **Projected Due Dates** are computed on the device ([ADR 0001](adr/0001-due-date-derived-from-waterings.md)). **Care Tips** ship in the app bundle as `Tips.json`.
+**Last Watered**, **Due Date**, and **Projected Due Dates** are computed on the device ([ADR 0001](adr/0001-due-date-derived-from-waterings.md)). **Care Tips**, the **Field Guide** and **care problems** ship in the app bundle. On-device only (not synced): shelf order per room, lesson read/bookmark progress per account, and the room-type cache for servers without `kind`.
 
 ### Entity relationships
 ```
@@ -108,6 +132,7 @@ auth.users 1─* rooms 1─* plants        (plants.room_id nullable)
 auth.users 1─* plants 1─* waterings
                       1─* postponements
 auth.users 1─7 reminder_days
+auth.users 1─* plant_requests
 ```
 
 ## 6. Core rules
@@ -162,37 +187,42 @@ Notification permission is requested after the user adds their first plant, not 
 
 ## 7. Screens
 
-Tab bar: **House · Calendar · Learn · Settings**. The app opens on House.
+Tab bar: **House · Calendar · Learn · Settings** (at the top on iPad). The app opens on House. Pages use a warm cream background; forest green marks actions, oak marks headings and structure, water-blue marks "watered".
 
 | # | Screen | Contents and actions |
 |---|---|---|
-| 1 | **Sign in** | App name and illustration, **Sign in with Google**. Shown when there's no session. |
-| 2 | **House** | **Check soil** strip: one row per due or overdue plant (photo or icon, name, room, "Due today" / "2 days late"), a big **Water** button (plays the ~1.7 s watering-can pour over the plant's icon, then logs a Watering now; skipped with Reduce Motion), swipe to **Postpone**. Shows "All caught up" with the resting watering can when empty. **Room tiles** grid: name, plant count, due badge, sorted A–Z, **No Room** tile last (hidden if empty). Floating **+** button opens Add Plant. Empty state when there are no plants: "Add your first plant." |
-| 3 | **Room** | Plant icons stand on illustrated oak shelves with individual pot anchors and relative sizes; names and due labels sit below. Shelves use icons even when a photo is saved. Shelves adapt to screen width and accessibility text. Touch and hold to drag plants directly; moves save locally. **Arrange** previews numbered shelf groups with drag and arrow controls; Done saves and Cancel discards its draft. New plants append. **List** shows plants by Due Date. Tap a plant for Plant detail. **+** opens Add Plant with this room preselected. Empty rooms offer Add a plant. |
-| 4 | **Plant detail** | Photo or icon, name, species, room, light need, interval, notes, Due Date. **Water** button (tap = pour animation, then now; long-press = pick a past date and time, plus optional note). **Postpone** button (stepper 1–14 days, optional note). **Care History** in reverse time order with Waterings and Postponements marked differently. Swipe a Watering to edit or delete; swipe a Postponement to delete. Toolbar: **Edit**, **Delete** (confirmation dialog). |
-| 5 | **Add / Edit Plant** | Name\* below the photo preview, searchable Plant type chooser (common names first) or custom text, Room picker (includes "No room" and "+ New room…"), Light Need picker (includes "Not set"), Watering Interval\* stepper (1–60), notes, **Plant Icon** picker (horizontal strip of the 24 illustrations; pre-selected from the name/species until the user picks one), photo (camera or library; remove). Add only: **Last watered** date picker (no future dates; can be cleared). Choosing an icon sets its plant type by default. Match icon and plant type is visible in the main form; Use a different type permits independent artwork. Save validates and dismisses. |
-| 6 | **Calendar** | Month grid. Dots for past Waterings, faint dots for Projected Due Dates (next 30 days), shading for Off Days (Due Dates never land on them). Tap a day to see the list of plants watered or projected that day; tap one for Plant detail. Read-only. |
-| 7 | **Learn** | **Plant care basics** first, then the **Botanical Field Guide** entry at the bottom. Plant care basics: 8–12 Care Tips (title and one-line summary; tap for full text and an optional **Read more** link to Safari). The Field Guide is a searchable grid of 24 Field Guide Species (shown with app icons). Each species page has its full study plate (never cropped; tap to enlarge with pinch/double-tap zoom), interactive **Anatomy Labels** for all 24 entries (marked pending botanical verification), as **Identifying features**, and three care **Lessons** (light, water, plant health). Lesson text and labels come from data files, not the images; see [FIELD_GUIDE_CONTENT.md](FIELD_GUIDE_CONTENT.md). Plant detail has an **ⓘ Plant guide** button at the top-right of the plant card that opens an exact match for its saved plant type or name, otherwise the searchable guide. |
-| 8 | **Settings** | **Reminders**: seven rows (Sun–Sat), each with an on/off toggle and a time picker. **Rooms** → Rooms screen. Account email, **Sign out**. |
-| 9 | **Rooms** (from Settings) | List with plant counts. **+** to add, tap to rename, swipe to delete (confirmation: "N plants will move to No Room"). |
+| 1 | **Sign in** | Leaf-and-droplet logo, **Sign in with Google**. Shown when there's no session. Without keys: "Demo version: opens sample plants." |
+| 2 | **House** | **Check soil · N**: one row per due or overdue plant (photo or icon, name, "Due today" / "2 days late", room) with a **Water** button (plays the watering-can pour, then logs a Watering now; skipped with Reduce Motion); swipe left to **Postpone**. "All caught up" with the resting watering can when empty. **Your rooms**: room cards (type icon, name, "3 plants · 1 to check", a mini oak shelf with the first three plants), two per row (three on iPad), **No Room** last, then a dashed **Add room** card. Floating **+** menu: **Add plant** / **Add room**. |
+| 3 | **Room** | Plants stand on oak shelves, grouped small/medium/large with matched pot sizes; each shelf is as tall as its tallest plant; names and status sit under the wood. 3 plants per shelf on iPhone, 4–5 on iPad, fewer for large text. **Touch and hold a plant (or tap Edit)**: plants wiggle like the iPhone home screen, drag to reorder (the others slide, across shelves), **Done** to finish; order saves on the device. VoiceOver: Move earlier / Move later. **Shelves / List** switch (List sorts by due date). **+** adds a plant to this room. |
+| 4 | **Plant detail** | Photo or icon, name, plant type only when it differs from the name. One status line ("Check soil today", "Next soil check Tue · in 2 days"). Full-width **Water** (long-press: Watered earlier…), with **Postpone** and **Watered earlier?** as text links. **Details** (room, light need, interval, notes). **Field guide** row with the species plate and "Bright indirect · Let the top dry"; unmatched plants are asked to set a type. **Care history** (blue drop for waterings) with ••• or swipe to edit or delete. Toolbar ••• : Edit, Delete. |
+| 5 | **Add / Edit Plant** | Photo or icon preview, Name\*, Plant type & icon strip (all 24 illustrations; choosing one sets the plant type), **Choose plant type** search (common names first; "Can't find your plant? Request it"), custom type text, Match icon and plant type. **Care**: Room picker with "New room…", Light need, Check soil every N days (1–60), Last watered (add only). Notes. Save validates against database limits. |
+| 6 | **Calendar** | Month grid with **Today**. Blue dots = waterings, oak outlines = projected soil checks (next 30 days), oak shading = days off; key under the month. Tap a day: its plants labelled **Soil check** or **Watered**; tap one for Plant detail. Read-only. |
+| 7 | **Learn** | **Today's plant lesson** card (picture, title, summary, Read lesson; "X of 10 read"). Opening a lesson and reaching the end marks it read; **Next lesson** link and **Save for later** bookmark. **All plant care lessons** library (picture or topic icon, read check, Saved section). **Pests & problems**: six pests (insect close-ups from their plates) and seven care problems (too wet, too dry, direct sun, low light, dry air, cold, pale new growth), each with what you see / can be linked to / what to check. **Botanical Field Guide**: searchable grid of 24 species (search always visible; "Request it" when nothing matches). Species page: annotated plate with numbered anatomy labels and leader lines (tap to enlarge, bounded pinch-zoom), then **Light**, **Watering** (each starting with an **at-a-glance** card: light scale or water scale, Best spot / Avoid, How to check / Hold off when) and **Plant health** (symptom plate with markers and cards). Content is draft pending botanical review; health content never claims a diagnosis. |
+| 8 | **Settings** | **Reminders**: **Remind me at** (one time for every day; "Varies" when days differ), seven **day chips** (green on, oak off), **Different time on some days ›** (per-day times). **Organize**: Rooms ›, Plant requests ›. **Account**: email, **Sign out**. Debug builds list pending reminders. |
+| 9 | **Rooms** (from Settings) | Rooms with type icons and plant counts. **+** adds a room; tap to change its type (the name follows); swipe to delete (confirmation: plants move to No Room). |
+| 10 | **New / Edit room** | Pick one of eight types (Living Room, Bedroom, Kitchen, Bathroom, Office, Balcony, Sunroom, Other Space); the footer shows the resulting name ("This room will be called Bedroom 2"). |
+| 11 | **Plant requests** | Request form (plant name\*, botanical name, notes; prefilled from the search) and a confirmation. Settings → Plant requests lists each request with status (Received, Being reviewed, Planned, Available, Not planned), the operator's note, and **Open its guide** once the species is in the installed app. |
 
-**Starting Care Tips list:** How to check if soil is dry · Signs of overwatering · Signs of underwatering · What each Light Need means · Watering from the top vs. bottom · Why drainage holes matter · Adjusting your interval by season · Repotting basics · Humidity for tropical plants · Picking a beginner-friendly plant.
+**Care Tips (10):** Check the mix before watering · When the mix stays too wet · When the plant is too dry · What each Light Need means · Adjusting checks by season · Why drainage matters · Top or bottom watering · Repotting basics · Humidity for tropical plants · Pick a plant for your space. Each has its own illustration.
 
 ## 8. CRUD flows
 
 | Entity | Create | Read | Update | Delete |
 |---|---|---|---|---|
 | **Plant** | Add Plant form (+ optional first Watering from **Last watered**, + photo upload) | House, Room, Plant detail, Calendar | Edit Plant form (fields, room, photo replace or remove) | Plant detail → Delete → confirm. Cascades Waterings and Postponements; app deletes the photo object; reminders rescheduled |
-| **Room** | Settings → Rooms **+**, or "+ New room…" in plant form | House tiles, Rooms list | Rename in Rooms list | Swipe in Rooms list → confirm; its plants move to No Room |
+| **Room** | House **+ → Add room** or the dashed card, Settings → Rooms **+**, or "New room…" in the plant form (pick a type) | House cards, Room shelves, Rooms list | Change its type in Rooms (name follows) | Swipe in Rooms list → confirm; its plants move to No Room |
 | **Watering** | **Water** on House or Plant detail; long-press to backdate; Last watered on Add | Care History, Calendar | Swipe → Edit (date/time, note) | Swipe → Delete |
 | **Postponement** | Swipe on Needs Water row, or **Postpone** on Plant detail | Care History | — (delete and recreate) | Swipe → Delete |
-| **Reminder day** | Seeded by trigger at sign-up | Settings | Toggle and time in Settings | — |
+| **Reminder day** | Seeded by trigger at sign-up | Settings | Remind me at (all days), day chips, or Times by day | — |
+| **Plant request** | Request form from the type picker or Field Guide | Settings → Plant requests | — (operator only) | — (operator only) |
 
 Every create, update, or delete of a Plant, Watering, or Postponement recomputes Due Dates in memory and reschedules Reminders (§6.3).
 
 ## 9. Error and edge handling
 
-- **No network / request failed:** an inline error banner with Retry. The UI doesn't change until the server confirms.
+- **No network / request failed:** the change shows immediately; if the write fails, a "Not saved" alert explains it and the app reloads saved data so the screen matches the server. A failed initial load shows Retry.
+- **Plant request offline or over the daily limit:** the form keeps the draft and shows the message (e.g. "You can send up to 5 plant requests a day").
+- **Server without the `kind` column:** room types are kept on the device until the migration is applied.
 - **Session expired:** return to Sign in.
 - **Photo upload fails after the plant is saved:** keep the plant, show "Photo couldn't upload. Try again from Edit."
 - **Duplicate room name:** show the validation message "You already have a room called Kitchen."
@@ -223,6 +253,9 @@ Run on a real device signed in with Google (not demo mode). Updated 2026-12-02 t
 
 Recorded so they don't come back as scope creep. No commitment to build any of them.
 
+- **Home screen widget** — built and specified on the `widget` branch (shares data through the keychain so a free account can sign it); merge after a device test
+- Interactive widget (Water from the Home Screen), TestFlight release (needs the paid Apple Developer Program)
+- Remote plant catalog so requested plants ship without an app update
 - Shared households (invites, "watered by", cross-device reminder sync) — [ADR 0002](adr/0002-single-owner-no-households.md)
 - **Floors**: a house view that grows upward when a room is dragged above the top level; unnamed, personalized layout
 - Plant graveyard with survival stats
@@ -230,7 +263,7 @@ Recorded so they don't come back as scope creep. No commitment to build any of t
 - Plant-care database, plant wiki API, weather-based schedules
 - Push (server) notifications
 - Multiple photos / photo history
-- Android build; TestFlight or App Store release
+- Android build or a progressive web app
 
 ## 12. Milestones
 
@@ -240,5 +273,5 @@ Recorded so they don't come back as scope creep. No commitment to build any of t
 | +1 week | Supabase project live: schema, RLS, trigger, bucket; Google sign-in working on a phone |
 | +2 weeks | Plants, Rooms, and Waterings CRUD; House and Plant detail working against live data |
 | +3 weeks | Postponements, Due Date logic with unit tests, Reminders scheduler, Settings |
-| Before Dec 8 | Calendar, Learn, photos, polish, README; reinstall on phone the night before |
-| **Dec 8** | Presentation: main flows (acceptance criteria 2–8), hosting, and why this stack |
+| Before Dec 8 | Calendar, Learn, photos, polish, README; reinstall on phone the night before ✅ (plus UI cohesion pass, Field Guide, plant requests, iPad) |
+| **Dec 8** | Presentation: main flows (acceptance criteria 2–12), hosting, and why this stack |
