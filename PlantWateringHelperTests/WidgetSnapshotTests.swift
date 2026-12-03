@@ -24,11 +24,10 @@ struct WidgetSnapshotTests {
         #expect(snapshot.due(on: day(3, from: now), calendar: calendar).count == 3)
     }
 
-    @Test func roundTripsThroughTheSharedStore() throws {
+    @Test func roundTripsThroughTheSharedKeychain() {
         let snapshot = WidgetSnapshot(plants: [.init(id: UUID(), name: "Fern", icon: nil, room: nil, dueDate: .now)], signedIn: true)
-        let defaults = try #require(UserDefaults(suiteName: "WidgetSnapshotTests"))
-        defaults.set(try JSONEncoder().encode(snapshot), forKey: WidgetSnapshot.defaultsKey)
-        #expect(WidgetSnapshot.load(from: defaults) == snapshot)
-        defaults.removePersistentDomain(forName: "WidgetSnapshotTests")
+        #expect(WidgetSnapshot.accessGroup?.hasSuffix(".com.tobyalder.PlantWateringHelper.shared") == true)
+        #expect(WidgetSnapshot.save(snapshot))
+        #expect(WidgetSnapshot.load() == snapshot)
     }
 }

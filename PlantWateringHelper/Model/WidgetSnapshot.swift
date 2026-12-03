@@ -1,4 +1,5 @@
 import Foundation
+import Security
 
 /// What the home screen widget shows, written by the app into the shared App Group whenever
 /// plants or waterings change. The widget extension keeps an identical copy of this type
@@ -16,12 +17,49 @@ struct WidgetSnapshot: Codable, Equatable {
     var plants: [Plant]
     var signedIn: Bool
 
-    static let appGroup = "group.com.tobyalder.PlantWateringHelper"
-    static let defaultsKey = "widgetSnapshot.v1"
+    /// Shared through the keychain rather than an App Group: free (Personal Team) accounts can't
+    /// sign App Groups, but their profiles allow any keychain group under the team prefix.
+    static let keychainService = "com.tobyalder.PlantWateringHelper.widget"
+    static let keychainAccount = "widgetSnapshot.v1"
 
-    static func load(from defaults: UserDefaults? = UserDefaults(suiteName: appGroup)) -> WidgetSnapshot? {
-        guard let data = defaults?.data(forKey: defaultsKey) else { return nil }
+    /// The full keychain access group, e.g. "L7S874XGR4.com.tobyalder.PlantWateringHelper.shared".
+    /// Read from this process's own entitlement-derived prefix so it works for any team.
+    static var accessGroup: String? {
+        guard let prefix = Bundle.main.object(forInfoDictionaryKey: "AppIdentifierPrefix") as? String,
+              !prefix.isEmpty else { return nil }
+        return prefix + "com.tobyalder.PlantWateringHelper.shared"
+    }
+
+    private static func query(_ group: String?) -> [String: Any] {
+        var q: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                kSecAttrService as String: keychainService,
+                                kSecAttrAccount as String: keychainAccount]
+        if let group { q[kSecAttrAccessGroup as String] = group }
+        return q
+    }
+
+    static func load(accessGroup group: String? = accessGroup) -> WidgetSnapshot? {
+        var q = query(group)
+        q[kSecReturnData as String] = true
+        q[kSecMatchLimit as String] = kSecMatchLimitOne
+        var result: AnyObject?
+        guard SecItemCopyMatching(q as CFDictionary, &result) == errSecSuccess,
+              let data = result as? Data else { return nil }
         return try? JSONDecoder().decode(WidgetSnapshot.self, from: data)
+    }
+
+    @discardableResult
+    static func save(_ snapshot: WidgetSnapshot, accessGroup group: String? = accessGroup) -> Bool {
+        guard let data = try? JSONEncoder().encode(snapshot) else { return false }
+        let update: [String: Any] = [kSecValueData as String: data,
+                                     kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
+        let status = SecItemUpdate(query(group) as CFDictionary, update as CFDictionary)
+        if status == errSecItemNotFound {
+            var add = query(group)
+            add.merge(update) { $1 }
+            return SecItemAdd(add as CFDictionary, nil) == errSecSuccess
+        }
+        return status == errSecSuccess
     }
 
     /// Plants whose soil check is due on `date` or earlier, most overdue first.

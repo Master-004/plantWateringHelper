@@ -239,7 +239,7 @@ final class PlantStore {
 
     @ObservationIgnored private var lastWidgetSnapshot: WidgetSnapshot?
 
-    /// Hands the widget the plants and their due dates through the shared App Group, and asks
+    /// Hands the widget the plants and their due dates through the shared keychain group, and asks
     /// WidgetKit to refresh only when something actually changed.
     func publishWidgetSnapshot() {
         let snapshot = WidgetSnapshot(
@@ -248,10 +248,8 @@ final class PlantStore {
                                      room: room(for: $0)?.name, dueDate: dueDate(for: $0))
             } : [],
             signedIn: isSignedIn)
-        guard snapshot != lastWidgetSnapshot,
-              let data = try? JSONEncoder().encode(snapshot) else { return }
+        guard snapshot != lastWidgetSnapshot, WidgetSnapshot.save(snapshot) else { return }
         lastWidgetSnapshot = snapshot
-        UserDefaults(suiteName: WidgetSnapshot.appGroup)?.set(data, forKey: WidgetSnapshot.defaultsKey)
         WidgetCenter.shared.reloadAllTimelines()
     }
 
