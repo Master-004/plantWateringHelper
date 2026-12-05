@@ -1,0 +1,69 @@
+{
+  "_about": "Voice-over for the demo video, one line per scene, in the order the tour plays. Edit the wording freely, then re-run docs/demo/record_walkthrough.sh: the tour waits for each line, so timing follows the text.",
+  "scenes": [
+    {
+      "id": "intro",
+      "text": "Ever forgotten to water your plants for weeks? Just me? Plant Watering Helper helps you remember, and be smart about it."
+    },
+    {
+      "id": "signin",
+      "text": "I sign in with my Google account, through Supabase. My plants follow me to any device, and nobody else can ever see them."
+    },
+    {
+      "id": "water",
+      "text": "House shows what needs me today. One tap logs a watering. And the rule is: check the soil, not the calendar. If it's still damp, I just postpone."
+    },
+    {
+      "id": "addroom",
+      "text": "Adding a room takes two taps. I pick the kind of space, and it gets its own icon."
+    },
+    {
+      "id": "addplant",
+      "text": "Adding a plant is quick too. I type a name, and it picks the right illustration and plant type for me. Then I choose its room, and save."
+    },
+    {
+      "id": "rooms",
+      "text": "My plants live in rooms, on little oak shelves, so it feels like looking at my actual house."
+    },
+    {
+      "id": "shelves",
+      "text": "Touch and hold, and they wiggle, just like the home screen, so I can arrange them the way they really sit."
+    },
+    {
+      "id": "plant",
+      "text": "Each plant shows its next soil check, a one-tap water button, and its full care history."
+    },
+    {
+      "id": "guide",
+      "text": "If you're like me, you'd rather learn about your plants as you go, than do all the research before buying them. So every plant links to a botanical field guide, with labeled parts."
+    },
+    {
+      "id": "glance",
+      "text": "And the answer at a glance. My Monstera wants bright, indirect light. Let the top of the soil dry first."
+    },
+    {
+      "id": "calendar",
+      "text": "The calendar shows what I've watered in blue, and what's coming up, skipping the days I'm away."
+    },
+    {
+      "id": "learn",
+      "text": "Learn gives me a short lesson every day. Read to the end, and it's checked off."
+    },
+    {
+      "id": "pests",
+      "text": "And when something looks off, pests and care problems show me what to check, without pretending to diagnose my plant."
+    },
+    {
+      "id": "settings",
+      "text": "Reminders come once a day, at a time that fits my week."
+    },
+    {
+      "id": "delete",
+      "text": "And if a plant doesn't make it, deleting it removes it everywhere, care history and photo included."
+    },
+    {
+      "id": "outro",
+      "text": "Everything is saved to my account in the cloud with Supabase. Plant Watering Helper. Check the soil, not the calendar."
+    }
+  ]
+}

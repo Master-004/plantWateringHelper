@@ -78,6 +78,10 @@ struct RootView: View {
                     .overlay { WateringOverlay() }
             }
         }
+        #if DEBUG
+        // Recording aid: visible touch circles (docs/demo/record_walkthrough.sh).
+        .background { if DemoLaunch.has("-showTouches") { TouchIndicatorInstaller().allowsHitTesting(false) } }
+        #endif
         .alert("Not saved", isPresented: Binding(get: { store.saveError != nil },
                                                 set: { if !$0 { store.saveError = nil } })) {
             Button("Refresh saved data") { Task { await store.refreshSavedData() } }
