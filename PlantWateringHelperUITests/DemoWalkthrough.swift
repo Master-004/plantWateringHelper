@@ -64,6 +64,19 @@ final class DemoWalkthrough: XCTestCase {
             let water = app.buttons["Water Pothos"]
             if water.waitForExistence(timeout: 3) { water.tap() }
         }
+        scene("postpone") {
+            pause(0.6)
+            let snake = app.staticTexts["Snake plant"].firstMatch
+            if snake.waitForExistence(timeout: 3) { snake.swipeLeft() }
+            pause(0.8)
+            let swipePostpone = app.buttons["Postpone"].firstMatch
+            if swipePostpone.waitForExistence(timeout: 2) { swipePostpone.tap() }
+            pause(1.2)
+            let increment = app.steppers.firstMatch.buttons["Increment"]
+            if increment.waitForExistence(timeout: 2) { increment.tap() }
+            pause(1.0)
+            app.navigationBars.buttons["Postpone"].tap()
+        }
         scene("addroom") {
             element("house-add-menu").tap()
             pause(0.8)
@@ -144,7 +157,23 @@ final class DemoWalkthrough: XCTestCase {
             app.swipeUp()
         }
         back()
-        scene("settings") { app.tabBars.buttons["Settings"].tap() }
+        scene("settings") {
+            app.tabBars.buttons["Settings"].tap()
+            pause(1.0)
+            element("reminder-time").tap()
+            pause(1.0)
+            let wheels = app.pickerWheels
+            if wheels.firstMatch.waitForExistence(timeout: 2) {
+                wheels.element(boundBy: 0).adjust(toPickerWheelValue: "8")
+                if wheels.count > 1 { wheels.element(boundBy: 1).adjust(toPickerWheelValue: "00") }
+                if wheels.count > 2 { wheels.element(boundBy: 2).adjust(toPickerWheelValue: "AM") }
+            }
+            pause(0.8)
+            app.navigationBars.buttons["Save"].tap()
+            pause(1.0)
+            let saturday = element("reminder-day-Saturday")
+            if saturday.exists { saturday.tap() }
+        }
         scene("delete") {
             app.tabBars.buttons["House"].tap()
             pause(0.8)

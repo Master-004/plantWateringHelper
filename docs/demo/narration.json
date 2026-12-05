@@ -11,7 +11,11 @@
     },
     {
       "id": "water",
-      "text": "House shows what needs me today. One tap logs a watering. And the rule is: check the soil, not the calendar. If it's still damp, I just postpone."
+      "text": "House shows what needs me today. One tap logs a watering."
+    },
+    {
+      "id": "postpone",
+      "text": "But the rule is: check the soil, not the calendar. If the soil is still damp, I swipe, and postpone it a few days, so I don't drown it."
     },
     {
       "id": "addroom",
@@ -23,7 +27,7 @@
     },
     {
       "id": "rooms",
-      "text": "My plants live in rooms, on little oak shelves, so it feels like looking at my actual house."
+      "text": "My plants live in rooms, on oak shelves, so everything feels cozy and organized."
     },
     {
       "id": "shelves",
@@ -39,7 +43,7 @@
     },
     {
       "id": "glance",
-      "text": "And the answer at a glance. My Monstera wants bright, indirect light. Let the top of the soil dry first."
+      "text": "And here's the answer at a glance. My Monstera likes bright, indirect light, and the top of the soil should dry out before I water again."
     },
     {
       "id": "calendar",
@@ -47,7 +51,7 @@
     },
     {
       "id": "learn",
-      "text": "Learn gives me a short lesson every day. Read to the end, and it's checked off."
+      "text": "Learn gives me a short lesson every day, and keeps track of the ones I've finished."
     },
     {
       "id": "pests",
@@ -55,7 +59,7 @@
     },
     {
       "id": "settings",
-      "text": "Reminders come once a day, at a time that fits my week."
+      "text": "Reminders come once a day, at a time that fits my week. I'll set mine for eight in the morning, and skip Saturdays."
     },
     {
       "id": "delete",
@@ -63,7 +67,7 @@
     },
     {
       "id": "outro",
-      "text": "Everything is saved to my account in the cloud with Supabase. Plant Watering Helper. Check the soil, not the calendar."
+      "text": "So that's Plant Watering Helper. It remembers for me, teaches me as I go, and keeps everything safe in my account with Supabase. Just remember: check the soil, not the calendar."
     }
   ]
 }

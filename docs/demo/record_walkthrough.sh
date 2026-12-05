@@ -6,12 +6,12 @@
 #   4. Mixes the voice-over in at those moments.
 # Output: docs/demo/PlantWateringHelper-demo.mp4 (narrated) and -silent.mp4.
 # Usage (from the repo root):  docs/demo/record_walkthrough.sh [simulator-id]
-# Voice:  VOICE="Ava (Premium)" docs/demo/record_walkthrough.sh   (default: Samantha; RATE in words/min)
+# Voice:  VOICE="Samantha" docs/demo/record_walkthrough.sh   (default: Lee (Premium); RATE in words/min)
 set -e
 zmodload zsh/datetime
 DEV=${1:-7DFD74DF-474E-467C-ABBF-7AE8BEAC1774}   # iPhone Air
-VOICE=${VOICE:-Samantha}
-RATE=${RATE:-185}
+VOICE=${VOICE:-"Lee (Premium)"}
+RATE=${RATE:-175}
 WORK=build/demo
 OUT=docs/demo/PlantWateringHelper-demo.mp4
 SILENT=docs/demo/PlantWateringHelper-demo-silent.mp4
