@@ -85,6 +85,12 @@ _Avoid_: Alarm, notification time
 A weekday on which the user can't water. A Due Date that would fall on it moves to the nearest earlier day that is not an Off Day (or, if that would be on or before Last Watered, or the date came from a Postponement, to the next one). No Reminders fire on an Off Day.
 _Avoid_: Quiet day, skip day
 
+### Help
+
+**Just-in-time Tip**:
+A one-time hint shown next to the control it explains, the first time that control matters. It goes away for good once dismissed or once the user does what it teaches.
+_Avoid_: Tutorial, onboarding, coach mark, Care Tip (that's reading material in Learn)
+
 ### Learning
 
 **Care Tip**:

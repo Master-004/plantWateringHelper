@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 import UIKit
 
 /// Grid of all 24 species. Uses the small app icons (not full plates) so scrolling stays light.
@@ -86,6 +87,7 @@ struct SpeciesGuideView: View {
     var body: some View {
         if let species = guide.species(id: speciesID) {
             content(species)
+                .onAppear { GuideTip().invalidate(reason: .actionPerformed) }   // tip 3 learned
         } else {
             ContentUnavailableView("Not in the field guide", systemImage: "book.closed")
         }

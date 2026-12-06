@@ -27,6 +27,10 @@ struct PlantWateringHelperApp: App {
         }
     }
 
+    init() {
+        AppTips.configure()   // just-in-time tips (before any view asks for one)
+    }
+
     @MainActor
     private static func makeStore() -> PlantStore {
         if DemoLaunch.has("-resetShelfPreferences") {

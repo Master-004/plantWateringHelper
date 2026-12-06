@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 /// The room's collection: a stable shelf arrangement, with a compact care list available.
 struct RoomView: View {
@@ -14,6 +15,7 @@ struct RoomView: View {
     @State private var dragLocation: CGPoint = .zero
     @State private var lastTargetID: UUID?
     @State private var frames: [UUID: CGRect] = [:]
+    @AppStorage(Learned.rearrange.key) private var learnedRearrange = false
     @State private var showingAddPlant = false
     let filter: RoomFilter
 
@@ -74,6 +76,7 @@ struct RoomView: View {
                     Button(editing ? "Done" : "Edit") { setEditing(!editing) }
                         .fontWeight(editing ? .semibold : .regular)
                         .accessibilityIdentifier("edit-shelves")
+                        .popoverTip(RearrangeTip(), arrowEdge: .top)
                 }
                 if !editing {
                     Button("Add plant", systemImage: "plus") { showingAddPlant = true }
@@ -105,6 +108,10 @@ struct RoomView: View {
 
     private func setEditing(_ on: Bool) {
         if on && !editing { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
+        if on {
+            RearrangeTip().invalidate(reason: .actionPerformed)
+            learnedRearrange = true
+        }
         withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
             editing = on
             draggingID = nil
@@ -168,7 +175,7 @@ struct RoomView: View {
                     .font(.subheadline)
                     .accessibilityElement(children: .combine)
 
-                    if plants.count > 1 {
+                    if plants.count > 1 && (editing || !learnedRearrange) {
                         Label(editing ? "Drag plants to rearrange them. Tap Done when you're finished."
                                       : "Touch and hold a plant to rearrange your shelves.",
                               systemImage: editing ? "hand.draw" : "hand.tap")

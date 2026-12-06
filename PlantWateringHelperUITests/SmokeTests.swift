@@ -9,7 +9,7 @@ final class SmokeTests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-skipSignIn", "-resetShelfPreferences", "-resetLearningPreferences"]
+        app.launchArguments = ["-skipSignIn", "-resetShelfPreferences", "-resetLearningPreferences", "-hideTips"]
         app.launch()
     }
 
@@ -213,7 +213,7 @@ final class SmokeTests: XCTestCase {
     /// (a launch shortcut used to re-push the plant every time House reappeared).
     func testHouseTabPopsToRootAndStays() {
         app.terminate()
-        app.launchArguments = ["-skipSignIn", "-openRoom", "Living Room", "-openPlant", "Fern"]
+        app.launchArguments = ["-skipSignIn", "-hideTips", "-openRoom", "Living Room", "-openPlant", "Fern"]
         app.launch()
         XCTAssertTrue(app.navigationBars["Fern"].waitForExistence(timeout: 5))
         tab("House")

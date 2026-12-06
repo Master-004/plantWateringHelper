@@ -12,7 +12,7 @@ final class DemoWalkthrough: XCTestCase {
                           "Only runs when recording the demo video")
         continueAfterFailure = true   // a missed step shouldn't end the recording
         app = XCUIApplication()
-        app.launchArguments = ["-demoSignedOut", "-resetShelfPreferences", "-resetLearningPreferences", "-showTouches"]
+        app.launchArguments = ["-demoSignedOut", "-resetShelfPreferences", "-resetLearningPreferences", "-showTouches", "-hideTips"]
         // The script has already opened the app on the sign-in screen; activate() picks it up rather than
         // relaunching, so the video never shows the app quitting.
         app.activate()

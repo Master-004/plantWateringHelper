@@ -156,7 +156,7 @@ final class PlantStore {
             postponements = snapshot.postponements
             reminderDays = snapshot.reminderDays.count == 7 ? snapshot.reminderDays : Self.defaultReminderDays
             phase = .ready
-            if !plants.isEmpty { await ReminderScheduler.shared.requestPermissionIfNeeded() }
+            await ReminderScheduler.shared.refreshAuthorization()   // House offers reminders with a reason
             scheduleReminders()
             loadPhotos()
             return true
@@ -353,13 +353,8 @@ final class PlantStore {
 
     func addPlant(_ plant: Plant, lastWatered: Date?, photo: UIImage? = nil) {
         plants.append(plant)
-        // SPEC §6.3: ask for notification permission after the first plant, not at launch.
-        if plants.count == 1, isConnected {
-            Task {
-                await ReminderScheduler.shared.requestPermissionIfNeeded()
-                scheduleReminders()
-            }
-        }
+        // Notification permission is asked from House's reminders card after the first plant
+        // (SPEC §6.3), with an explanation, never unprompted.
         save { try await $0.insert(plant) }
         if let lastWatered {
             let first = Watering(id: UUID(), plantID: plant.id, wateredAt: min(lastWatered, .now), note: "Added with plant")

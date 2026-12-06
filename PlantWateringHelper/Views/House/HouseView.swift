@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 /// Home tab: Needs Water strip first (the main job), then Room tiles, plus a floating + button.
 struct HouseView: View {
@@ -13,11 +14,15 @@ struct HouseView: View {
     /// Demo shortcuts (-openPlant etc.) run on first appearance only; `.task` runs every time
     /// House reappears (e.g. tapping the House tab to pop back), which re-pushed the plant.
     @State private var didApplyDemoLaunch = false
+    @AppStorage(Learned.postpone.key) private var learnedPostpone = false
+    @AppStorage(AppTips.remindersCardDismissedKey) private var remindersCardDismissed = false
+    private let reminders = ReminderScheduler.shared
 
 
     var body: some View {
         NavigationStack(path: $path) {
             List {
+                remindersCard
                 needsWaterSection
                 if store.plants.isEmpty {
                     emptyState
@@ -51,7 +56,12 @@ struct HouseView: View {
             .sheet(isPresented: $showingAddRoom) { RoomEditorView() }
             .sheet(isPresented: $showingAddPlant) { PlantFormView(mode: .add) }
             .sheet(item: $postponing) { PostponeSheet(plant: $0) }
-            .task { applyDemoLaunch() }
+            .task {
+                applyDemoLaunch()
+                await reminders.refreshAuthorization()
+                CheckSoilTip.remindersCardShowing = showsRemindersCard
+            }
+            .onChange(of: showsRemindersCard) { _, showing in CheckSoilTip.remindersCardShowing = showing }
         }
     }
 
@@ -111,8 +121,10 @@ struct HouseView: View {
             }
         } header: {
             Text("Check soil · \(store.needsWater.count)").foregroundStyle(Palette.oak)
+                .popoverTip(CheckSoilTip(), arrowEdge: .top)   // tip 1; the header is always there
         } footer: {
-            if !store.needsWater.isEmpty {
+            // Retires once they've postponed a plant (the tip teaches it the first time).
+            if !store.needsWater.isEmpty && !learnedPostpone {
                 Label("Soil still damp? Swipe left on a plant to postpone it.", systemImage: "hand.draw")
                     .font(.footnote)
             }
@@ -194,6 +206,44 @@ struct HouseView: View {
     private func roomSymbol(_ filter: RoomFilter) -> String {
         if case .room(let id) = filter { return store.rooms.first { $0.id == id }?.symbol ?? "door.left.hand.open" }
         return "tray"
+    }
+
+    /// Tip 6: after the first plant, explain reminders before iOS asks. Shown until they choose.
+    private var showsRemindersCard: Bool {
+        !store.plants.isEmpty && reminders.authorization == .notDetermined
+            && !remindersCardDismissed && !AppTips.hidden
+    }
+
+    @ViewBuilder
+    private var remindersCard: some View {
+        if showsRemindersCard {
+            Section {
+                VStack(alignment: .leading, spacing: 10) {
+                    Label("Get a nudge to check the soil", systemImage: "bell.badge")
+                        .font(.headline)
+                        .foregroundStyle(Palette.oak)
+                    Text("Plant Helper can remind you once a day, only on days a plant is due, at a time you choose.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    HStack(spacing: 12) {
+                        Button("Turn on reminders") {
+                            Task {
+                                await reminders.requestPermissionIfNeeded()
+                                store.scheduleReminders()
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("reminders-card-allow")
+                        Button("Not now") { withAnimation { remindersCardDismissed = true } }
+                            .buttonStyle(.borderless)
+                            .accessibilityIdentifier("reminders-card-dismiss")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                }
+                .padding(.vertical, 4)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("reminders-card")
+            }
+        }
     }
 
     private var emptyState: some View {
