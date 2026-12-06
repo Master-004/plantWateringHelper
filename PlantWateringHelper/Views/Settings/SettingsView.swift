@@ -29,7 +29,7 @@ struct SettingsView: View {
                     Section {
                         Label("Notifications are off for Plant Helper, so reminders can't appear.",
                               systemImage: "bell.slash")
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Palette.late)
                         Button("Turn on in iOS Settings") {
                             if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
                                 UIApplication.shared.open(url)

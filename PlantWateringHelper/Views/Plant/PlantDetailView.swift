@@ -57,6 +57,7 @@ struct PlantDetailView: View {
                         .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(Palette.onForest)
                     .controlSize(.large)
                     .contextMenu {
                         Button("Watered earlier…", systemImage: "calendar") { wateringSheet = .add }
@@ -122,7 +123,7 @@ struct PlantDetailView: View {
                             Image(systemName: "ellipsis")
                                 .font(.body.weight(.semibold))
                                 .foregroundStyle(.secondary)
-                                .frame(width: 36, height: 36)
+                                .frame(width: 44, height: 44)
                                 .contentShape(Rectangle())
                         }
                         .accessibilityLabel("Options")
@@ -174,6 +175,7 @@ struct PlantDetailView: View {
                 } actions: {
                     Button("Set plant type") { showingEdit = true }
                         .buttonStyle(.borderedProminent)
+                        .foregroundStyle(Palette.onForest)
                 }
                 .accessibilityIdentifier("guide-needs-plant-type")
             }
@@ -265,7 +267,7 @@ struct CareEventRow: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
             case .postponement(let p):
-                Image(systemName: "clock.arrow.circlepath").foregroundStyle(.orange).frame(width: 22)
+                Image(systemName: "clock.arrow.circlepath").foregroundStyle(Palette.late).frame(width: 22)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Postponed \(p.days) day\(p.days == 1 ? "" : "s")").font(.subheadline.weight(.semibold))
                     Text([p.createdAt.shortDay, p.note].compactMap { $0 }.joined(separator: " · "))

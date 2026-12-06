@@ -29,6 +29,9 @@ final class PlantStore {
     }
     /// Shown as an alert when a background save fails.
     var saveError: String?
+    /// The last Water or Postpone, offered for a few seconds as "Undo" (UndoBar), so a mistaken
+    /// tap is one tap to fix instead of a trip to Care history.
+    var undoOffer: UndoOffer?
     /// Shown on the sign-in screen when sign-in fails.
     var signInError: String?
     var signedInEmail: String?
@@ -181,6 +184,7 @@ final class PlantStore {
         committedPhotoPaths = [:]
         Task { await ReminderScheduler.shared.apply([]) }   // signed out: no reminders
         rooms = []; plants = []; waterings = []; postponements = []; photos = [:]; plantRequests = []
+        undoOffer = nil
         reminderDays = Self.defaultReminderDays
         signedInEmail = nil
         accountID = nil
@@ -488,6 +492,7 @@ final class PlantStore {
         let watering = Watering(id: UUID(), plantID: plant.id, wateredAt: min(date, .now), note: note)
         waterings.append(watering)
         save { try await $0.insert(watering) }
+        undoOffer = UndoOffer(message: "Watered \(plant.name)", symbol: "drop.fill", change: .watering(watering.id))
     }
 
     func updateWatering(_ watering: Watering) {
@@ -497,6 +502,7 @@ final class PlantStore {
     }
 
     func deleteWatering(id: UUID) {
+        if case .watering(id) = undoOffer?.change { undoOffer = nil }
         waterings.removeAll { $0.id == id }
         save { try await $0.deleteWatering(id: id) }
     }
@@ -506,9 +512,21 @@ final class PlantStore {
                                         days: min(max(days, 1), 14), note: note)
         postponements.append(postponement)
         save { try await $0.insert(postponement) }
+        let length = postponement.days == 1 ? "1 day" : "\(postponement.days) days"
+        undoOffer = UndoOffer(message: "Postponed \(plant.name) \(length)", symbol: "calendar.badge.clock",
+                              change: .postponement(postponement.id))
+    }
+
+    func undo(_ offer: UndoOffer) {
+        switch offer.change {
+        case .watering(let id): deleteWatering(id: id)
+        case .postponement(let id): deletePostponement(id: id)
+        }
+        if undoOffer?.id == offer.id { undoOffer = nil }
     }
 
     func deletePostponement(id: UUID) {
+        if case .postponement(id) = undoOffer?.change { undoOffer = nil }
         postponements.removeAll { $0.id == id }
         save { try await $0.deletePostponement(id: id) }
     }

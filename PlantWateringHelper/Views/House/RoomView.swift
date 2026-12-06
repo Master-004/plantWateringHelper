@@ -42,6 +42,7 @@ struct RoomView: View {
                 } actions: {
                     Button("Add a plant") { showingAddPlant = true }
                         .buttonStyle(.borderedProminent)
+                        .foregroundStyle(Palette.onForest)
                 }
             } else {
                 VStack(spacing: 0) {
@@ -103,6 +104,7 @@ struct RoomView: View {
 
     private func movePlant(_ source: UUID, over target: UUID) {
         let ids = ShelfLayout.reordered(arrangedPlants.map(\.id), moving: source, over: target)
+        if ids != arrangedPlants.map(\.id) { UISelectionFeedbackGenerator().selectionChanged() }   // a tick per new spot
         withAnimation(reduceMotion ? nil : .snappy(duration: 0.18)) { saveArrangement(ids) }
     }
 

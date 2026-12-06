@@ -82,7 +82,7 @@ struct WateringOverlay: View {
                 .shadow(color: .black.opacity(0.15), radius: 20, y: 8)
                 .transition(.scale(scale: 0.9).combined(with: .opacity))
             }
-            .sensoryFeedback(.success, trigger: animator.finished) { _, done in done }
+            // The success haptic comes from UndoBar, when the Watering is logged.
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Watering \(plant.name)")
         }

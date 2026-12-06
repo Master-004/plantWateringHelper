@@ -50,10 +50,15 @@ enum Learned: String, CaseIterable {
 // MARK: - The tips
 
 /// 1. On House's Check soil heading: check before watering, postpone if damp.
-/// Waits until the reminders card is gone, so only one helper shows at a time.
+/// Only when a plant is due (there's something to swipe), and only once the reminders card is
+/// gone, so one helper shows at a time.
 struct CheckSoilTip: TipKit.Tip {
     @Parameter static var remindersCardShowing: Bool = false
-    var rules: [Rule] { [#Rule(Self.$remindersCardShowing) { $0 == false }] }
+    @Parameter static var hasDuePlants: Bool = false
+    var rules: [Rule] {
+        [#Rule(Self.$remindersCardShowing) { $0 == false },
+         #Rule(Self.$hasDuePlants) { $0 == true }]
+    }
 
     var title: Text { Text("Check the soil first") }
     var message: Text? { Text("Still damp? Swipe left on the plant to postpone it instead of watering.") }

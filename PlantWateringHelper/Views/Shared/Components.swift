@@ -13,6 +13,19 @@ enum Palette {
             : UIColor(red: 0.55, green: 0.34, blue: 0.17, alpha: 1)
     })
     static let oakWash = oak.opacity(0.10)
+    /// Text and icons on a filled forest button: white on the dark green (light mode), deep green
+    /// on the pale green (dark mode), so both pass 4.5:1.
+    static let onForest = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.07, green: 0.14, blue: 0.09, alpha: 1)
+            : .white
+    })
+    /// "2 days late": a deep amber that passes 4.5:1 on white cards (system orange is 2.2:1).
+    static let late = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? .systemOrange
+            : UIColor(red: 0.66, green: 0.33, blue: 0.0, alpha: 1)
+    })
     /// Page background: warm cream (light) / warm near-black (dark). Cards stay on the system
     /// card color so rows and custom cards match.
     static let cream = Color(UIColor { traits in
@@ -114,7 +127,7 @@ enum DueStatus {
 
     var color: Color {
         switch self {
-        case .late: .orange
+        case .late: Palette.late
         case .today: .accentColor
         case .inDays: .secondary
         }

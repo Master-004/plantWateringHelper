@@ -67,9 +67,9 @@ _Avoid_: Forecast, scheduled watering
 **Overdue**:
 A Plant whose Due Date is before today.
 
-**Needs Water**:
-The set of Plants that are due today or Overdue, across all Rooms.
-_Avoid_: To-do, due list
+**Check Soil**:
+The set of Plants that are due today or Overdue, across all Rooms: the ones to check before watering. A Plant's Due Date is likewise its next soil check.
+_Avoid_: Needs Water (checking decides whether it does), to-do, due list
 
 ### Reminders
 

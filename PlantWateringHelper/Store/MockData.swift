@@ -66,6 +66,12 @@ extension PlantStore {
             ReminderDay(weekday: 7, hour: 10, minute: 0, enabled: true),
         ]
 
+        // -emptyAccount: a brand-new account (no rooms, plants or history), to check the first run.
+        if DemoLaunch.has("-emptyAccount") {
+            return PlantStore(isSignedIn: signedIn, isMisconfigured: misconfigured, rooms: [], plants: [],
+                              waterings: [], postponements: [], reminderDays: reminderDays, calendar: cal)
+        }
+
         return PlantStore(
             isSignedIn: signedIn,
             isMisconfigured: misconfigured,

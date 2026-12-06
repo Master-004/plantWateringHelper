@@ -23,9 +23,12 @@ struct HouseView: View {
         NavigationStack(path: $path) {
             List {
                 remindersCard
-                needsWaterSection
+                // A new account sees only "No plants yet": "Check soil · 0 / All caught up" would
+                // describe plants that don't exist.
                 if store.plants.isEmpty {
                     emptyState
+                } else {
+                    needsWaterSection
                 }
                 roomsSection
             }
@@ -43,7 +46,7 @@ struct HouseView: View {
                 } label: {
                     Image(systemName: "plus")
                         .font(.title2.weight(.semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Palette.onForest)
                         .frame(width: 56, height: 56)
                         .background(Color.accentColor, in: Circle())
                         .shadow(color: .black.opacity(0.2), radius: 6, y: 3)
@@ -60,7 +63,9 @@ struct HouseView: View {
                 applyDemoLaunch()
                 await reminders.refreshAuthorization()
                 CheckSoilTip.remindersCardShowing = showsRemindersCard
+                CheckSoilTip.hasDuePlants = !store.needsWater.isEmpty
             }
+            .onChange(of: store.needsWater.isEmpty) { _, empty in CheckSoilTip.hasDuePlants = !empty }
             .onChange(of: showsRemindersCard) { _, showing in CheckSoilTip.remindersCardShowing = showing }
         }
     }
@@ -232,9 +237,11 @@ struct HouseView: View {
                             }
                         }
                         .buttonStyle(.borderedProminent)
+                        .foregroundStyle(Palette.onForest)
                         .accessibilityIdentifier("reminders-card-allow")
                         Button("Not now") { withAnimation { remindersCardDismissed = true } }
                             .buttonStyle(.borderless)
+                            .frame(minHeight: 44)
                             .accessibilityIdentifier("reminders-card-dismiss")
                     }
                     .font(.subheadline.weight(.semibold))
@@ -255,6 +262,7 @@ struct HouseView: View {
             } actions: {
                 Button("Add your first plant") { showingAddPlant = true }
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(Palette.onForest)
             }
         }
     }
@@ -264,25 +272,27 @@ struct NeedsWaterRow: View {
     @Environment(PlantStore.self) private var store
     @Environment(WateringAnimator.self) private var animator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let plant: Plant
     let onOpen: () -> Void
 
     var body: some View {
         let status = DueStatus(daysUntilDue: store.daysUntilDue(plant))
-        HStack(spacing: 12) {
+        // At accessibility text sizes the Water button goes under the name, so names don't
+        // break mid-word and the status line stays readable.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(spacing: 12))
+        layout {
             Button(action: onOpen) {
                 HStack(spacing: 12) {
                     PlantThumb(plant: plant)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(plant.name).font(.body.weight(.semibold))
-                        HStack(spacing: 4) {
-                            Text(status.text).foregroundStyle(status.color).fontWeight(.semibold)
-                            if let room = store.room(for: plant) {
-                                Text("· \(room.name)").foregroundStyle(.secondary)
-                            }
-                        }
-                        .font(.caption)
-                        .lineLimit(1)
+                        (Text(status.text).foregroundStyle(status.color).fontWeight(.semibold)
+                         + Text(store.room(for: plant).map { " · \($0.name)" } ?? "").foregroundStyle(.secondary))
+                            .font(.caption)
+                            .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
                     }
                     Spacer(minLength: 0)
                 }
@@ -300,7 +310,7 @@ struct NeedsWaterRow: View {
                     Text("Water")
                 }
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Palette.onForest)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
                 .background(Color.accentColor, in: Capsule())
