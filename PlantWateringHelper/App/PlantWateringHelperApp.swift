@@ -82,7 +82,8 @@ struct RootView: View {
             case .ready:
                 MainTabView()
                     .overlay { WateringOverlay() }
-                    .overlay { UndoBar() }
+                    .overlay { TipSpotlightOverlay() }
+                    .overlay { UndoBar() }   // above the tip dim: confirming an action matters more
             }
         }
         #if DEBUG

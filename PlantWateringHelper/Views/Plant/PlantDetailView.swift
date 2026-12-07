@@ -94,7 +94,7 @@ struct PlantDetailView: View {
                 // an isPresented destination with value pushes made lesson taps pop back to House.
                 if let species {
                     NavigationLink(value: GuideRoute(speciesID: species.id)) { guideRowLabel(species) }
-                        .popoverTip(GuideTip(), arrowEdge: .bottom)
+                        .spotlightTip(GuideTip())
                         .accessibilityLabel("\(species.displayName) field guide")
                         .accessibilityIdentifier("plant-field-guide-link")
                 } else {
@@ -132,7 +132,7 @@ struct PlantDetailView: View {
                 }
             } header: {
                 Text("Care history").foregroundStyle(Palette.oak)
-                    .popoverTip(HistoryTip(), arrowEdge: .top)   // tip 5
+                    .spotlightTip(HistoryTip())   // tip 5
             } footer: {
                 // Retires once they've edited or deleted an entry.
                 if !store.careHistory(for: plant).isEmpty && !learnedHistoryEdit {

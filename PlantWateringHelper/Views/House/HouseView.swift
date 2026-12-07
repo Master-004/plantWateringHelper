@@ -112,6 +112,8 @@ struct HouseView: View {
             } else {
                 ForEach(store.needsWater) { plant in
                     NeedsWaterRow(plant: plant) { path.append(PlantRoute(id: plant.id)) }
+                        // Tip 1 lights the first due plant, so it can be swiped right there.
+                        .spotlightTip(CheckSoilTip(), if: plant.id == store.needsWater.first?.id, fullWidth: true)
                         .swipeActions(edge: .trailing) {
                             Button { postponing = plant } label: {
                                 Label("Postpone", systemImage: "clock.arrow.circlepath")
@@ -126,7 +128,6 @@ struct HouseView: View {
             }
         } header: {
             Text("Check soil · \(store.needsWater.count)").foregroundStyle(Palette.oak)
-                .popoverTip(CheckSoilTip(), arrowEdge: .top)   // tip 1; the header is always there
         } footer: {
             // Retires once they've postponed a plant (the tip teaches it the first time).
             if !store.needsWater.isEmpty && !learnedPostpone {

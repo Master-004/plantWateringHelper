@@ -77,7 +77,7 @@ struct RoomView: View {
                     Button(editing ? "Done" : "Edit") { setEditing(!editing) }
                         .fontWeight(editing ? .semibold : .regular)
                         .accessibilityIdentifier("edit-shelves")
-                        .popoverTip(RearrangeTip(), arrowEdge: .top)
+                        .spotlightTip(RearrangeTip())
                 }
                 if !editing {
                     Button("Add plant", systemImage: "plus") { showingAddPlant = true }
