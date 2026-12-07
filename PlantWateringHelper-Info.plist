@@ -2,16 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Filled from Config.xcconfig / Secrets.xcconfig at build time. -->
-	<key>SUPABASE_URL</key>
-	<string>$(SUPABASE_URL)</string>
-	<key>SUPABASE_ANON_KEY</key>
-	<string>$(SUPABASE_ANON_KEY)</string>
-	<!-- iOS OAuth client for Google's native sign-in sheet (empty = use the web flow). -->
-	<key>GOOGLE_IOS_CLIENT_ID</key>
-	<string>$(GOOGLE_IOS_CLIENT_ID)</string>
-	<!-- URL schemes: plantwateringhelper:// (web-flow fallback) and Google's
-	     com.googleusercontent.apps.… scheme (native sheet). -->
+	<key>AppIdentifierPrefix</key>
+	<string>$(AppIdentifierPrefix)</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -24,16 +16,24 @@
 			</array>
 		</dict>
 	</array>
-    <key>UTExportedTypeDeclarations</key>
-    <array>
-        <dict>
-            <key>UTTypeIdentifier</key>
-            <string>com.tobyalder.PlantWateringHelper.shelf-plant</string>
-            <key>UTTypeDescription</key>
-            <string>Plant shelf arrangement</string>
-            <key>UTTypeConformsTo</key>
-            <array><string>public.data</string></array>
-        </dict>
-    </array>
+	<key>GOOGLE_IOS_CLIENT_ID</key>
+	<string>$(GOOGLE_IOS_CLIENT_ID)</string>
+	<key>SUPABASE_ANON_KEY</key>
+	<string>$(SUPABASE_ANON_KEY)</string>
+	<key>SUPABASE_URL</key>
+	<string>$(SUPABASE_URL)</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Plant shelf arrangement</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.tobyalder.PlantWateringHelper.shelf-plant</string>
+		</dict>
+	</array>
 </dict>
 </plist>

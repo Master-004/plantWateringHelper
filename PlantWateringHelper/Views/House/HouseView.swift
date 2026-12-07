@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 /// Home tab: Needs Water strip first (the main job), then Room tiles, plus a floating + button.
 struct HouseView: View {
@@ -13,14 +14,21 @@ struct HouseView: View {
     /// Demo shortcuts (-openPlant etc.) run on first appearance only; `.task` runs every time
     /// House reappears (e.g. tapping the House tab to pop back), which re-pushed the plant.
     @State private var didApplyDemoLaunch = false
+    @AppStorage(Learned.postpone.key) private var learnedPostpone = false
+    @AppStorage(AppTips.remindersCardDismissedKey) private var remindersCardDismissed = false
+    private let reminders = ReminderScheduler.shared
 
 
     var body: some View {
         NavigationStack(path: $path) {
             List {
-                needsWaterSection
+                remindersCard
+                // A new account sees only "No plants yet": "Check soil · 0 / All caught up" would
+                // describe plants that don't exist.
                 if store.plants.isEmpty {
                     emptyState
+                } else {
+                    needsWaterSection
                 }
                 roomsSection
             }
@@ -38,7 +46,7 @@ struct HouseView: View {
                 } label: {
                     Image(systemName: "plus")
                         .font(.title2.weight(.semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Palette.onForest)
                         .frame(width: 56, height: 56)
                         .background(Color.accentColor, in: Circle())
                         .shadow(color: .black.opacity(0.2), radius: 6, y: 3)
@@ -51,7 +59,14 @@ struct HouseView: View {
             .sheet(isPresented: $showingAddRoom) { RoomEditorView() }
             .sheet(isPresented: $showingAddPlant) { PlantFormView(mode: .add) }
             .sheet(item: $postponing) { PostponeSheet(plant: $0) }
-            .task { applyDemoLaunch() }
+            .task {
+                applyDemoLaunch()
+                await reminders.refreshAuthorization()
+                CheckSoilTip.remindersCardShowing = showsRemindersCard
+                CheckSoilTip.hasDuePlants = !store.needsWater.isEmpty
+            }
+            .onChange(of: store.needsWater.isEmpty) { _, empty in CheckSoilTip.hasDuePlants = !empty }
+            .onChange(of: showsRemindersCard) { _, showing in CheckSoilTip.remindersCardShowing = showing }
         }
     }
 
@@ -97,6 +112,8 @@ struct HouseView: View {
             } else {
                 ForEach(store.needsWater) { plant in
                     NeedsWaterRow(plant: plant) { path.append(PlantRoute(id: plant.id)) }
+                        // Tip 1 lights the first due plant, so it can be swiped right there.
+                        .spotlightTip(CheckSoilTip(), if: plant.id == store.needsWater.first?.id, fullWidth: true)
                         .swipeActions(edge: .trailing) {
                             Button { postponing = plant } label: {
                                 Label("Postpone", systemImage: "clock.arrow.circlepath")
@@ -112,7 +129,8 @@ struct HouseView: View {
         } header: {
             Text("Check soil · \(store.needsWater.count)").foregroundStyle(Palette.oak)
         } footer: {
-            if !store.needsWater.isEmpty {
+            // Retires once they've postponed a plant (the tip teaches it the first time).
+            if !store.needsWater.isEmpty && !learnedPostpone {
                 Label("Soil still damp? Swipe left on a plant to postpone it.", systemImage: "hand.draw")
                     .font(.footnote)
             }
@@ -196,6 +214,46 @@ struct HouseView: View {
         return "tray"
     }
 
+    /// Tip 6: after the first plant, explain reminders before iOS asks. Shown until they choose.
+    private var showsRemindersCard: Bool {
+        !store.plants.isEmpty && reminders.authorization == .notDetermined
+            && !remindersCardDismissed && !AppTips.hidden
+    }
+
+    @ViewBuilder
+    private var remindersCard: some View {
+        if showsRemindersCard {
+            Section {
+                VStack(alignment: .leading, spacing: 10) {
+                    Label("Get a nudge to check the soil", systemImage: "bell.badge")
+                        .font(.headline)
+                        .foregroundStyle(Palette.oak)
+                    Text("Plant Helper can remind you once a day, only on days a plant is due, at a time you choose.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    HStack(spacing: 12) {
+                        Button("Turn on reminders") {
+                            Task {
+                                await reminders.requestPermissionIfNeeded()
+                                store.scheduleReminders()
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .foregroundStyle(Palette.onForest)
+                        .accessibilityIdentifier("reminders-card-allow")
+                        Button("Not now") { withAnimation { remindersCardDismissed = true } }
+                            .buttonStyle(.borderless)
+                            .frame(minHeight: 44)
+                            .accessibilityIdentifier("reminders-card-dismiss")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                }
+                .padding(.vertical, 4)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("reminders-card")
+            }
+        }
+    }
+
     private var emptyState: some View {
         Section {
             ContentUnavailableView {
@@ -205,6 +263,7 @@ struct HouseView: View {
             } actions: {
                 Button("Add your first plant") { showingAddPlant = true }
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(Palette.onForest)
             }
         }
     }
@@ -214,25 +273,27 @@ struct NeedsWaterRow: View {
     @Environment(PlantStore.self) private var store
     @Environment(WateringAnimator.self) private var animator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let plant: Plant
     let onOpen: () -> Void
 
     var body: some View {
         let status = DueStatus(daysUntilDue: store.daysUntilDue(plant))
-        HStack(spacing: 12) {
+        // At accessibility text sizes the Water button goes under the name, so names don't
+        // break mid-word and the status line stays readable.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(spacing: 12))
+        layout {
             Button(action: onOpen) {
                 HStack(spacing: 12) {
                     PlantThumb(plant: plant)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(plant.name).font(.body.weight(.semibold))
-                        HStack(spacing: 4) {
-                            Text(status.text).foregroundStyle(status.color).fontWeight(.semibold)
-                            if let room = store.room(for: plant) {
-                                Text("· \(room.name)").foregroundStyle(.secondary)
-                            }
-                        }
-                        .font(.caption)
-                        .lineLimit(1)
+                        (Text(status.text).foregroundStyle(status.color).fontWeight(.semibold)
+                         + Text(store.room(for: plant).map { " · \($0.name)" } ?? "").foregroundStyle(.secondary))
+                            .font(.caption)
+                            .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
                     }
                     Spacer(minLength: 0)
                 }
@@ -250,7 +311,7 @@ struct NeedsWaterRow: View {
                     Text("Water")
                 }
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Palette.onForest)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
                 .background(Color.accentColor, in: Capsule())

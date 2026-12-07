@@ -3,6 +3,7 @@ import Observation
 import Supabase
 import SwiftUI
 import UIKit
+import WidgetKit
 
 /// The app's data. Views read these arrays and call the action methods below.
 /// With a `backend`, every action updates the arrays right away (so the UI feels instant) and
@@ -29,6 +30,9 @@ final class PlantStore {
     }
     /// Shown as an alert when a background save fails.
     var saveError: String?
+    /// The last Water or Postpone, offered for a few seconds as "Undo" (UndoBar), so a mistaken
+    /// tap is one tap to fix instead of a trip to Care history.
+    var undoOffer: UndoOffer?
     /// Shown on the sign-in screen when sign-in fails.
     var signInError: String?
     var signedInEmail: String?
@@ -156,7 +160,7 @@ final class PlantStore {
             postponements = snapshot.postponements
             reminderDays = snapshot.reminderDays.count == 7 ? snapshot.reminderDays : Self.defaultReminderDays
             phase = .ready
-            if !plants.isEmpty { await ReminderScheduler.shared.requestPermissionIfNeeded() }
+            await ReminderScheduler.shared.refreshAuthorization()   // House offers reminders with a reason
             scheduleReminders()
             loadPhotos()
             return true
@@ -181,6 +185,8 @@ final class PlantStore {
         committedPhotoPaths = [:]
         Task { await ReminderScheduler.shared.apply([]) }   // signed out: no reminders
         rooms = []; plants = []; waterings = []; postponements = []; photos = [:]; plantRequests = []
+        undoOffer = nil
+        publishWidgetSnapshot()   // signed out: the widget stops showing plants
         reminderDays = Self.defaultReminderDays
         signedInEmail = nil
         accountID = nil
@@ -218,6 +224,7 @@ final class PlantStore {
     /// (e.g. a load, or deleting a plant and its history) reschedules once.
     /// Only for a signed-in Supabase account; demo data never schedules notifications.
     func scheduleReminders() {
+        publishWidgetSnapshot()
         guard isConnected, phase == .ready else { return }
         reminderTask?.cancel()
         reminderTask = Task { [weak self] in
@@ -230,6 +237,24 @@ final class PlantStore {
                 calendar: self.calendar)
             await ReminderScheduler.shared.apply(plan)
         }
+    }
+
+    // MARK: - Home screen widget
+
+    @ObservationIgnored private var lastWidgetSnapshot: WidgetSnapshot?
+
+    /// Hands the widget the plants and their due dates through the shared keychain group, and asks
+    /// WidgetKit to refresh only when something actually changed.
+    func publishWidgetSnapshot() {
+        let snapshot = WidgetSnapshot(
+            plants: isSignedIn ? plants.map {
+                WidgetSnapshot.Plant(id: $0.id, name: $0.name, icon: $0.icon?.assetName,
+                                     room: room(for: $0)?.name, dueDate: dueDate(for: $0))
+            } : [],
+            signedIn: isSignedIn)
+        guard snapshot != lastWidgetSnapshot, WidgetSnapshot.save(snapshot) else { return }
+        lastWidgetSnapshot = snapshot
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private static func message(for error: Error) -> String {
@@ -353,13 +378,8 @@ final class PlantStore {
 
     func addPlant(_ plant: Plant, lastWatered: Date?, photo: UIImage? = nil) {
         plants.append(plant)
-        // SPEC §6.3: ask for notification permission after the first plant, not at launch.
-        if plants.count == 1, isConnected {
-            Task {
-                await ReminderScheduler.shared.requestPermissionIfNeeded()
-                scheduleReminders()
-            }
-        }
+        // Notification permission is asked from House's reminders card after the first plant
+        // (SPEC §6.3), with an explanation, never unprompted.
         save { try await $0.insert(plant) }
         if let lastWatered {
             let first = Watering(id: UUID(), plantID: plant.id, wateredAt: min(lastWatered, .now), note: "Added with plant")
@@ -493,6 +513,7 @@ final class PlantStore {
         let watering = Watering(id: UUID(), plantID: plant.id, wateredAt: min(date, .now), note: note)
         waterings.append(watering)
         save { try await $0.insert(watering) }
+        undoOffer = UndoOffer(message: "Watered \(plant.name)", symbol: "drop.fill", change: .watering(watering.id))
     }
 
     func updateWatering(_ watering: Watering) {
@@ -502,6 +523,7 @@ final class PlantStore {
     }
 
     func deleteWatering(id: UUID) {
+        if case .watering(id) = undoOffer?.change { undoOffer = nil }
         waterings.removeAll { $0.id == id }
         save { try await $0.deleteWatering(id: id) }
     }
@@ -511,9 +533,21 @@ final class PlantStore {
                                         days: min(max(days, 1), 14), note: note)
         postponements.append(postponement)
         save { try await $0.insert(postponement) }
+        let length = postponement.days == 1 ? "1 day" : "\(postponement.days) days"
+        undoOffer = UndoOffer(message: "Postponed \(plant.name) \(length)", symbol: "calendar.badge.clock",
+                              change: .postponement(postponement.id))
+    }
+
+    func undo(_ offer: UndoOffer) {
+        switch offer.change {
+        case .watering(let id): deleteWatering(id: id)
+        case .postponement(let id): deletePostponement(id: id)
+        }
+        if undoOffer?.id == offer.id { undoOffer = nil }
     }
 
     func deletePostponement(id: UUID) {
+        if case .postponement(id) = undoOffer?.change { undoOffer = nil }
         postponements.removeAll { $0.id == id }
         save { try await $0.deletePostponement(id: id) }
     }

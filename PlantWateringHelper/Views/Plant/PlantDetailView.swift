@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct PlantDetailView: View {
     @Environment(PlantStore.self) private var store
@@ -12,6 +13,7 @@ struct PlantDetailView: View {
     @State private var wateringSheet: WateringSheet.Mode?
     @State private var confirmingDelete = false
     @State private var showingGuide = false
+    @AppStorage(Learned.historyEdit.key) private var learnedHistoryEdit = false
 
     var body: some View {
         if let plant = store.plant(id: plantID) {
@@ -55,6 +57,7 @@ struct PlantDetailView: View {
                         .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(Palette.onForest)
                     .controlSize(.large)
                     .contextMenu {
                         Button("Watered earlier…", systemImage: "calendar") { wateringSheet = .add }
@@ -91,6 +94,7 @@ struct PlantDetailView: View {
                 // an isPresented destination with value pushes made lesson taps pop back to House.
                 if let species {
                     NavigationLink(value: GuideRoute(speciesID: species.id)) { guideRowLabel(species) }
+                        .spotlightTip(GuideTip())
                         .accessibilityLabel("\(species.displayName) field guide")
                         .accessibilityIdentifier("plant-field-guide-link")
                 } else {
@@ -119,7 +123,7 @@ struct PlantDetailView: View {
                             Image(systemName: "ellipsis")
                                 .font(.body.weight(.semibold))
                                 .foregroundStyle(.secondary)
-                                .frame(width: 36, height: 36)
+                                .frame(width: 44, height: 44)
                                 .contentShape(Rectangle())
                         }
                         .accessibilityLabel("Options")
@@ -128,8 +132,10 @@ struct PlantDetailView: View {
                 }
             } header: {
                 Text("Care history").foregroundStyle(Palette.oak)
+                    .spotlightTip(HistoryTip())   // tip 5
             } footer: {
-                if !store.careHistory(for: plant).isEmpty {
+                // Retires once they've edited or deleted an entry.
+                if !store.careHistory(for: plant).isEmpty && !learnedHistoryEdit {
                     Text("Tap ••• or swipe left on an entry to edit or delete it.")
                 }
             }
@@ -169,6 +175,7 @@ struct PlantDetailView: View {
                 } actions: {
                     Button("Set plant type") { showingEdit = true }
                         .buttonStyle(.borderedProminent)
+                        .foregroundStyle(Palette.onForest)
                 }
                 .accessibilityIdentifier("guide-needs-plant-type")
             }
@@ -177,6 +184,11 @@ struct PlantDetailView: View {
 }
 
 extension PlantDetailView {
+    func learnedHistory() {
+        HistoryTip().invalidate(reason: .actionPerformed)
+        Learned.historyEdit.mark()
+    }
+
     func guideRowLabel(_ species: GuideSpecies?) -> some View {
         HStack(spacing: 14) {
             Group {
@@ -226,15 +238,15 @@ extension PlantDetailView {
     func careActions(for event: CareEvent) -> some View {
         switch event {
         case .watering(let watering):
-            Button(role: .destructive) { store.deleteWatering(id: watering.id) } label: {
+            Button(role: .destructive) { learnedHistory(); store.deleteWatering(id: watering.id) } label: {
                 Label("Delete", systemImage: "trash")
             }
-            Button { wateringSheet = .edit(watering) } label: {
+            Button { learnedHistory(); wateringSheet = .edit(watering) } label: {
                 Label("Edit", systemImage: "pencil")
             }
             .tint(.blue)
         case .postponement(let postponement):
-            Button(role: .destructive) { store.deletePostponement(id: postponement.id) } label: {
+            Button(role: .destructive) { learnedHistory(); store.deletePostponement(id: postponement.id) } label: {
                 Label("Delete", systemImage: "trash")
             }
         }
@@ -255,7 +267,7 @@ struct CareEventRow: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
             case .postponement(let p):
-                Image(systemName: "clock.arrow.circlepath").foregroundStyle(.orange).frame(width: 22)
+                Image(systemName: "clock.arrow.circlepath").foregroundStyle(Palette.late).frame(width: 22)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Postponed \(p.days) day\(p.days == 1 ? "" : "s")").font(.subheadline.weight(.semibold))
                     Text([p.createdAt.shortDay, p.note].compactMap { $0 }.joined(separator: " · "))
@@ -376,6 +388,8 @@ struct PostponeSheet: View {
                         guard validationError == nil else { return }
                         let trimmed = FormValidation.trimmed(note)
                         store.postpone(plant, days: days, note: trimmed.isEmpty ? nil : trimmed)
+                        CheckSoilTip().invalidate(reason: .actionPerformed)
+                        Learned.postpone.mark()
                         dismiss()
                     }
                     .fontWeight(.bold)

@@ -7,6 +7,7 @@ struct PlantWateringHelperApp: App {
     //   -skipSignIn          offline demo: sample data, already signed in, no Supabase
     //   -demoSignedOut       offline demo starting on the sign-in screen
     //   -startTab calendar   open on a given tab (house | calendar | learn | settings)
+    //   -emptyAccount        with -skipSignIn: a brand-new account with nothing in it
     @State private var store = Self.makeStore()
     @State private var watering = WateringAnimator()
     @Environment(\.scenePhase) private var scenePhase
@@ -25,6 +26,10 @@ struct PlantWateringHelperApp: App {
                     if phase == .active { store.scheduleReminders() }
                 }
         }
+    }
+
+    init() {
+        AppTips.configure()   // just-in-time tips (before any view asks for one)
     }
 
     @MainActor
@@ -71,11 +76,14 @@ struct RootView: View {
                 } actions: {
                     Button("Retry") { Task { await store.reload() } }
                         .buttonStyle(.borderedProminent)
+                        .foregroundStyle(Palette.onForest)
                     Button("Sign out") { Task { await store.signOut() } }
                 }
             case .ready:
                 MainTabView()
                     .overlay { WateringOverlay() }
+                    .overlay { TipSpotlightOverlay() }
+                    .overlay { UndoBar() }   // above the tip dim: confirming an action matters more
             }
         }
         #if DEBUG

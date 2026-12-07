@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(PlantStore.self) private var store
     private let reminders = ReminderScheduler.shared
+    @State private var tipsReset = false
 
     var body: some View {
         NavigationStack {
@@ -28,12 +29,25 @@ struct SettingsView: View {
                     Section {
                         Label("Notifications are off for Plant Helper, so reminders can't appear.",
                               systemImage: "bell.slash")
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Palette.late)
                         Button("Turn on in iOS Settings") {
                             if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
                                 UIApplication.shared.open(url)
                             }
                         }
+                    }
+                } else if reminders.authorization == .notDetermined {
+                    // Never asked yet (or "Not now" on House's card): ask here, with the reason above.
+                    Section {
+                        Button {
+                            Task {
+                                await reminders.requestPermissionIfNeeded()
+                                store.scheduleReminders()
+                            }
+                        } label: {
+                            Label("Turn on reminders", systemImage: "bell.badge")
+                        }
+                        .accessibilityIdentifier("settings-allow-reminders")
                     }
                 }
 
@@ -73,6 +87,14 @@ struct SettingsView: View {
                         LabeledContent("Plant requests", value: store.plantRequests.isEmpty ? "" : "\(store.plantRequests.count)")
                     }
                     .accessibilityIdentifier("settings-plant-requests")
+                    Button {
+                        AppTips.showAgain()
+                        tipsReset = true
+                    } label: {
+                        LabeledContent("Show tips again", value: tipsReset ? "On next launch" : "")
+                    }
+                    .foregroundStyle(.primary)
+                    .accessibilityIdentifier("settings-show-tips")
                 } header: { Text("Organize").foregroundStyle(Palette.oak) }
 
                 Section {

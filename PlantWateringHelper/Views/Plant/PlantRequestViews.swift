@@ -62,7 +62,7 @@ struct PlantRequestForm: View {
             if let message = errorMessage ?? (commonName.isEmpty ? nil : validation) {
                 Section {
                     Label(message, systemImage: "exclamationmark.circle")
-                        .font(.footnote).foregroundStyle(.orange)
+                        .font(.footnote).foregroundStyle(Palette.late)
                 }
             }
             if sending {
@@ -111,7 +111,7 @@ struct MyPlantRequestsView: View {
     var body: some View {
         List {
             if let loadError {
-                Section { Label(loadError, systemImage: "wifi.exclamationmark").foregroundStyle(.orange) }
+                Section { Label(loadError, systemImage: "wifi.exclamationmark").foregroundStyle(Palette.late) }
             }
             if store.plantRequests.isEmpty && loadError == nil {
                 Section {

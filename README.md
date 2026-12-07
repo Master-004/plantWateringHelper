@@ -6,14 +6,23 @@ Toby Alder · Project 2 · SwiftUI + Supabase · iOS 17+
 
 ## What it does
 
-- **House:** plants due for a soil check, one-tap **Water**, swipe to postpone; room cards with a mini shelf of their plants.
+- **House:** plants due for a soil check, one-tap **Water**, swipe to postpone; room cards with a mini shelf of their plants. After any Water or Postpone, an **Undo** bar drops in from the top for 8 seconds.
 - **Rooms:** plants shown on oak shelves (sized by type); touch and hold to rearrange, like the iPhone home screen. Rooms are fixed types (Living Room, Bedroom, Kitchen…), numbered when repeated.
 - **Plant detail:** next soil check, Water / Postpone / Watered earlier, care history, and a link to the plant's field guide.
 - **Calendar:** past waterings and projected soil checks for 30 days; days off shaded.
 - **Reminders:** one daily time with per-day chips; a day switched off moves checks to the next reminder day. Local notifications, rescheduled whenever data changes.
 - **Learn:** a daily lesson (read to the end to mark it read, bookmark to save), a lesson library, Pests & care problems, and a **Botanical Field Guide** of 24 houseplants with annotated plates, at-a-glance light and watering, and plant-health symptom cards.
 - **Plant requests:** "Can't find your plant? Request it" sends a request; status shows in Settings → Plant requests.
+- **Home Screen widget:** "Check soil · N plants today" in small, medium and Lock Screen sizes; updates as soon as you water or postpone in the app. Tapping it opens House.
+- **Just-in-time help:** no tutorial. The first time each feature matters, the page dims and a tip points at the control (postponing, rearranging shelves, the field guide, fixing a watering). Use the control or dismiss the tip, and it's gone for good; Settings → Show tips again brings them back.
 - **Accounts:** Sign in with Google (Supabase Auth). Each user only ever sees their own data (row-level security).
+
+## For graders
+
+- **Sign in:** Google sign-in, so there is no username or password to share. Sign in with any Google account and you start with an empty account of your own.
+- **No setup needed:** without `Secrets.xcconfig` (not in the repo), the sign-in button opens sample plants in an offline demo, so the app can be fully explored from a fresh clone.
+- **Demo video:** a screen recording of the app, linked in the Learning Suite comments.
+- **Self-assessment:** [docs/SELF_RUBRIC.md](docs/SELF_RUBRIC.md).
 
 ## Deploy URL
 
@@ -68,6 +77,8 @@ Set in the scheme (Run → Arguments) for repeatable screenshots:
 | `-startTab calendar` | Open on `house`, `calendar`, `learn` or `settings` |
 | `-openRoom "Living Room"` / `-openPlant Monstera` | Open a room or plant |
 | `-showAdd` | Open Add plant |
+| `-resetTips` / `-hideTips` | Show the just-in-time tips from the start / hide them |
+| `-emptyAccount` | Start with no plants (first-run view) |
 | `-openGuide monstera` / `-openHealth pothos` | Open a field-guide species or its health lesson (with `-startTab learn`) |
 
 ## Tests
@@ -77,7 +88,7 @@ xcodebuild test -project PlantWateringHelper.xcodeproj -scheme PlantWateringHelp
   -destination 'platform=iOS Simulator,name=iPhone 17' -test-timeouts-enabled YES
 ```
 
-Unit tests (Swift Testing) cover scheduling, reminders, off days, shelves, room naming, lesson progress, plant requests and field-guide content. UI smoke tests (XCUITest) tap through every screen in demo mode, including a regression test for guide navigation. Add `-only-testing:` to run one suite or test.
+Unit tests (Swift Testing) cover scheduling, reminders, off days, shelves, room naming, lesson progress, plant requests and field-guide content. UI tests (XCUITest) tap through every screen in demo mode, plus guide navigation, just-in-time tips, Undo, and a brand-new empty account. Add `-only-testing:` to run one suite or test.
 
 ## Project layout
 
@@ -88,6 +99,7 @@ Unit tests (Swift Testing) cover scheduling, reminders, off days, shelves, room 
 | `PlantWateringHelper/Store` | `PlantStore` (app state), `SupabaseBackend`, write queue, reminder scheduler |
 | `PlantWateringHelper/Views` | House, Calendar, Learn (field guide, pests), Plant, Settings, shared components |
 | `PlantWateringHelper/Resources` | Field-guide and lesson JSON, tips, pests and care problems |
+| `PlantHelperWidget` | Home Screen and Lock Screen widget (reads a snapshot the app shares through the keychain) |
 | `supabase/migrations` | Database schema, security rules, storage bucket |
 | `docs` | [Project spec](docs/PROJECT_SPEC.md), [detailed spec](docs/SPEC.md), [ADRs](docs/adr), [data model](docs/diagrams/data-model.md), [glossary](GLOSSARY.md), [gameplan](docs/GAMEPLAN.md) |
 
