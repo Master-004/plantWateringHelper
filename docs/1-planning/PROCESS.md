@@ -1,6 +1,6 @@
 # How the spec was made: grilling → spec
 
-The spec started from a half-page of early notes. It was stress-tested in five rounds of **grill-with-docs** (the *grilling* + *domain-modeling* skills) in Claude Code. Each round asked every open question that could be settled at that point, with a recommended answer for each, and the answers reshaped the next round. As terms were settled they went into [GLOSSARY.md](../GLOSSARY.md). Hard-to-reverse choices became ADRs. Finally the settled design was written up as an implementation spec, [SPEC.md](SPEC.md), with the sections *to-spec* produces: problem, users, goals and non-goals, entities, rules, screens, CRUD flows, edge cases, acceptance criteria, and milestones.
+The spec started from a half-page of early notes. It was stress-tested in five rounds of **grill-with-docs** (the *grilling* + *domain-modeling* skills) in Claude Code. Each round asked every open question that could be settled at that point, with a recommended answer for each, and the answers reshaped the next round. As terms were settled they went into [GLOSSARY.md](../../GLOSSARY.md). Hard-to-reverse choices became ADRs. Finally the settled design was written up as an implementation spec, [SPEC.md](../2-design/SPEC.md), with the sections *to-spec* produces: problem, users, goals and non-goals, entities, rules, screens, CRUD flows, edge cases, acceptance criteria, and milestones.
 
 ## Before: the starting notes
 
@@ -45,6 +45,6 @@ The spec started from a half-page of early notes. It was stress-tested in five r
 
 ## Artifacts produced
 
-- [GLOSSARY.md](../GLOSSARY.md): 19 domain terms with the words to avoid
-- [ADR 0001](adr/0001-due-date-derived-from-waterings.md), [ADR 0002](adr/0002-single-owner-no-households.md), [ADR 0003](adr/0003-swiftui-supabase-xcode-install.md)
-- [SPEC.md](SPEC.md): the implementation spec
+- [GLOSSARY.md](../../GLOSSARY.md): 19 domain terms with the words to avoid
+- [ADR 0001](../2-design/adr/0001-due-date-derived-from-waterings.md), [ADR 0002](../2-design/adr/0002-single-owner-no-households.md), [ADR 0003](../2-design/adr/0003-swiftui-supabase-xcode-install.md)
+- [SPEC.md](../2-design/SPEC.md): the implementation spec

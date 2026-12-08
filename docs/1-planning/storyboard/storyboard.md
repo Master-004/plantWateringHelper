@@ -1,8 +1,8 @@
 # Storyboard
 
-![Plant Watering Helper — Storyboard](./storyboard.png)
+![Plant Watering Helper — Storyboard](storyboard.png)
 
-Twelve frames across three user flows. Together they cover all nine screens in [SPEC §7](../SPEC.md#7-screens).
+Twelve frames across three user flows. Together they cover all nine screens in [SPEC §7](../../2-design/SPEC.md#7-screens).
 
 | Flow | Frames | What it shows |
 |---|---|---|

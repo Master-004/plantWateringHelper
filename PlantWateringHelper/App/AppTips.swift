@@ -1,7 +1,7 @@
 import SwiftUI
 import TipKit
 
-// Just-in-time help (docs/JUST_IN_TIME_HELP_PLAN.md, GLOSSARY: Tip). Each tip appears next to
+// Just-in-time help (docs/3-features/JUST_IN_TIME_HELP_PLAN.md, GLOSSARY: Tip). Each tip appears next to
 // the control it explains the first time it matters, and goes away for good once dismissed or
 // once the person does the thing it teaches. No up-front tutorial.
 

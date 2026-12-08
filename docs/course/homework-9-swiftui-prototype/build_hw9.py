@@ -1,7 +1,7 @@
 """Build the HW 9 PDF (iPhone + iPad screenshots with labels). Run from the repo root after capture.sh."""
 import subprocess
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]; D = ROOT / "docs" / "hw9"
+ROOT = Path(__file__).resolve().parents[3]; D = Path(__file__).resolve().parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 S = [
  ("01-signin", "Sign in", "Google sign-in (Supabase Auth). Without keys, opens sample data."),

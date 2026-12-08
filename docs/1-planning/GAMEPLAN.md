@@ -2,9 +2,11 @@
 
 Working plan for Plant Watering Helper (presentation **Dec 8, 2026**). Updated 2026-11-14.
 
+> **Historical.** This was the running plan during the build and is kept as a record. Later work (iPad, the widget, just-in-time tips, the Undo bar) is in the [detailed spec](../2-design/SPEC.md), which describes the app as built.
+
 ## Latest implementation — UI pass and recovered art
 
-Items 1–5 are implemented in source. See [implementation and verification](UI_PASS_IMPLEMENTATION.md) and [artwork queue](ARTWORK_QUEUE.md). All six pest and all four shared-care sources were found and integrated; the remaining queue is review/optional art, not missing files from those packs. Info now opens a recognized saved type directly and asks for a type when unsupported, with no icon fallback.
+Items 1–5 are implemented in source. See [implementation and verification](../ai-workflow/UI_PASS_IMPLEMENTATION.md) and [artwork queue](../4-content-review/ARTWORK_QUEUE.md). All six pest and all four shared-care sources were found and integrated; the remaining queue is review/optional art, not missing files from those packs. Info now opens a recognized saved type directly and asks for a type when unsupported, with no icon fallback.
 
 Room category sync has an additive migration prepared but not applied live; the app remains compatible with the old schema using device-local category fallback. Local read history is account-scoped and does not sync. 85 standalone checks passed; full native interaction verification remains pending. Plant-request intake/desktop fulfillment (#6) remains deferred.
 
@@ -30,7 +32,7 @@ Order: colors → House/rooms → shelves (iPhone-style wiggle editing, size gro
 
 ## Current next phase — requests and UI/UX
 
-New planning documents: [Claude handoff](CLAUDE_HANDOFF.md), [UI/UX plan](UI_UX_NEXT_PHASE.md), [plant requests](PLANT_REQUESTS.md), and [portable artwork skill](skills/plant-artwork/SKILL.md). These documents record the original plan; items 1–5 are now implemented as described above. Request intake remains planned and no migration was applied live.
+New planning documents: [Claude handoff](../ai-workflow/CLAUDE_HANDOFF.md), [UI/UX plan](../ai-workflow/UI_UX_NEXT_PHASE.md), [plant requests](../3-features/PLANT_REQUESTS.md), and [portable artwork skill](../ai-workflow/skills/plant-artwork/SKILL.md). These documents record the original plan; items 1–5 are now implemented as described above. Request intake remains planned and no migration was applied live.
 
 Original priority, now implemented in source: bounded guide zoom → room presets and House cards → daily Learn lesson/read history → calendar agenda → compact themed Settings reminders. Plant-request intake/fulfillment is a separately scoped backend feature; the optional desktop queue can follow. Preserve the shelf work and care algorithms. Full iOS testing remains deferred/unverified for the current revision.
 
@@ -50,7 +52,7 @@ The earlier next-step list is superseded by the current next phase above. Shelve
 
 ## Now: Botanical Field Guide
 
-Built from the art pack in `art-source/field-guide/`. Content format: [FIELD_GUIDE_CONTENT.md](FIELD_GUIDE_CONTENT.md).
+Built from the art pack in `art-source/field-guide/`. Content format: [FIELD_GUIDE_CONTENT.md](../3-features/FIELD_GUIDE_CONTENT.md).
 
 | # | Step | Status |
 |---|---|---|
@@ -74,7 +76,7 @@ Built from the art pack in `art-source/field-guide/`. Content format: [FIELD_GUI
 
 ## Plant Health lessons ✅ (not yet committed)
 
-All 24 species' Plant health lessons now show their plate (JPEG 90, 12 MB), 86 draft symptom cards (78 with markers and leader lines; 10 cover panels the manifest didn't list), and a "Normal for this plant" box. Pack `golden-pothos` maps to `pothos`. **Waiting on you:** review the symptom cards in `docs/HEALTH_CARDS_REVIEW.md`.
+All 24 species' Plant health lessons now show their plate (JPEG 90, 12 MB), 86 draft symptom cards (78 with markers and leader lines; 10 cover panels the manifest didn't list), and a "Normal for this plant" box. Pack `golden-pothos` maps to `pothos`. **Waiting on you:** review the symptom cards in `docs/4-content-review/HEALTH_CARDS_REVIEW.md`.
 
 ## Plant type and icon choices — current UI (2026-11-14)
 
@@ -130,4 +132,4 @@ All 24 species' Plant health lessons now show their plate (JPEG 90, 12 MB), 86 d
 
 ## Field Guide content pass — 2026-11-14
 
-Completed 48 sourced Light and Water lessons for all 24 plants. The annotated plate is now Identifying features, with three care lessons below it; no duplicate Identify essay. Reviewed anatomy and health text, corrected plant-specific guidance, and revised all 10 care tips. Reminder and care interval labels now prompt soil checks; due-date calculations are unchanged. See [content review](FIELD_GUIDE_CONTENT_REVIEW.md) for sources, corrections and scope. Artwork and hotspot botanical verification remain pending; the iOS functional pass is deferred at the user's request.
+Completed 48 sourced Light and Water lessons for all 24 plants. The annotated plate is now Identifying features, with three care lessons below it; no duplicate Identify essay. Reviewed anatomy and health text, corrected plant-specific guidance, and revised all 10 care tips. Reminder and care interval labels now prompt soil checks; due-date calculations are unchanged. See [content review](../4-content-review/FIELD_GUIDE_CONTENT_REVIEW.md) for sources, corrections and scope. Artwork and hotspot botanical verification remain pending; the iOS functional pass is deferred at the user's request.

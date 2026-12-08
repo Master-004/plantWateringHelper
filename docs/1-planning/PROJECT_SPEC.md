@@ -2,9 +2,9 @@
 
 Toby Alder · Project 2, Option 2 (own full-stack app) · Demo: December 8, 2026
 
-Written with the *to-spec* template (Problem → Solution → User Stories → Implementation Decisions → Testing Decisions → Out of Scope → Further Notes), as a record of decisions already made. Vocabulary follows [GLOSSARY.md](../GLOSSARY.md); lasting decisions are in [docs/adr](adr/). Screen-by-screen detail and the demo checklist are in [SPEC.md](SPEC.md).
+Written with the *to-spec* template (Problem → Solution → User Stories → Implementation Decisions → Testing Decisions → Out of Scope → Further Notes), as a record of decisions already made. Vocabulary follows [GLOSSARY.md](../../GLOSSARY.md); lasting decisions are in [docs/2-design/adr](../2-design/adr/). Screen-by-screen detail and the demo checklist are in [SPEC.md](../2-design/SPEC.md).
 
-**Course checklist:** problem → *Problem Statement* · users → *Problem Statement* and ADR 0002 · entities → *Implementation Decisions: Data* · create/read/update/delete → *Implementation Decisions: CRUD* · hosting → *Implementation Decisions: Hosting* · deploy URL, run steps and placeholder secrets → [README](../README.md).
+**Course checklist:** problem → *Problem Statement* · users → *Problem Statement* and ADR 0002 · entities → *Implementation Decisions: Data* · create/read/update/delete → *Implementation Decisions: CRUD* · hosting → *Implementation Decisions: Hosting* · deploy URL, run steps and placeholder secrets → [README](../../README.md).
 
 ## Problem Statement
 
@@ -12,7 +12,7 @@ I own indoor plants and I lose track of them. I forget when I last watered each 
 
 Generic reminder apps don't know anything about plants. Plant apps push care databases, weather and social feeds I don't need, and still tell me *to water* on a date rather than telling me *to check*. I want something that knows my plants, fits my week, nudges me to check the soil, keeps an honest history so I can tune each plant's interval, and teaches me what each plant actually needs.
 
-**Users:** one person per account, the owner of the plants. The main persona is a college student with an irregular schedule and 5–20 indoor plants across a few rooms, who knows each plant roughly but not expertly. Shared households are deliberately not supported ([ADR 0002](adr/0002-single-owner-no-households.md)).
+**Users:** one person per account, the owner of the plants. The main persona is a college student with an irregular schedule and 5–20 indoor plants across a few rooms, who knows each plant roughly but not expertly. Shared households are deliberately not supported ([ADR 0002](../2-design/adr/0002-single-owner-no-households.md)).
 
 ## Solution
 
@@ -73,7 +73,7 @@ Generic reminder apps don't know anything about plants. Plant apps push care dat
 **Schedule and reminders**
 34. As a plant owner, I want one daily reminder time, so that I check plants at a moment that suits me.
 35. As a plant owner, I want to switch off days I can't water (Off Days), so that no Due Date or reminder lands on them.
-36. As a plant owner, I want a Due Date that falls on an Off Day to move a day earlier when possible, so that plants are checked early rather than late ([ADR 0004](adr/0004-off-days-move-due-date-earlier.md)).
+36. As a plant owner, I want a Due Date that falls on an Off Day to move a day earlier when possible, so that plants are checked early rather than late ([ADR 0004](../2-design/adr/0004-off-days-move-due-date-earlier.md)).
 37. As a plant owner, I want a different time on some days, so that weekends can differ from weekdays.
 38. As a plant owner, I want one grouped notification per day ("Check soil for Fern and Pothos"), so that I'm not buzzed once per plant.
 39. As a plant owner, I want overdue plants to stay on House rather than notify me repeatedly, so that reminders don't nag.
@@ -102,7 +102,7 @@ Generic reminder apps don't know anything about plants. Plant apps push care dat
 
 ## Implementation Decisions
 
-**Hosting and stack** ([ADR 0003](adr/0003-swiftui-supabase-xcode-install.md))
+**Hosting and stack** ([ADR 0003](../2-design/adr/0003-swiftui-supabase-xcode-install.md))
 - SwiftUI app (iOS 17+, universal iPhone and iPad). Backend is a **hosted Supabase** project: Postgres, Auth and Storage on the public internet. No custom server, no local database.
 - Why this stack: Supabase gives a real hosted Postgres with row-level security, Google sign-in and file storage without running servers; SwiftUI gives a native iOS app with notifications and gestures. The free tiers cover the project.
 - Sign in with Google through Supabase Auth: Google's native sheet (ID token) when an iOS client ID is configured, else the OAuth web flow with a URL-scheme redirect.
@@ -117,7 +117,7 @@ Generic reminder apps don't know anything about plants. Plant apps push care dat
 - **reminder_days:** seven rows per user (weekday, time, enabled), created by a trigger at sign-up.
 - **plant_requests:** client-generated id, common name (1–120), optional botanical name and notes; status, operator update and release fields set only by the server. Owners may insert and read their own; no update or delete. A trigger fills server fields and limits each user to 5 per day.
 - **Storage:** private `plant-photos` bucket, one folder per user; each new photo is a new object, the old one removed after the plant points at the new one.
-- **Not stored:** Last Watered, Due Date and Projected Due Dates are derived on the device ([ADR 0001](adr/0001-due-date-derived-from-waterings.md)). Field Guide, lessons, Care Tips and care problems ship in the app. Shelf order and lesson progress stay on the device.
+- **Not stored:** Last Watered, Due Date and Projected Due Dates are derived on the device ([ADR 0001](../2-design/adr/0001-due-date-derived-from-waterings.md)). Field Guide, lessons, Care Tips and care problems ship in the app. Shelf order and lesson progress stay on the device.
 
 **CRUD**
 | Entity | Create | Read | Update | Delete |
@@ -130,7 +130,7 @@ Generic reminder apps don't know anything about plants. Plant apps push care dat
 | Plant Request | Request form | Settings → Plant requests | Operator only | Operator only |
 
 **Core rules**
-- **Due Date** = last watering + interval (or creation date if never watered), pushed later (never earlier) by a later Postponement, and moved off Off Days (earlier when possible, never on or before the last watering). Full formula in [SPEC.md §6.1](SPEC.md).
+- **Due Date** = last watering + interval (or creation date if never watered), pushed later (never earlier) by a later Postponement, and moved off Off Days (earlier when possible, never on or before the last watering). Full formula in [SPEC.md §6.1](../2-design/SPEC.md).
 - **Reminders** are recomputed on launch, foreground and every change: one notification per day that has plants due, at that weekday's Reminder Time, skipped if the time has passed; overdue plants are not re-notified (at most ~30 pending, under iOS's 64).
 
 **App architecture**
@@ -148,11 +148,11 @@ Generic reminder apps don't know anything about plants. Plant apps push care dat
   3. **The whole app in offline demo mode**, driven by XCUITest smoke tests with launch arguments: every tab, add/edit/delete, watering, postponing, rooms, shelf editing, Learn, Field Guide, plant requests, and regression tests for past bugs (the guide-lesson navigation bounce, rapid reminder toggles, List layout crashes).
 - **Prior art:** `CareScheduleTests` and `ReminderPlannerTests` for rules; `ReliabilityTests` for the store; `SmokeTests` for UI. About 97 unit tests and 23 UI tests.
 - **Practice:** run only the tests that cover a change; add a regression test whenever a bug recurs; content tests guard wording (no diagnosis claims, every lesson picture present).
-- **Manual:** the 14-step demo checklist in [SPEC.md §10](SPEC.md) on a real phone with a real account, including a second account seeing none of the first's data.
+- **Manual:** the 14-step demo checklist in [SPEC.md §10](../2-design/SPEC.md) on a real phone with a real account, including a second account seeing none of the first's data.
 
 ## Out of Scope
 
-- Shared households, invites, "watered by" ([ADR 0002](adr/0002-single-owner-no-households.md)).
+- Shared households, invites, "watered by" ([ADR 0002](../2-design/adr/0002-single-owner-no-households.md)).
 - Weather-based schedules, a plant-care database or plant-identification API; the user sets each interval.
 - Telling the user *to water*. The app prompts a soil check; it never decides for the plant.
 - Diagnosing plant problems from a picture or symptom.
@@ -169,4 +169,4 @@ Generic reminder apps don't know anything about plants. Plant apps push care dat
 - **Content status:** the 24 plates, 115 Anatomy Labels, 86 Symptom Cards and 24 Care at a Glance summaries are draft, pending botanical review; sources are cited per lesson (mostly university extension services).
 - **Artwork:** botanical plates, health plates, pest and care illustrations were generated for the project and reviewed for accuracy of labelling, not botanically certified.
 - **AI assistance:** design was stress-tested with Claude Code using the grill-with-docs process ([PROCESS.md](PROCESS.md)), and Claude Code and Codex helped implement and test the app. Decisions, review and direction were mine.
-- **Demo:** see [SPEC.md §10](SPEC.md) for the checklist; offline demo mode (`-skipSignIn`) is the fallback if the network fails.
+- **Demo:** see [SPEC.md §10](../2-design/SPEC.md) for the checklist; offline demo mode (`-skipSignIn`) is the fallback if the network fails.

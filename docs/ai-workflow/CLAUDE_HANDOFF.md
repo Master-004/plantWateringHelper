@@ -4,10 +4,10 @@ Status update: UI items 1–5 and recovered-art integration are now implemented 
 
 ## Start here
 
-1. [Plant requests and fulfillment](PLANT_REQUESTS.md): proposed schema, permission boundaries, delivery choices, desktop queue and acceptance checks.
+1. [Plant requests and fulfillment](../3-features/PLANT_REQUESTS.md): proposed schema, permission boundaries, delivery choices, desktop queue and acceptance checks.
 2. [UI/UX plan](UI_UX_NEXT_PHASE.md): prioritized screen work, confirmed findings, behavior and acceptance criteria.
 3. [Artwork skill](skills/plant-artwork/SKILL.md): reusable workflow for ChatGPT/Codex or Claude with image-generation support; prompt recipes in its references folder.
-4. [Gameplan](GAMEPLAN.md), [current content review](FIELD_GUIDE_CONTENT_REVIEW.md), [spec](SPEC.md), [Supabase setup](SUPABASE_SETUP.md), and the real SQL in `supabase/migrations/`.
+4. [Gameplan](../1-planning/GAMEPLAN.md), [current content review](../4-content-review/FIELD_GUIDE_CONTENT_REVIEW.md), [spec](../2-design/SPEC.md), [Supabase setup](../SUPABASE_SETUP.md), and the real SQL in `supabase/migrations/`.
 
 Paths referenced in these documents are relative to the repository root unless stated otherwise. The UI plan is a proposal to review, not an instruction to implement every item immediately. No separate desktop app is being commissioned in this pass.
 
@@ -38,4 +38,4 @@ Fix bounded guide zoom → agree visual direction for room cards → rooms → d
 
 ## Return prompt
 
-“Read docs/CLAUDE_HANDOFF.md, docs/UI_UX_NEXT_PHASE.md and docs/PLANT_REQUESTS.md. Inspect the current diff. Start with the bounded guide zoom bug, preserve the existing shelf behavior, and report what you changed and how you verified it. Keep other planned features pending unless I ask for them.”
+“Read docs/ai-workflow/CLAUDE_HANDOFF.md, docs/ai-workflow/UI_UX_NEXT_PHASE.md and docs/3-features/PLANT_REQUESTS.md. Inspect the current diff. Start with the bounded guide zoom bug, preserve the existing shelf behavior, and report what you changed and how you verified it. Keep other planned features pending unless I ask for them.”

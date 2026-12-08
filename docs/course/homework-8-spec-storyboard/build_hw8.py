@@ -1,14 +1,15 @@
 """Build the HW 8 submission PDF from the project docs.
 
 Usage (from the repo root):
-    python3 docs/hw8/build_hw8.py
-Writes docs/hw8/hw8.html, then prints it to docs/hw8/HW8-PlantWateringHelper.pdf with headless Chrome.
+    python3 docs/course/homework-8-spec-storyboard/build_hw8.py
+Writes docs/course/homework-8-spec-storyboard/hw8.html, then prints it to docs/course/homework-8-spec-storyboard/HW8-PlantWateringHelper.pdf with headless Chrome.
 """
 import html, re, subprocess, sys
+import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = ROOT / "docs" / "hw8"
+ROOT = Path(__file__).resolve().parents[3]
+OUT_DIR = Path(__file__).resolve().parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # ---------- tiny Markdown → HTML (enough for our docs) ----------
@@ -96,7 +97,7 @@ def drop_title(src):
     return re.sub(r"^# .*\n", "", src, count=1)
 
 def img(rel):
-    return (ROOT / rel).as_uri()
+    return os.path.relpath(ROOT / rel, OUT_DIR)  # relative, so the HTML works from any checkout
 
 # ---------- sections ----------
 shots = [
@@ -111,7 +112,7 @@ shots = [
     ("09-settings", "Settings", "Per-weekday reminder times, Rooms, sign out"),
 ]
 shot_grid = "".join(
-    f"<figure class='shot'><img src='{img(f'docs/shell/{n}.png')}'><figcaption><b>{t}</b><br>{c}</figcaption></figure>"
+    f"<figure class='shot'><img src='{img(f'docs/course/homework-8-spec-storyboard/shell-screenshots/{n}.png')}'><figcaption><b>{t}</b><br>{c}</figcaption></figure>"
     for n, t, c in shots
 )
 
@@ -135,10 +136,10 @@ tree = """PlantWateringHelper/
 
 adrs = "".join(
     "<div class='adr'>" + md(p.read_text(), shift=2) + "</div>"
-    for p in sorted((ROOT / "docs" / "adr").glob("*.md"))
+    for p in sorted((ROOT / "docs" / "2-design" / "adr").glob("*.md"))
 )
 
-data_notes = drop_title(read("docs/diagrams/data-model.md"))
+data_notes = drop_title(read("docs/2-design/diagrams/data-model.md"))
 data_notes = data_notes.split("## Regenerate")[0]
 data_notes = re.sub(r"!\[.*?\]\(.*?\)\n", "", data_notes)
 
@@ -189,7 +190,7 @@ hr {{ border: 0; border-top: 1px solid #E3E3E8; margin: 10pt 0; }}
   <div class="author">Toby Alder · November 2026</div>
   <div class="sub">A SwiftUI app on hosted Supabase that tells one person when each indoor plant needs water, on a schedule that fits their week.</div>
   <div class="hero">
-    <img src="{img('docs/shell/02-house.png')}"><img src="{img('docs/shell/04-plant-detail.png')}"><img src="{img('docs/shell/07-calendar.png')}">
+    <img src="{img('docs/course/homework-8-spec-storyboard/shell-screenshots/02-house.png')}"><img src="{img('docs/course/homework-8-spec-storyboard/shell-screenshots/04-plant-detail.png')}"><img src="{img('docs/course/homework-8-spec-storyboard/shell-screenshots/07-calendar.png')}">
   </div>
   <h3>Contents</h3>
   <ol class="toc">
@@ -219,17 +220,17 @@ hr {{ border: 0; border-top: 1px solid #E3E3E8; margin: 10pt 0; }}
   <div class="kicker">Part 2</div>
   <h1>Storyboard</h1>
   <p>Twelve frames across three flows: <b>Getting started</b>, <b>Daily care</b>, and <b>Plan, learn, organize</b>. Together they cover all nine screens in the spec. Solid arrows are user actions; dashed arrows are tab switches.</p>
-  <img class="storyboard" src="{img('docs/storyboard/storyboard.png')}">
+  <img class="storyboard" src="{img('docs/1-planning/storyboard/storyboard.png')}">
 </div>
 
 <div class="section">
   <div class="kicker">Part 3 · Spec</div>
-  {md(read('docs/PROCESS.md'))}
+  {md(read('docs/1-planning/PROCESS.md'))}
 </div>
 
 <div class="section">
   <div class="kicker">Part 3 · Spec</div>
-  {md(read('docs/SPEC.md'))}
+  {md(read('docs/2-design/SPEC.md'))}
 </div>
 
 <div class="section">
@@ -242,7 +243,7 @@ hr {{ border: 0; border-top: 1px solid #E3E3E8; margin: 10pt 0; }}
 <div class="section">
   <div class="kicker">Part 4</div>
   <h1>Data design</h1>
-  <img class="full" src="{img('docs/diagrams/data-model.png')}" style="max-height:5.6in;width:auto">
+  <img class="full" src="{img('docs/2-design/diagrams/data-model.png')}" style="max-height:5.6in;width:auto">
   {md(data_notes)}
 </div>
 

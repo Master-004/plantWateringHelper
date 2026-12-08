@@ -1,7 +1,7 @@
 import SwiftUI
 import TipKit
 
-// Just-in-time tips as a spotlight (docs/JUST_IN_TIME_HELP_PLAN.md): the page dims, the control
+// Just-in-time tips as a spotlight (docs/3-features/JUST_IN_TIME_HELP_PLAN.md): the page dims, the control
 // the tip is about stays lit (and still works) through a cutout, and the tip card sits beside it.
 // Follow it by using the control, or ignore it: tap the dim or the card's X and it's gone for good.
 

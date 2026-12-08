@@ -45,7 +45,7 @@ hr { border: 0; border-top: 1px solid #E3E3E8; margin: 10pt 0; }
   <div class="author">Toby Alder · November 2026</div>
   <div class="sub">A SwiftUI app on hosted Supabase that tells one person when each indoor plant needs water, on a schedule that fits their week.</div>
   <div class="hero">
-    <img src="file:///Users/is543/Documents/PlantWateringHelper/docs/shell/02-house.png"><img src="file:///Users/is543/Documents/PlantWateringHelper/docs/shell/04-plant-detail.png"><img src="file:///Users/is543/Documents/PlantWateringHelper/docs/shell/07-calendar.png">
+    <img src="shell-screenshots/02-house.png"><img src="shell-screenshots/04-plant-detail.png"><img src="shell-screenshots/07-calendar.png">
   </div>
   <h3>Contents</h3>
   <ol class="toc">
@@ -91,7 +91,7 @@ hr { border: 0; border-top: 1px solid #E3E3E8; margin: 10pt 0; }
   <div class="kicker">Part 2</div>
   <h1>Storyboard</h1>
   <p>Twelve frames across three flows: <b>Getting started</b>, <b>Daily care</b>, and <b>Plan, learn, organize</b>. Together they cover all nine screens in the spec. Solid arrows are user actions; dashed arrows are tab switches.</p>
-  <img class="storyboard" src="file:///Users/is543/Documents/PlantWateringHelper/docs/storyboard/storyboard.png">
+  <img class="storyboard" src="../../1-planning/storyboard/storyboard.png">
 </div>
 
 <div class="section">
@@ -114,7 +114,7 @@ hr { border: 0; border-top: 1px solid #E3E3E8; margin: 10pt 0; }
 <div class="section">
   <div class="kicker">Part 3 · Spec</div>
   <h1>Plant Watering Helper — Project Spec</h1>
-<p>Project 2, Option 2 (own full-stack app). Presentation: <strong>December 8</strong>. Vocabulary follows <span class='ref'>GLOSSARY.md</span>; key decisions are recorded in <span class='ref'>docs/adr</span>.</p>
+<p>Project 2, Option 2 (own full-stack app). Presentation: <strong>December 8</strong>. Vocabulary follows <span class='ref'>GLOSSARY.md</span>; key decisions are recorded in <span class='ref'>docs/2-design/adr</span>.</p>
 <hr>
 <h2>1. Problem</h2>
 <p>People with indoor plants forget when they last watered each one, or water on a rigid schedule that ignores how busy their week is. Generic reminder apps don't know about plants, and plant apps push care databases and weather data that an indoor-plant owner who already knows their plants doesn't need.</p>
@@ -232,7 +232,7 @@ needsWater     = dueDate &lt;= today</pre>
 <div class="section">
   <div class="kicker">Part 4</div>
   <h1>Data design</h1>
-  <img class="full" src="file:///Users/is543/Documents/PlantWateringHelper/docs/diagrams/data-model.png" style="max-height:5.6in;width:auto">
+  <img class="full" src="../../2-design/diagrams/data-model.png" style="max-height:5.6in;width:auto">
   <p>Entity-relationship diagram of the Supabase backend described in <span class='ref'>SPEC §5</span>.</p>
 <ul><li><strong>Everything is hosted in one Supabase project.</strong> The colors show which Supabase service holds each piece:</li><li><strong>Blue: Supabase Auth.</strong> Sign-in accounts, created when you sign in with Google. Supabase manages this table.</li><li><strong>Green: Supabase Postgres.</strong> The app's own tables. (In Postgres they live in a schema named <code>public</code>, which is just the default <em>name</em>. It doesn't mean anyone can read them.)</li><li><strong>Tan: Supabase Storage.</strong> Plant photos, in a <em>private</em> bucket.</li><li><strong>Nothing is open to the world.</strong> Every table has <code>owner_id</code> and one row-level security policy, <code>owner_id = auth.uid()</code>, so the database only returns rows that belong to the signed-in user. Photos have the same rule: a user can only read files in their own folder.</li><li><code>rooms → plants</code> is optional (0..1). Deleting a room sets <code>room_id</code> to null, which puts the plant in <strong>No Room</strong>.</li><li><code>plants.icon</code> holds a built-in illustration name (<code>monstera</code>, <code>snake_plant</code>, …). The images ship in the app, so there's nothing to store or upload; a photo, when present, is shown instead.</li><li>Deleting a plant cascades to its <code>waterings</code> and <code>postponements</code>. The app deletes the photo object separately.</li><li><strong>Last Watered</strong>, <strong>Due Date</strong> and <strong>Projected Due Dates</strong> are computed on the device and are not columns (<span class='ref'>ADR 0001</span>).</li></ul>
 </div>
@@ -241,7 +241,7 @@ needsWater     = dueDate &lt;= today</pre>
   <div class="kicker">Part 5</div>
   <h1>UI started in SwiftUI</h1>
   <p>A working navigation shell: a <code>TabView</code> with <b>House · Calendar · Learn · Settings</b> and every screen from the storyboard. It runs on an in-memory <code>@Observable</code> store with sample data, so watering, postponing, editing waterings, adding, editing, and deleting plants, and room CRUD all work today. The Due Date rules (SPEC §6.1) are real code in <code>CareSchedule.swift</code>. Each plant shows one of 24 built-in illustrations (its <b>Plant Icon</b>), and tapping <b>Water</b> plays a short watering-can pour over the plant before the Watering is logged. Milestone 2 replaces the store's arrays with Supabase queries and adds Google sign-in. The views don't change.</p>
-  <div class="grid"><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/01-sign-in.png'><figcaption><b>Sign in</b><br>Google sign-in (mocked in the shell)</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/02-house.png'><figcaption><b>House</b><br>Needs Water strip with one-tap Water (plays a watering-can pour), Room tiles, + button</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/03-room.png'><figcaption><b>Room</b><br>A room's plants, soonest due first</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/04-plant-detail.png'><figcaption><b>Plant detail</b><br>Due date, Water / Postpone, Care History</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/05-postpone.png'><figcaption><b>Postpone sheet</b><br>Push the due date 1–14 days from today</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/06-add-plant.png'><figcaption><b>Add Plant</b><br>Plant Icon picker, Room, Light Need, interval, Last watered</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/07-calendar.png'><figcaption><b>Calendar</b><br>Past Waterings, projected due dates, Off Days</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/08-learn.png'><figcaption><b>Learn</b><br>Built-in Care Tips</figcaption></figure><figure class='shot'><img src='file:///Users/is543/Documents/PlantWateringHelper/docs/shell/09-settings.png'><figcaption><b>Settings</b><br>Per-weekday reminder times, Rooms, sign out</figcaption></figure></div>
+  <div class="grid"><figure class='shot'><img src='shell-screenshots/01-sign-in.png'><figcaption><b>Sign in</b><br>Google sign-in (mocked in the shell)</figcaption></figure><figure class='shot'><img src='shell-screenshots/02-house.png'><figcaption><b>House</b><br>Needs Water strip with one-tap Water (plays a watering-can pour), Room tiles, + button</figcaption></figure><figure class='shot'><img src='shell-screenshots/03-room.png'><figcaption><b>Room</b><br>A room's plants, soonest due first</figcaption></figure><figure class='shot'><img src='shell-screenshots/04-plant-detail.png'><figcaption><b>Plant detail</b><br>Due date, Water / Postpone, Care History</figcaption></figure><figure class='shot'><img src='shell-screenshots/05-postpone.png'><figcaption><b>Postpone sheet</b><br>Push the due date 1–14 days from today</figcaption></figure><figure class='shot'><img src='shell-screenshots/06-add-plant.png'><figcaption><b>Add Plant</b><br>Plant Icon picker, Room, Light Need, interval, Last watered</figcaption></figure><figure class='shot'><img src='shell-screenshots/07-calendar.png'><figcaption><b>Calendar</b><br>Past Waterings, projected due dates, Off Days</figcaption></figure><figure class='shot'><img src='shell-screenshots/08-learn.png'><figcaption><b>Learn</b><br>Built-in Care Tips</figcaption></figure><figure class='shot'><img src='shell-screenshots/09-settings.png'><figcaption><b>Settings</b><br>Per-weekday reminder times, Rooms, sign out</figcaption></figure></div>
   <p class="note">Screenshots: iPhone 16 Pro simulator (iOS 18.2), built with Xcode 27.1. Deployment target iOS 17. Run from Xcode with the <i>PlantWateringHelper</i> scheme.</p>
 </div>
 

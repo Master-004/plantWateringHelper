@@ -1,6 +1,6 @@
 import XCTest
 
-/// Just-in-time help (docs/JUST_IN_TIME_HELP_PLAN.md): reminders are explained before iOS asks,
+/// Just-in-time help (docs/3-features/JUST_IN_TIME_HELP_PLAN.md): reminders are explained before iOS asks,
 /// tips appear one at a time next to what they explain, and each retires once it's learned.
 final class TipsTests: XCTestCase {
     private var app: XCUIApplication!

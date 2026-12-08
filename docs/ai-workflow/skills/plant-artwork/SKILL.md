@@ -7,7 +7,7 @@ description: Prepare and generate consistent plant icon, botanical study, and he
 
 Produce a coherent asset pack for a named plant request. This skill is packaged with the project documentation; supply this file to a compatible assistant or install the folder through that assistant’s supported skill mechanism. It is not automatically registered merely by existing under docs. In a chat without skill support, attach/paste this file and its relevant reference along with the exemplar images.
 
-Read [art direction and prompt recipes](references/art-direction.md) for the requested asset types. If working in the project, also read `docs/PLANT_REQUESTS.md`, current guide JSON and the actual exemplar assets. Treat old art-pack READMEs as historical: current catalog metadata and accepted replacements take precedence. Do not launch database operations or publish a catalog as a side effect of making art.
+Read [art direction and prompt recipes](references/art-direction.md) for the requested asset types. If working in the project, also read `docs/3-features/PLANT_REQUESTS.md`, current guide JSON and the actual exemplar assets. Treat old art-pack READMEs as historical: current catalog metadata and accepted replacements take precedence. Do not launch database operations or publish a catalog as a side effect of making art.
 
 ## Establish the brief
 
@@ -31,7 +31,7 @@ For the icon, measure the visible pot’s bottom Y and center X in normalized co
 
 Deliver actual generated files, a preview if supported, and a small manifest following the reference template. Record sources, prompts, dimensions, transparency, distinct guide slug/icon key, proposed shelf anchors and review states. Include a checklist of missing content if only the icon was requested. Never mark artwork or coordinates botanicallyVerified based solely on generation or visual style approval.
 
-App import, care copy, migrations, request-status updates and release publication happen only when included in the active task. A usable art pack alone does not fulfill a request for an installed app. When integration is requested, inspect the enum/switch/JSON/test points in `docs/PLANT_REQUESTS.md`, retain fallback compatibility and verify the selected assets in context.
+App import, care copy, migrations, request-status updates and release publication happen only when included in the active task. A usable art pack alone does not fulfill a request for an installed app. When integration is requested, inspect the enum/switch/JSON/test points in `docs/3-features/PLANT_REQUESTS.md`, retain fallback compatibility and verify the selected assets in context.
 
 ## Example invocation
 

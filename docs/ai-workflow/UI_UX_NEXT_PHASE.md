@@ -1,6 +1,6 @@
 # Next UI/UX phase
 
-Status: items 1–5 have now been implemented locally. See [implementation notes](UI_PASS_IMPLEMENTATION.md) and [artwork queue](ARTWORK_QUEUE.md). The following remains the design/acceptance reference; native interaction QA is pending. The owner asked for room presets/nicknames, a zoom fix, an expanded daily learning experience, a redesigned calendar, compact themed reminders, and the remaining gameplan work. Exact layouts and preset names below are recommendations, not previously accepted final designs.
+Status: items 1–5 have now been implemented locally. See [implementation notes](UI_PASS_IMPLEMENTATION.md) and [artwork queue](../4-content-review/ARTWORK_QUEUE.md). The following remains the design/acceptance reference; native interaction QA is pending. The owner asked for room presets/nicknames, a zoom fix, an expanded daily learning experience, a redesigned calendar, compact themed reminders, and the remaining gameplan work. Exact layouts and preset names below are recommendations, not previously accepted final designs.
 
 ## Priorities
 

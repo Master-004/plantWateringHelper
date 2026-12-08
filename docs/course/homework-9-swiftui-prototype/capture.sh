@@ -2,7 +2,7 @@
 # Captures HW 9 screenshots on an iPhone and an iPad simulator using the app's demo launch shortcuts.
 APP=build/dd/Build/Products/Debug-iphonesimulator/PlantWateringHelper.app
 BID=com.tobyalder.PlantWateringHelper
-OUT=docs/hw9/shots
+OUT=docs/course/homework-9-swiftui-prototype/shots
 typeset -A DEV; DEV=(iphone 8E00F6C2-5E69-42BA-9C26-3B0FC0B6524A ipad 4BF98696-F13B-47E4-BCA5-3837ABF5977F)
 SCREENS=(
   "01-signin|-demoSignedOut"

@@ -1,8 +1,32 @@
 # Plant Watering Helper
 
-A SwiftUI app for iPhone and iPad that builds a plant-care routine around one habit: **check the soil before watering**. It reminds you when each plant is due for a soil check, logs waterings, and teaches plant care through a botanical field guide.
+An iPhone and iPad app that builds a plant-care routine around one habit: **check the soil before watering**. It tells you which plants are due for a soil check, lets you water or postpone in one tap, and teaches plant care through a 24-plant botanical field guide.
 
-Toby Alder · Project 2 · SwiftUI + Supabase · iOS 17+
+Toby Alder · SwiftUI + Supabase · iOS 17+
+
+<p align="center">
+  <img src="docs/screenshots/house.jpg" width="240" alt="House: plants due for a soil check, with one-tap Water, and room cards with mini shelves">
+  <img src="docs/screenshots/room.jpg" width="240" alt="A room: plants on oak shelves, rearranged by touch and hold">
+  <img src="docs/screenshots/guide.jpg" width="240" alt="Field guide: an annotated botanical plate with numbered markers">
+</p>
+
+## Highlights
+
+- **Full-stack, hosted:** SwiftUI client on a hosted Supabase backend (Postgres, Auth, Storage). Sign in with Google; **row-level security** in the database means each account can only ever read or write its own rows and photos.
+- **Due dates are derived, never stored:** every due date is computed from the watering and postponement history, so backdating, editing or deleting an entry can't leave the schedule out of sync ([ADR 0001](docs/2-design/adr/0001-due-date-derived-from-waterings.md)).
+- **Built for a real routine:** postpone when the soil is still damp, one grouped daily reminder, and days off that move checks to an earlier day.
+- **Home Screen widget** that updates the moment you water, sharing data with the app through the keychain.
+- **Teaches as you go:** no tutorial. The first time a feature matters, the page dims around it and a tip explains it once.
+- **Tested:** 99 unit tests (Swift Testing) and 28 UI tests (XCUITest), and it compiles with no warnings.
+
+## How I built it
+
+The project went from a half-page of notes to a shipped app in under a month, with AI coding agents doing much of the implementation and me making the product calls. The [docs](docs/README.md) tell the story in order:
+
+1. **[Planning](docs/1-planning/PROCESS.md):** rough notes questioned in five rounds until every decision was settled, then a [spec](docs/1-planning/PROJECT_SPEC.md) with 55 user stories and a [storyboard](docs/1-planning/storyboard/storyboard.md).
+2. **[Design](docs/2-design/SPEC.md):** the detailed spec, four [architecture decision records](docs/2-design/adr/), the [data model](docs/2-design/diagrams/data-model.md) and a shared [glossary](GLOSSARY.md).
+3. **[Features](docs/3-features/):** specs for the widget, just-in-time help, plant requests and the field guide.
+4. **[AI workflow](docs/ai-workflow/README.md):** how the work was split between AI agent sessions, with the real handoff notes.
 
 ## What it does
 
@@ -10,19 +34,12 @@ Toby Alder · Project 2 · SwiftUI + Supabase · iOS 17+
 - **Rooms:** plants shown on oak shelves (sized by type); touch and hold to rearrange, like the iPhone home screen. Rooms are fixed types (Living Room, Bedroom, Kitchen…), numbered when repeated.
 - **Plant detail:** next soil check, Water / Postpone / Watered earlier, care history, and a link to the plant's field guide.
 - **Calendar:** past waterings and projected soil checks for 30 days; days off shaded.
-- **Reminders:** one daily time with per-day chips; a day switched off moves checks to the next reminder day. Local notifications, rescheduled whenever data changes.
+- **Reminders:** one daily time with per-day chips; a check due on a day switched off moves to the nearest earlier reminder day. Local notifications, rescheduled whenever data changes.
 - **Learn:** a daily lesson (read to the end to mark it read, bookmark to save), a lesson library, Pests & care problems, and a **Botanical Field Guide** of 24 houseplants with annotated plates, at-a-glance light and watering, and plant-health symptom cards.
 - **Plant requests:** "Can't find your plant? Request it" sends a request; status shows in Settings → Plant requests.
 - **Home Screen widget:** "Check soil · N plants today" in small, medium and Lock Screen sizes; updates as soon as you water or postpone in the app. Tapping it opens House.
 - **Just-in-time help:** no tutorial. The first time each feature matters, the page dims and a tip points at the control (postponing, rearranging shelves, the field guide, fixing a watering). Use the control or dismiss the tip, and it's gone for good; Settings → Show tips again brings them back.
 - **Accounts:** Sign in with Google (Supabase Auth). Each user only ever sees their own data (row-level security).
-
-## For graders
-
-- **Sign in:** Google sign-in, so there is no username or password to share. Sign in with any Google account and you start with an empty account of your own.
-- **No setup needed:** without `Secrets.xcconfig` (not in the repo), the sign-in button opens sample plants in an offline demo, so the app can be fully explored from a fresh clone.
-- **Demo video:** a screen recording of the app, linked in the Learning Suite comments.
-- **Self-assessment:** [docs/SELF_RUBRIC.md](docs/SELF_RUBRIC.md).
 
 ## Deploy URL
 
@@ -101,9 +118,17 @@ Unit tests (Swift Testing) cover scheduling, reminders, off days, shelves, room 
 | `PlantWateringHelper/Resources` | Field-guide and lesson JSON, tips, pests and care problems |
 | `PlantHelperWidget` | Home Screen and Lock Screen widget (reads a snapshot the app shares through the keychain) |
 | `supabase/migrations` | Database schema, security rules, storage bucket |
-| `docs` | [Project spec](docs/PROJECT_SPEC.md), [detailed spec](docs/SPEC.md), [ADRs](docs/adr), [data model](docs/diagrams/data-model.md), [glossary](GLOSSARY.md), [gameplan](docs/GAMEPLAN.md) |
+| `docs` | Planning, design, feature specs, content review, AI workflow and course work: [start here](docs/README.md) |
+
+## Course submission
+
+This began as Project 2 for a university app-development course. For graders:
+
+- **Sign in:** Google sign-in, so there is no username or password to share. Sign in with any Google account and you start with an empty account of your own.
+- **No setup needed:** without `Secrets.xcconfig` (not in the repo), the sign-in button opens sample plants in an offline demo, so the app can be fully explored from a fresh clone.
+- **Demo video:** a screen recording of the app, linked in the Learning Suite comments.
+- **Self-assessment:** [docs/course/SELF_RUBRIC.md](docs/course/SELF_RUBRIC.md).
 
 ## Notes
 
 - Field-guide plates, labels, health cards and at-a-glance summaries are **draft, pending botanical review**. Pictures show what signs can look like; they never diagnose.
-- Due dates are derived from waterings and postponements, not stored ([ADR 0001](docs/adr/0001-due-date-derived-from-waterings.md)).

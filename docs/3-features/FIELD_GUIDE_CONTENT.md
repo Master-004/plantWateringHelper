@@ -14,7 +14,7 @@ The `id` (slug) such as `peace-lily` comes from the art pack's `manifest.json` a
 
 ## Adding lesson text
 
-Each species retains four data records in order: `identify`, `light`, `water`, `observe`. The species screen uses the annotated botanical plate as Identifying features and lists only three care lessons. Light and Water now have sourced text for all 24 plants. Identify and Plant health may have null bodies because their interactive plate/labels or health cards supply the content; `FieldGuide.isReady` accounts for those. A missing Light/Water body still shows the coming-soon fallback. See [the current content review](FIELD_GUIDE_CONTENT_REVIEW.md).
+Each species retains four data records in order: `identify`, `light`, `water`, `observe`. The species screen uses the annotated botanical plate as Identifying features and lists only three care lessons. Light and Water now have sourced text for all 24 plants. Identify and Plant health may have null bodies because their interactive plate/labels or health cards supply the content; `FieldGuide.isReady` accounts for those. A missing Light/Water body still shows the coming-soon fallback. See [the current content review](../4-content-review/FIELD_GUIDE_CONTENT_REVIEW.md).
 
 ```json
 "monstera": [
@@ -39,7 +39,7 @@ Each species retains four data records in order: `identify`, `light`, `water`, `
 
 ## Shared care illustrations
 
-Light and Water are text lessons and can display optional assets named `care_light` and `care_water`. Plant health already renders species-specific health plates/cards through a separate content view. `LessonKind` also declares `care_health`, but the normal health-card route bypasses the general illustration helper; importing that asset alone does not guarantee it will display there. Verify the intended placement before integrating shared-health artwork. The recovered four-image pack is now integrated: soil check (`care_water`), light (`care_light`), drainage (`care_drainage`), and repotting (`care_repotting`). Learn uses all four; health continues to use its species-specific plates. See [the artwork queue](ARTWORK_QUEUE.md).
+Light and Water are text lessons and can display optional assets named `care_light` and `care_water`. Plant health already renders species-specific health plates/cards through a separate content view. `LessonKind` also declares `care_health`, but the normal health-card route bypasses the general illustration helper; importing that asset alone does not guarantee it will display there. Verify the intended placement before integrating shared-health artwork. The recovered four-image pack is now integrated: soil check (`care_water`), light (`care_light`), drainage (`care_drainage`), and repotting (`care_repotting`). Learn uses all four; health continues to use its species-specific plates. See [the artwork queue](../4-content-review/ARTWORK_QUEUE.md).
 
 ## Anatomy labels
 

@@ -1,7 +1,7 @@
 # Plant Watering Helper — Project Spec
 
 Project 2, Option 2 (own full-stack app). Presentation: **December 8**.
-Vocabulary follows [GLOSSARY.md](../GLOSSARY.md); key decisions are recorded in [docs/adr](adr/).
+Vocabulary follows [GLOSSARY.md](../../GLOSSARY.md); key decisions are recorded in [docs/2-design/adr](adr/).
 **Updated 2026-12-02 to describe the app as built** (UI pass, fixed room types, shelves, Field Guide, plant requests, iPad). The home screen widget is specified separately on the `widget` branch.
 
 ---
@@ -43,7 +43,7 @@ People with indoor plants forget when they last watered each one, or water on a 
 
 There is no custom server and no local database. Changes show on screen immediately and are written to Supabase through a serial write queue; if a write fails, the app shows "Not saved" and reloads the saved data so the screen matches the server. A failed initial load shows an error with **Retry**. See [ADR 0003](adr/0003-swiftui-supabase-xcode-install.md).
 
-Without `Secrets.xcconfig` the app runs in an **offline demo mode** with sample data (also reachable with the `-skipSignIn` launch argument). The [README](../README.md) covers build steps, the `Secrets.xcconfig` placeholders and the demo launch arguments. Real keys are never committed; only the publishable (anon) key ever goes in the app.
+Without `Secrets.xcconfig` the app runs in an **offline demo mode** with sample data (also reachable with the `-skipSignIn` launch argument). The [README](../../README.md) covers build steps, the `Secrets.xcconfig` placeholders and the demo launch arguments. Real keys are never committed; only the publishable (anon) key ever goes in the app.
 
 ## 5. Entities
 
@@ -118,7 +118,7 @@ Seven rows per user are created by a Postgres trigger on `auth.users` insert.
 | available_in_version | text null | app version that adds it |
 | created_at, updated_at | timestamptz | server-set |
 
-RLS: owners may **insert** and **select** their own requests only; no update or delete. A `before insert` trigger fills server fields and allows at most **5 requests per user per day**. The operator manages requests in the Supabase table editor. See [PLANT_REQUESTS.md](PLANT_REQUESTS.md).
+RLS: owners may **insert** and **select** their own requests only; no update or delete. A `before insert` trigger fills server fields and allows at most **5 requests per user per day**. The operator manages requests in the Supabase table editor. See [PLANT_REQUESTS.md](../3-features/PLANT_REQUESTS.md).
 
 ### Storage
 Private bucket `plant-photos`. Object path: `{owner_id}/{plant_id}-{version}.jpg` (lowercase); each new photo is a fresh object, and the old one is removed only after the plant row points at the new one. The Storage policy allows access only when the first path segment equals `auth.uid()`. The app shrinks photos to a 1024 px long edge at JPEG quality 0.7 before uploading.

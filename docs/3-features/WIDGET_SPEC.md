@@ -1,6 +1,6 @@
 # Home Screen Widget — Spec
 
-Status: **built on the `widget` branch, not merged.** Runs in the Simulator; device install pending a test with a free (Personal Team) Apple account. Companion to [SPEC.md](SPEC.md) and the [glossary](../GLOSSARY.md).
+Status: **built and shipped** (merged into `main` 2026-12-07). Runs on a real iPhone installed with a free (Personal Team) Apple account. Companion to [SPEC.md](../2-design/SPEC.md) and the [glossary](../../GLOSSARY.md).
 
 ## 1. Problem
 
@@ -108,11 +108,10 @@ If the app later moves to a paid account, switching to an App Group is a change 
 7. The app and widget both build and install on an iPhone with a free Personal Team.
 8. Unit tests: due counting (including the midnight roll-over) and the keychain round trip pass.
 
-**Status:** 1–3, 5 and 8 verified in the Simulator. 4 covered by the unit test, not yet watched live. 6 not yet run. 7 pending your Apple ID in Xcode.
+**Status:** 1–3, 5 and 8 verified in the Simulator; 7 verified on a real iPhone. 4 is covered by the unit test but hasn't been watched overnight. 6 hasn't been run.
 
 ## 11. Open questions / later
 
 - Interactive "Water" button (iOS 17 App Intents): needs the widget to write back, i.e. a queued action the app syncs to Supabase.
 - Configurable widget: pick a room.
 - Larger family (`systemLarge`) showing the week ahead.
-- Merge to `main` only after criterion 7 passes on a real device.

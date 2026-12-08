@@ -59,7 +59,7 @@ Suggested workflow:
 
 1. Submitted → reviewing: verify the name and check the existing catalog/synonyms. Ask for clarification through a public update if needed; an in-app reply mechanism is future work, so do not imply a chat exists.
 2. Reviewing → planned: accept the species/group, choose stable guide and icon IDs, and record artwork/content requirements. Decline ambiguous or out-of-scope requests with a clear public explanation. Related requests may share a fulfillment pack without exposing requester identities.
-3. Use [the artwork skill](skills/plant-artwork/SKILL.md) to prepare references, prompts, asset candidates and manifest. Draft, source-check and review care/anatomy/health text separately.
+3. Use [the artwork skill](../ai-workflow/skills/plant-artwork/SKILL.md) to prepare references, prompts, asset candidates and manifest. Draft, source-check and review care/anatomy/health text separately.
 4. Integrate and test the chosen pack in a branch/content release. Ready artwork is not yet available in an installed app. Track readiness in private work notes without labeling it shipped.
 5. Planned → available only after the app/content release is actually accessible, recording its version and guide slug. Older installed versions should say “Available in version …”; show an Open guide action only if the local catalog contains the slug. Status fetch on app open is sufficient initially; push/email is out of scope.
 

@@ -1,6 +1,6 @@
 # Just-in-time help — plan
 
-> **Built** on branch `tips` (2026-12-06). Changes from the plan: tips show as a **spotlight**, not popovers: the page dims, the control stays lit and usable through a cutout, and the tip card sits beside it (dismiss with the X or by tapping the dim; one tip per screen visit). Tip 1 lights the first due plant's whole row, so it can be swiped and postponed right there, and waits until the reminders card is gone; tip 4 (plate marker) was dropped, because the plate fills the screen and the panel under it already says "Tap a numbered marker…"; tip 3 is a spotlight, not inline. Covered by `TipsTests.testJustInTimeTips`.
+> **Built** (2026-12-06, merged into `main` 2026-12-07). Changes from the plan: tips show as a **spotlight**, not popovers: the page dims, the control stays lit and usable through a cutout, and the tip card sits beside it (dismiss with the X or by tapping the dim; one tip per screen visit). Tip 1 lights the first due plant's whole row, so it can be swiped and postponed right there, and waits until the reminders card is gone; tip 4 (plate marker) was dropped, because the plate fills the screen and the panel under it already says "Tap a numbered marker…"; tip 3 is a spotlight, not inline. Covered by `TipsTests.testJustInTimeTips`.
 
 **Goal:** people always know what they *can* do, without a tutorial. Teach each feature at the moment it becomes useful, once, then get out of the way. Never block the app with onboarding.
 

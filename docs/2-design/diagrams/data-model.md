@@ -1,6 +1,6 @@
 # Data Model
 
-![Plant Watering Helper — Data Model](./data-model.png)
+![Plant Watering Helper — Data Model](data-model.png)
 
 Entity-relationship diagram of the Supabase backend described in [SPEC §5](../SPEC.md#5-entities).
 
